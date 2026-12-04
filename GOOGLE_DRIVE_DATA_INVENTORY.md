@@ -8,6 +8,10 @@ CORAL status was determined against the live production export taken 2026-10-07
 protocol name lists). "In CORAL" means a current brick (or core-type records)
 holds the data; it does not mean every column of the source file was captured.
 
+> Sources beyond the Drive (added 2026-12-04): section 7 lists data found in the KBase ENIGMA organization, in
+> `~/data/enigma` on ipa and in the lakehouse genome depot; per-item tables are in `data_catalog/`. The survey of
+> published papers with supplementary data is pending and will be added as section 8.
+
 ## How to read this document
 
 * **Where the data live** is one of:
@@ -361,7 +365,7 @@ Ordered roughly by how self-contained the source tables are.
 | 10 | 2017 EVO Injection 16S zOTUs (71 samples) | `2017 EVO Injection/Zhou - 16S sequencing/` | yes (Memory) | **loaded** (2026-11-11, Brick0002181-0002184, with geochemistry) |
 | 11 | 2022 Discovery nitrifying-community reactor amplicons (16S, 18S, amoA) | `2022_Discovery_Nitrifying_Community/Sequencing_Results/` | no | gap (needs campaign) |
 | 12 | One-off SSO 16S ASV sets (colloids, FTP6 AOA, FTP7 microcalorimetry) | `2023_2024_2025_One-Off Sampliing/2023-…`, `2024-FTP6-…`, `2024-FTP7-…` | yes (one-off samples exist) | **loaded** (one-off 16S, 2026-10-27) |
-| 13 | RecycNec and SSOM6SED enrichment 16S; EnCom M6 metagenomes | `Enrichments/RecycNec/`, `Enrichments/SSOM6SED/`, `2025_EnCom_SSO_sediment_M6_pilot/` | partly (SSO communities exist) | RecycNec waiting on Mingfei Chen (email 2026-10-27); SSOM6SED blocked (no count table) |
+| 13 | RecycNec and SSOM6SED enrichment 16S; EnCom M6 metagenomes | `Enrichments/RecycNec/`, `Enrichments/SSOM6SED/`, `2025_EnCom_SSO_sediment_M6_pilot/` | partly (SSO communities exist) | RecycNec waiting on Mingfei Chen (email 2026-10-27); SSOM6SED is the EnCom M6 metagenome study itself, not a separate 16S set (its metadata sheet describes the 288 metagenome samples; the bin-by-sample tables are the abundance data): in progress, held for the assembly/bin naming scheme (asked of Lauren Lui and Alexey Kazakov 2026-12-04) |
 | 14 | Pilot core GeoChip and fungal ITS | `FRC_Microarray/…`, `FRC Sequence Data/Zhou Lab/Pilot.ITS…` | yes | **loaded** (2026-11-10, coral_import/corepilot_its_geochip_20261107) |
 | 15 | PPI datasets (TAP, tagless) | `PPI data/` | strains exist | gap (separate thread) |
 | 16 | Sensor files missing from the troll series: `DP06_LT400_20190728_20191206.xlsx`, `EFPW01_08022022…`, `EFPW05_09292022…`, EFPW01 2022 HydroVu export; LevelTROLL downloads after 2026-05-04 | `FRC Well Metadata/Well monitoring…`, `Hazen SSO Continuous Monitoring/AQUATROLL DATA/Download Zips/` | yes | **loaded** 2026-11-19 (DP06, EFPW01 HydroVu export, EFPW05; `coral_import/monitoring_update_20261117`); LevelTROLL downloads after 2026-05-04 wait for the manual bricks |
@@ -456,3 +460,82 @@ The NFS mirror will show these changes after the next `rclone copy` refresh.
 
 Everything else in the My Drive copy is a byte-identical or export-drift
 duplicate of the team drive.
+
+---
+
+## 7. Sources beyond the Drive (surveyed 2026-12-03/04)
+
+Nothing here has been imported or changed; this is a catalog. "In CORAL" for KBase objects was judged by object name
+(reads, assemblies, genomes only), so renamed copies can show as unmatched.
+
+### 7a. KBase: the ENIGMA organization (115 narratives) and the main narrative's links
+
+Full per-narrative table: `data_catalog/kbase_enigma_narratives.tsv` (116 rows: owner, date, object types, matched and
+unmatched counts). 77 narratives are JMC's isolate pipeline (reads processing, assembly, annotation, classification
+batches) and are in CORAL; 58 narratives hold nothing new. Not in CORAL:
+
+| Narrative (workspace) | Owner, date | Content | Status |
+| --- | --- | --- | --- |
+| 15 "MG Assembly" narratives of the 2017 core pilot: `GW271-2017-03-29` (106152), `FW115-24_2017-04-05` (106693), `FW106_2017-04-05` (106666), 12 EB106 sediment segments (106649-106664, 106786-106789) | Dylan Chivian, 2022-02 | per sample: reads, 2-74 assemblies, 5-20 BinnedContigs sets, bins extracted as genomes (1-73) | **not in CORAL (gap)**; belongs with the metagenome assembly/bin work; not yet compared with Lauren Lui's `AA_WF_*` co-assemblies |
+| ENIGMA: 2017 Core Sediment Campaign - EB271 - Reads Lib Taxa (105972) | Dylan Chivian, 2022-02 | 76 read sets, 513 assemblies, 140 AnnotatedMetagenomeAssembly, 817 genomes, 31 trees | **not in CORAL (gap)** |
+| ENIGMA public isolates from Kothari et al 2021 (63776) | JMC, 2021-11 | 261 read sets, 261 assemblies, 261 genomes | no name match in CORAL; check against isolate genomes before calling it a gap |
+| ENIGMA Single Cell Genomes (SAGs) (54590) | Dylan Chivian, 2020-06 | 22 single-cell assemblies and genomes | **not in CORAL (gap)**; no SAG type in CORAL |
+| ENIGMA Mercury Mystery Plasmids (30804); ENIGMA plasmidome - contaminated samples (39471) | JMC, 2018-2019 | 30+9 read sets, 30+4 assemblies, 31+2 genomes (plasmid uptake isolates; FW104/FW106 groundwater plasmidomes) | **not in CORAL (gap)**; files also on ipa (`mercury/`) |
+| ENIGMA BioEMAC Campaign - Isolate Interaction Project - Pseudomonas (15184) | Adam Arkin, 2016-05 | 107 genomes, 1 FBA model, tree | not in CORAL |
+| Brief Analysis of Desulfovibrio sp. FW101B (16397) | Adam Arkin, 2016-08 | 101 genomes, 2 pangenomes, FBA model | not in CORAL; mostly reference genomes (not verified) |
+| ENIGMA: Functional Analysis of Burkholderiales Order (107821), of Xanthomondales Order (107722) | Dylan Chivian, 2022-02 | 52 assemblies, ~115 unmatched genomes, 60 FeatureSets, trees | analysis sets; partly ENIGMA isolates |
+| Rhodanobacter Genomes - Old or in process assemblies (55043); Latest Assemblies (57606) | Lauren Lui, 2020-2021 | 23+5 assemblies, 22+6 genomes not matched | older versions; latest partly in CORAL |
+| Complete Genome of ORR Isolate Bacillus cereus CPT56D-587-MTF (105874) | Jennifer Goff, 2022-05 | 1 assembly, 1 genome, FBA model | not in CORAL |
+| EcoFAB isolate genomes (58039) | Elisha Wood-Charlson, 2020-03 | 9 assemblies, 9 genomes, 9 FBA models | not in CORAL |
+| GW247 - Nov 2019 (71249) | Gina Wilpiszeski, 2020-09 | 3 read sets (Intrasporangium calvum C5 still present in GW247) | not in CORAL |
+| Spatiotemporal bug traps / filters (29349; linked from the main narrative, not in the org) | Anna Zelaya, 2018-03 | 2 pooled amplicon read sets (FW301/FW303/FW305 background groundwater filters; surrogate sediment) | not in CORAL; reads and barcode sheet also on ipa (`spatiotemporal/`) |
+| ENIGMA FW-306 Core-Sediment Campaign (28841) | JMC | 7 read sets (in CORAL), 1 assembly (not) | assembly not in CORAL |
+| ENIGMA raw 16S Amplicon Sequences from 100 Well Survey (26834) | JMC | 5 pooled raw read sets | not in CORAL (raw pooled runs) |
+| 100 Well Survey / Core Pilot / 27 Well Survey / Spring 2019 Sample Set Analysis (109136, 109141, 109278, 109280); public 100WS data (39386); core pilot OTU vs metabolites (39605) | Adam Arkin, JMC | AmpliconMatrix, ChemicalAbundanceMatrix, AttributeMapping, SampleSet | derived from data already in CORAL |
+| ENIGMA latest high quality genomes (210497) | JMC, 2025-06 | 1,055 assemblies and 970 genomes unmatched by name | almost certainly existing isolate genomes under other object names; not a gap |
+
+Also in CORAL but incomplete: the 134 read sets of "ENIGMA metagenomic sequence data from Arkin Lab" (48549) have no
+process linking them to samples or communities.
+
+### 7b. `~/data/enigma` on ipa (`/data/h/jmc/data/enigma`, 1.9 TB outside `metagenomics/`)
+
+Per-folder table: `data_catalog/ipa_data_enigma_folders.tsv`. Mostly working copies of loaded data (`27-well`,
+`spring19`, `sso`, `cpt`, `asv`, `growth`, `isolate`, `clearinghouse/sample_data` = the CORAL import staging area,
+`merged`, `core-pilot`, `adams`). Not working copies:
+
+| Folder | Size | Content | Status |
+| --- | --- | --- | --- |
+| `metagenomics/assemblies/` | 753 GB | Torben Nielsen's 2019 MetaSPAdes assemblies, MetaBAT2 bins, annotation and read mappings for 18 groundwater samples (16 in CORAL with stale links; FW303 and HL1M-N not in CORAL) | move to the EDR planned; held for the naming scheme |
+| `metagenomics/from_lauren/FW106_bins.tgz` | 0.4 GB | Lauren Lui's April 2019 re-binning of FW106, FW106-02, FW106-10 (same assemblies, contigs >= 1,000 bp) and bins of three 2017 pilot co-assemblies (`AA_WF_A-C-Q`, `AA_WF_B-O`, `AA_WF_D-U`) | **not in CORAL (gap)**; co-assembly contigs asked of Lauren Lui 2026-12-04 |
+| `metagenomics/reads/` | 843 GB | raw 2018 sequencing runs | not compared with the EDR raw reads |
+| `mercury/` | 291 GB | Ankita Kothari's plasmid work: plasmid-uptake isolate reads and assemblies (sets 1-3), FW104/FW106 plasmidome contigs (circular and non-circular), comparisons | **not in CORAL (gap)**; = KBase 30804, 39471 |
+| `gi/` | 203 GB | RB-TnSeq runs 2013-2020 (pool counts, mapping tables; wild type and JW710 runs) | probably covered by fitprivate; not compared run by run |
+| `SEEDfitness/` | 28 GB | Max Shatsky's 2015-16 fitness-by-SEED-subsystem analysis | derived analysis |
+| `spatiotemporal/` | 1.4 GB | FW301/FW303/FW305 filter and surrogate-sediment amplicon reads with barcode sheet | **not in CORAL (gap)**; = KBase 29349 |
+| `field/` | 41 MB | sample master lists 2012-14; 2019 exports of the legacy FRC database (`frc_nonmaip_labdat.csv`, `frc_nonmanip_fld.csv`, `bc_select_fmdata.csv`) | legacy FRC lab/field data not compared with CORAL |
+| `ppi/` | 4.1 GB | Butland and tagless interaction lists; yeast cross-species analysis | overlaps gap 15 (PPI) |
+| `kbase/colombos`, `sefma/`, `metals/unknown_contigs/` | 1.4 GB | COLOMBOS expression compendia; a TF-target table; ten 2014 contig files | reference data or fragments |
+
+### 7c. Lakehouse: `enigma.genome_depot_enigma` (Alexey Kazakov's genome depot backend)
+
+33 tables: 3,110 genomes (2,925 isolate genomes, 185 metagenome-assembled genomes from 21 samples), 623,343 contigs,
+16.6 M genes and functional annotation. MAGs are named `<sample code>_bin.<n>`; 155 carry NCBI accessions from
+BioProject PRJNA514088 (University of Oklahoma, IDBA-UD assemblies, 2019) and 30 cite Wu et al. 2023 (FW306 sediment).
+These MAGs are a different assembly and binning from Torben Nielsen's and Lauren Lui's (verified for FW106), and are
+**not in CORAL**. The Oklahoma assemblies themselves have not been located.
+
+### 7d. Candidates added by this survey
+
+| # | Data | Source | Depends on |
+| --- | --- | --- | --- |
+| 22 | Torben Nielsen's and Lauren Lui's metagenome assemblies and bin sets (EDR move, CORAL links, second bin sets) | ipa `metagenomics/`; KBase none | naming scheme (Lauren, Alexey); Lauren's access to `/usr2/people/torben/ENIGMA_metagenomes` |
+| 23 | 2017 core pilot metagenome assemblies and bins in KBase (15 MG Assembly narratives, EB271 narrative) | KBase, Dylan Chivian | naming scheme; comparison with item 22 |
+| 24 | Oklahoma MAGs (155) and Wu et al. 2023 FW306 MAGs (30) | lakehouse genome depot; NCBI PRJNA514088 | naming scheme |
+| 25 | Plasmidome and plasmid-uptake data (Kothari) | ipa `mercury/`; KBase 30804, 39471 | modeling decision (plasmids) |
+| 26 | Spatiotemporal filters and bug traps FW301/FW303/FW305 (Zelaya, 2018) | ipa `spatiotemporal/`; KBase 29349 | demultiplexing with the barcode sheet |
+| 27 | Legacy FRC database exports (2019) | ipa `field/` | comparison with CORAL |
+| 28 | Single-cell genomes (22 SAGs) | KBase 54590 | modeling decision |
+| 29 | EcoFAB synthetic community genomes; GW247 Nov 2019 reads; Bacillus cereus CPT56D-587-MTF genome; FW306 2016 assembly | KBase 58039, 71249, 105874, 28841 | small; fit existing types |
+| 30 | Kothari et al. 2021 public isolates (261) | KBase 63776 | check against existing isolate genomes first |
+| 31 | 134 Arkin-lab metagenome read sets: link to samples and communities | CORAL (records exist); Lauren Lui's "Arkin Metagenomics Data Description and Locations" sheet | none |
+

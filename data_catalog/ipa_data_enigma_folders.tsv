@@ -1,0 +1,89 @@
+folder	files	megabytes	first_modified	last_modified	main_file_types
+27-well	1	0.0	2021-04-27	2021-04-27	.xlsx 1
+27-well/adams-metals	21	99.1	2021-04-30	2021-05-12	(none) 6, .csv 5, .json 3, .bak 3, .xlsx 1, .py~ 1
+27-well/chakraborty-anions	5	0.1	2021-04-08	2021-04-19	.csv 3, .xlsx 2
+27-well/chakraborty-cn	13	0.1	2021-04-02	2021-04-20	.tsv 7, .csv 2, .xlsx 2, .docx 1, .pl 1
+27-well/hazen-field	2	4.0	2025-06-05	2025-06-05	.xlsx 1, .tsv 1
+27-well/stahl-isotopes	3	0.3	2021-04-28	2021-04-28	.xlsx 3
+27-well/zhou-16s	93	186.7	2020-03-31	2024-11-19	.tsv 29, .qza 22, .fasta 11, .biom 11, .txt 10, (none) 4
+SEEDfitness	16	544.9	2016-04-12	2016-05-03	(none) 6, .txt 4, .r 2, .image 1, .r~ 1, .pl 1
+SEEDfitness/V4	8	699.9	2016-04-19	2016-05-03	.txt 5, (none) 2, .r 1
+SEEDfitness/av2	1	1.6	2016-04-26	2016-04-26	(none) 1
+SEEDfitness/from_Max	25728	28091.6	2015-07-09	2016-04-19	.pm 6056, .3 4276, .pl 2960, .h 2872, (none) 2710, .pod 1232
+adams	5	3.2	2013-08-01	2014-11-20	.csv 2, (none) 2, .xlsx 1
+asv	23	575.7	2024-08-29	2024-12-12	.tsv 11, (none) 4, .json 4, .csv 2, .fasta 2
+asv/from_lauren	19	2658.4	2021-11-16	2024-11-15	.json 7, .tsv 5, .csv 2, .docx 1, .fasta 1, .txt~ 1
+clearinghouse	81	1060.3	2018-02-05	2025-07-18	.obo 20, .txt 13, .pl 9, .spec 8, .bak 6, .txt~ 4
+clearinghouse/sample_data	2362	2497.8	2015-10-16	2026-11-03	.json 687, .tsv 361, .check 272, .txt 217, .csv 138, .tif 95
+convert_excel.pl	1	0.0	2012-09-18	2012-09-18	.pl 1
+convert_xlsx.pl	1	0.0	2013-04-24	2013-04-24	.pl 1
+core-pilot	12	10.3	2021-10-15	2021-10-18	.csv 4, .pptx 4, .xlsx 2, .pl~ 1, .pl 1
+cpt	9	2.8	2021-04-16	2022-04-15	.xlsx 5, .tsv 3, .tsv~ 1
+cpt/16S	171	2674.5	2021-04-26	2024-11-19	.gz 154, .tsv 7, .txt 4, .csv 2, (none) 2, .zip 1
+field	58	40.9	2012-09-18	2020-09-23	.xlsx 18, .csv 17, .txt 9, .tsv 7, (none) 2, .xls 2
+field/api	54064	4790.6	2025-04-21	2025-09-27	.txt 31022, .json 12141, .csv 10877, .py 13, .py~ 5, (none) 1
+field/continuous_monitoring	51	146.6	2018-12-21	2019-04-08	.csv 51
+field/spring_sampling_2019	54	131.2	2019-03-19	2019-12-02	.pdf 48, (none) 2, .xlsx 2, .zip 1, .tsv 1
+gi	3	4.1	2016-02-16	2016-02-22	.pl 1, .fna 1, .tab 1
+gi/160216	1359	103255.3	2016-02-16	2018-07-30	.pdf 204, .tab 183, (none) 147, .log 109, .poolcount 72, .txt 70
+gi/180320	163	51707.8	2016-06-30	2020-09-28	.tab 33, .uniq 31, .colsum 25, .poolcount 25, (none) 13, .genes 4
+gi/feba	259	10.5	2016-02-16	2017-09-07	(none) 105, .pl 40, .cgi 38, .png 18, .r 14, .sample 9
+gi/from_max	307	15566.9	2016-10-07	2016-10-07	.log 64, .pdf 41, .hit 26, .pool 26, .5 26, .hit_scores 26
+gi/old	1685	46346.4	2013-12-06	2015-11-11	.log 404, .pdf 213, .tab 137, .surprise 128, .unhit 128, .pool 114
+gi/sql	49	568.5	2016-09-26	2017-12-12	.tab 33, .sql 7, .sh 2, (none) 2, .sh~ 2, .bak 1
+growth	17	0.5	2026-03-25	2026-04-10	.tsv 15, .md 1, .json 1
+growth/coral_import_ready_reloads_sheet_ht	612	132.1	2026-04-08	2026-04-10	.check 303, .json 303, .tsv 5, .bak 1
+growth/downloaded_plate_data	470	32.7	2026-03-25	2026-04-07	.tsv 468, .json 2
+growth/growth_media	18	0.8	2026-03-26	2026-04-08	.tsv 13, .txt 3, (none) 2
+growth/ht_downloaded_plate_data	390	69.1	2026-03-26	2026-03-27	.tsv 389, .txt 1
+growth/jen_import_2022	2152	263.9	2021-05-16	2022-02-22	.tab 640, .txt 626, (none) 342, .sql 274, .json 258, .tsv 6
+growth/scripts	36	0.3	2026-03-25	2026-04-10	.py 20, .pyc 10, .sh 6
+isolate	607	473.7	2013-08-02	2026-11-02	.tsv 177, .xlsx 99, .fasta 88, .txt 63, .csv 24, .fa 21
+isolate/ENIGMA_Campaign_Isolate_16S_Sequences_151010	10	3.4	2015-10-20	2015-10-20	.fasta 8, .fa 1, .txt 1
+isolate/Isolate_20230112_Chakraborty_Mingfei_corrected	19	0.0	2023-01-12	2023-01-23	.fasta 19
+isolate/Isolate_20231101_Chakraborty_Mingfei	226	52.6	2023-07-12	2023-11-01	.ab1 150, .fasta 73, (none) 2, .xlsx 1
+isolate/check	41	93.4	2018-10-17	2018-10-18	.seq 4, .zip 3, .gbff 3, .txt 3, .json 3, .py 3
+isolate/check16s	12	11.0	2020-02-14	2020-02-25	.fa 1, .fasta 1, .log 1, .nhr 1, .nsq 1, .nin 1
+isolate/claude	1	0.0	2026-02-13	2026-02-13	.json 1
+isolate/conditions	1	0.0	2022-05-02	2022-05-02	.json 1
+isolate/contigs	9	51.0	2014-03-27	2014-03-27	.fa 9
+isolate/dram	8	67.0	2022-10-24	2022-10-24	.tsv 4, .faa 1, .xlsx 1, .pl~ 1, .pl 1
+isolate/eggnog	8	90.7	2022-10-21	2022-10-26	.annotations 2, .hits 2, .seed_orthologs 2, .pl~ 1, .pl 1
+isolate/fa-obsolete	245	2.0	2013-07-22	2015-03-19	.txt 127, .fasta 109, (none) 4, .zip 3, .geneious 1, .txt~ 1
+isolate/fama	49	6.9	2022-10-21	2022-10-24	.xlsx 22, .html 21, .zip 1, .txt 1, .pl~ 1, .pl 1
+isolate/gapmind	38	728.6	2022-10-28	2022-11-02	.cand 4, .faa 4, .html 4, .org 3, (none) 2, .hits 2
+isolate/genomes	2552	46146.7	2014-10-06	2021-01-01	.gbff 1034, .fna 533, .gbk 468, .sintax 261, .fasta 94, .gz 82
+isolate/graphlan	131	744.4	2010-10-11	2019-06-20	.txt 34, (none) 26, .pl 11, .pl~ 10, .xml 8, .png 8
+isolate/growthcurves	745	62.3	2020-10-30	2021-05-21	.txt 282, .tab 227, (none) 117, .sql 107, .csv 5, .sh 5
+isolate/images	99	701.5	2022-01-31	2022-10-17	.tif 94, .xlsx 2, .zip 1, .tsv 1, .csh 1
+isolate/microtrait	106	1.2	2022-09-02	2022-10-26	.txt 91, .tsv 6, .pl 3, (none) 2, .pl~ 2, .json 1
+isolate/qiime	15	48.6	2007-07-18	2014-08-22	.txt 5, .fna 3, (none) 2, .sh 2, .qual 1, .sff 1
+isolate/reads	167	91357.8	2015-01-22	2022-08-22	.gz 156, .gbk 2, .csv 2, .txt 2, .tsv 2, .log 1
+isolate/tax2tree	58	0.2	2014-08-22	2014-08-22	.svn-base 21, (none) 19, .py 15, .cons 1, .ntree 1, .txt 1
+isolate/tmp	164	22.5	2024-03-22	2024-05-23	.ab1 64, .seq 64, .fasta 32, (none) 4
+kbase	110	2647.0	2016-11-24	2019-09-12	.csv 29, .json 22, .obo 16, .txt 10, .spec 9, .txt~ 7
+kbase/adams	48	2.1	2017-03-10	2018-03-13	.csv 16, (none) 8, .csv~ 7, .pl 6, .pl~ 6, .xls 2
+kbase/colombos	27	1314.6	2017-09-12	2017-09-12	.tsv 21, (none) 2, .csv~ 1, .csv 1, .pl~ 1, .pl 1
+kbase/fitness	108	388.3	2017-09-17	2017-09-18	.tsv 66, .bbhs 33, (none) 2, .cgi 1, .txt 1, .gz 1
+kbase/generics	17	121.2	2019-01-24	2019-01-25	.txt 5, .tsv 4, (none) 2, .pl 2, .csv 1, .fna 1
+kbase/mungall	345	187.8	2017-02-16	2017-02-16	.png 152, .obo 54, .owl 34, (none) 18, .yaml 16, .csv 15
+kbase/templates	5	0.0	2017-02-02	2017-02-03	.csv 2, .csv~ 2, .txt 1
+media	46	196.8	2021-12-08	2023-05-26	.txt 9, .pl 7, .pl~ 6, .tsv 6, .json 5, .txt~ 5
+mercury/circos	869	1375.4	1978-04-25	2019-06-26	(none) 122, .conf 76, .txt 74, .png 74, .links 72, .log 69
+mercury/contaminated	85	144165.4	2019-02-01	2019-05-23	.bt2 18, .fa 16, .gz 12, .zip 6, .txt 6, .nin 3
+mercury/set1	128	1648.6	2018-02-13	2018-05-15	.gz 60, .fa 56, .txt 3, (none) 2, .nhr 1, .nin 1
+mercury/set2	45	697.2	2018-04-21	2018-05-15	.gz 26, .fa 17, (none) 2
+mercury/set3	28	1232.0	2018-05-06	2018-05-06	.gz 28
+mercury/set4	326	162485.6	2019-03-15	2019-07-22	.fa 34, .log 33, .png 23, .blasted 22, .conf 22, .his 21
+mercury/trees	3	0.0	2019-10-16	2019-10-16	.phy 1, .py 1, .nwk 1
+merged	15	490.2	2021-10-06	2021-11-15	.csv 6, (none) 5, .txt 2, .tsv 1, .fasta 1
+metals/adams-2022	2	0.0	2025-10-30	2025-10-30	.xlsx 1, .txt 1
+metals/unknown_contigs	10	57.8	2014-06-04	2014-06-04	.fa 10
+ppi/butland	6	0.2	2014-01-29	2014-01-29	.txt 2, .txt~ 2, .tsv 1, .pl 1
+ppi/tagless	3	0.1	2014-08-29	2014-11-21	.cys 2, .txt 1
+ppi/yeast	997	4400.5	2008-02-11	2016-08-26	(none) 625, .txt 131, .pl 124, .pdf 16, .xls 15, .xlsx 13
+sefma	8	1.9	2016-03-15	2016-03-15	.txt 6, (none) 2
+spatiotemporal	6	1464.9	2019-01-18	2019-02-01	.zip 2, .fastq 2, .xlsx 1, (none) 1
+spring19/hazen-field	2	0.1	2025-06-23	2025-06-23	.xlsx 1, .tsv 1
+spring19/zhou-16s	573	12852.5	2019-06-21	2024-11-19	.gz 540, .csv 13, .tsv 8, .fasta 4, .txt 2, .nwk 2
+sso/zhou-16s	328	3146.5	2023-07-17	2024-12-12	.gz 196, .csv 52, .tsv 15, .fasta 12, .tiff 12, .json 11
