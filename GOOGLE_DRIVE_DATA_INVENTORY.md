@@ -9,8 +9,8 @@ protocol name lists). "In CORAL" means a current brick (or core-type records)
 holds the data; it does not mean every column of the source file was captured.
 
 > Sources beyond the Drive (added 2026-12-04): section 7 lists data found in the KBase ENIGMA organization, in
-> `~/data/enigma` on ipa and in the lakehouse genome depot; per-item tables are in `data_catalog/`. The survey of
-> published papers with supplementary data is pending and will be added as section 8.
+> `~/data/enigma` on ipa and in the lakehouse genome depot; per-item tables are in `data_catalog/`. Section 8 summarizes the
+> survey of published ENIGMA papers with supplementary or deposited data.
 
 ## How to read this document
 
@@ -538,4 +538,35 @@ These MAGs are a different assembly and binning from Torben Nielsen's and Lauren
 | 29 | EcoFAB synthetic community genomes; GW247 Nov 2019 reads; Bacillus cereus CPT56D-587-MTF genome; FW306 2016 assembly | KBase 58039, 71249, 105874, 28841 | small; fit existing types |
 | 30 | Kothari et al. 2021 public isolates (261) | KBase 63776 | check against existing isolate genomes first |
 | 31 | 134 Arkin-lab metagenome read sets: link to samples and communities | CORAL (records exist); Lauren Lui's "Arkin Metagenomics Data Description and Locations" sheet | none |
+
+---
+
+## 8. Published ENIGMA papers with supplementary or deposited data (surveyed 2026-12-04)
+
+Source: https://enigma.lbl.gov/publications/ (385 entries, about 375 unique papers, 2012-2026). Tables:
+`data_catalog/enigma_publications.tsv` (every entry with DOI, PMID, PMCID) and
+`data_catalog/enigma_publications_with_data.tsv` (219 papers with data: category, what the data is, where it is,
+samples or organisms, and whether the data statement was seen or inferred from the abstract).
+
+Limits of this survey: no supplementary file was opened and no accession was checked against its repository. 186 rows
+were read from full text; 33 are "abstract only" because the publisher blocked automated access (ACS, Wiley, Elsevier,
+OUP, Science). About 156 papers were set aside from title or abstract as reviews, software or non-site work without a
+data check. Nothing has been compared with CORAL yet.
+
+| Category | Papers | Examples |
+| --- | ---: | --- |
+| Field geochemistry | 10 | Thorgersen 2015 (Mo and 25 metals, 80 wells); He 2018 (GeoChip, 69 wells, Table S1 geochemistry); Moon 2020; Thorgersen 2023 (EB106/EB271 sequential extraction); Hunt 2024 (N2O); Michael 2024 (two EVO injections) |
+| Field hydrology | 4 | Paradis 2017, 2018 (push-pull tests, FW218-FW230); Putt 2022 (CPT hydrology) |
+| Field 16S / amplicon | 13 | Smith 2015 (100 well survey); Ning 2024 (100WS, >200 variables, KBase 145709); Goff 2022 (CPT sediment, KBase DOI); Zelaya 2019 (FW301/303/305 time series) |
+| Field metagenomes | 16 | Tian 2020 and Fan 2025 (12 groundwater metagenomes, PRJNA513876; bins PRJNA514088); Wu 2023 (FW306 core, PRJNA962994); Goff 2024 and Lui 2025 (2017 pilot sediment and groundwater, PRJNA1001011); Kothari 2019, 2021 (plasmidomes, phages); Hemme 2015 (FW106, FW301) |
+| Enrichments and reactors | 16 | Christensen 2018 and Wilpiszeski 2020 (in-field bioreactors, FW305/GW706); Wu 2018, 2020 (FW305 enrichments); Justice 2018; Carlson 2020; Finley 2025 (necromass); Flinkstrom 2025; Hu 2026 |
+| Isolate genomes | 26 | Chen 2024 (16 Rhodanobacter); Gushgari-Doyle 2022 (7 Arthrobacter); Goff 2024 (Castellaniella); genome announcements |
+| Isolate phenotype / growth | 20 | Carlson 2018 (inhibition by ~80 ions); Thorgersen 2019 |
+| Fitness (RB-TnSeq) | 40 | Price 2018; Thorgersen 2021, 2024 (MT58); Trotter 2023 (DvH); Biggs 2024 |
+| Transcriptomics / proteomics / metabolomics | 37 | Carr 2025 (FW510-R12 + GW101-3H11 synthetic community) |
+| Protein interaction / structure | 10 | Shatsky 2016 (DvH interactome, MassIVE) |
+| Method or software, other | 27 | |
+
+Candidate row added to section 7d: **32** = published supplementary data not otherwise held (to be prioritized;
+start with the field geochemistry, hydrology, amplicon and enrichment papers whose data is not already in CORAL).
 
