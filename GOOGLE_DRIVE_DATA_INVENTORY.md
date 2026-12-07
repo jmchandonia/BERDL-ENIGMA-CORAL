@@ -567,6 +567,43 @@ data check. Nothing has been compared with CORAL yet.
 | Protein interaction / structure | 10 | Shatsky 2016 (DvH interactome, MassIVE) |
 | Method or software, other | 27 | |
 
+### Second pass, 2026-12-07: supplementary files opened and scored
+
+The first pass read what papers say about their data. The second opened the files (working area
+`/scratch/jmc/enigma_si_survey`, not in the repository): supplementary archives from Europe PMC for 268 of the 273
+papers with PMC full text; figshare-hosted files (ACS, Taylor & Francis) for 28 papers without; Elsevier files for 8
+field papers (names read from the article pages in the user's browser, files from Elsevier's public file server);
+Springer Nature files for 2. 174 papers have table-like files; 1,010 structured tables from 106 papers were opened and
+each scored for Oak Ridge well codes, CORAL strain names and CORAL sample names.
+
+Tables: `data_catalog/enigma_publications_si_tables.tsv` (1,401 rows: one per sheet, Word table or PDF text block,
+with header, size and identifier counts), `enigma_publications_repository_links.tsv` (3,528 links from NCBI, Europe PMC
+and DataCite for 328 papers), `enigma_publications_osti.tsv` (112 papers without PMC text: OSTI record, manuscript,
+accessions), `enigma_publications_browser_notes.tsv` (what the article pages list).
+
+Strongest tables (site or isolate identifiers):
+
+| Paper | Table | Size | Identifiers |
+| --- | --- | --- | --- |
+| Tian 2020, Microbiome | Table S1 | 104 x 9 | 96 wells, 103 CORAL sample names |
+| Hemme 2016, mBio | Table S1 | 109 x 4 | 98 wells |
+| Ning 2024, Nat Microbiol | source data (12 xlsx) | up to 7,012 x 76; 96 x 197 | 91 wells; also KBase 145709 |
+| He 2018, mBio | Table S1 | 73 x 11 | 65 wells |
+| Kothari 2021, mSystems | Table S2 | 1,000 x 26 | 261 CORAL strains, 23 wells |
+| Carlson 2018, ISME J | Table S6 | 208 x 42 | 193 CORAL strains |
+| Carim 2021, ISME J | Table S21 | 133 x 6 | 117 CORAL strains |
+| de Raad 2022 | Table 1 | 1,000 x 22 | 109 CORAL strains |
+| Kothari 2019, mSystems | Table S1 | 59 x 9 | 54 CORAL strains |
+| Goff 2024, ISME Commun | sequencing metadata | 61 x 8 | 17 wells, 24 CORAL sample names |
+| Jenkins 2017 | Table 3 | 200 x 130 | 32 CORAL strains |
+| Michael 2024, Water Res | 2 xlsx | | FW215, FW216, GP01, GP03 (EVO injections); SRA PRJNA1084851 |
+| Hunt 2024, ES&T | SI pdf | 13 pages | 6 wells, 19 CORAL sample names (N2O flux, isotopes) |
+
+Limits: PDF tables are searched for identifiers, not parsed; "well in CORAL" matching is by code only and CORAL names
+ported wells differently (FW-602-26), so the counts mean "about the site", not "missing from CORAL"; three Wiley files
+(Deng 2016, Ge 2018, Hunt 2022) were read about but not fetched; two bioRxiv preprints, Putt 2022 and 53 non-field
+papers without PMC text were not pursued; 5 PMC papers returned server errors. Not yet compared with CORAL's bricks.
+
 Candidate row added to section 7d: **32** = published supplementary data not otherwise held (to be prioritized;
 start with the field geochemistry, hydrology, amplicon and enrichment papers whose data is not already in CORAL).
 

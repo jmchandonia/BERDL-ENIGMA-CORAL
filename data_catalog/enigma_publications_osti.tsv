@@ -1,0 +1,113 @@
+row	year	first_author	doi	journal	osti_id	fulltext	pdf_pages	mentions_supporting_info	accessions	data_sentences	coral_ids	site_ids_not_in_coral
+4	2026	Wu	10.1038/s43017-026-00813-y	Nature Reviews Earth & Environment	3484765	https://www.osti.gov/servlets/purl/3484765	59	1			0: 	0: 
+8	2026	Mishra S	10.1038/s41587-026-03373-0	Nature biotechnology								
+9	2026	Huang J	10.64898/2026.04.08.717106	bioRxiv								
+10	2026	Northen TR	10.64898/2026.02.23.707520	bioRxiv								
+11	2026	Perry EK	10.64898/2026.11.06.764671	bioRxiv								
+12	2026	Chakraborty R	10.21203/rs.3.rs-11225303/v1	Research Square								
+18	2025	Zik JJ	10.1126/science.adt7685	Science (New York, N.Y.)	2997823	https://www.osti.gov/servlets/purl/2997823	77	4	10.5061/dryad.7d7wm3840; 10.6084/m9.figshare.29382974.v1	1022 1023 Data and materials availability: 22 1024 All data are available in the main text and the supplementary materials.	0: 	0: 
+19	2025	Joachimiak MP	10.1101/2022.08.26.505372	bioRxiv								
+20	2025	Li X	10.1101/2025.06.18.660470	bioRxiv								
+21	2025	Price MN	10.1101/2024.10.14.618325	bioRxiv	17430642	https://www.osti.gov/servlets/purl/17430642	31	0	10.6084/m9.figshare.32680413.v1; GCA_022072225.1; GCF_000195895.1	The standard amino acids [1], but in many of their genomes, the genes for some bio- RB-TnSeq data is available from the Fitness synthetic enzymes cannot be identified. || The mass spectrome- gaps make it challenging to predict the growth requirements of an organism from its try data is available at GNPS2 (positive mode: genome sequence, except for well-studied groups such as Enterobacteria or Pseu- https://gnps2.	8: FW104-10B01; FW104-10B01.; FW510-R12; FW510-R12.; FW510-T8; FW510-T8.; GW460-11-11-14-LB5; GW460-12-10-14-LB2	3: GW90; GW95; HL 3
+22	2025	Song F	10.1101/2025.09.29.679331	bioRxiv								
+24	2024	Biggs	10.17504/protocols.io.q26g71311gwz/v1									
+28	2024	Hunt KA	10.1021/acs.est.3c07972	Environmental science & technology	2426897	https://www.osti.gov/servlets/purl/2426897						
+29	2024	Michael JP	10.1016/j.watres.2024.121460	Water research	2326252							
+30	2024	Ning D	10.1038/s41564-023-01573-x	Nature microbiology	2281000	https://www.osti.gov/servlets/purl/2281000	72	24	mgp8190	The 16S rRNA gene 591 sequencing data are from our previous study42 and available in MG-RAST with accession 592 code mgp8190 593 (http://metagenomics. || The 16S rRNA gene 591 sequencing data are from our previous study42 and available in MG-RAST with accession 592 code mgp8190 593 (http://metagenomics.	0: 	0: 
+31	2024	Price MN	10.1101/2024.10.14.618325	bioRxiv	17430642	https://www.osti.gov/servlets/purl/17430642	31	0	10.6084/m9.figshare.32680413.v1; GCA_022072225.1; GCF_000195895.1	The standard amino acids [1], but in many of their genomes, the genes for some bio- RB-TnSeq data is available from the Fitness synthetic enzymes cannot be identified. || The mass spectrome- gaps make it challenging to predict the growth requirements of an organism from its try data is available at GNPS2 (positive mode: genome sequence, except for well-studied groups such as Enterobacteria or Pseu- https://gnps2.	8: FW104-10B01; FW104-10B01.; FW510-R12; FW510-R12.; FW510-T8; FW510-T8.; GW460-11-11-14-LB5; GW460-12-10-14-LB2	3: GW90; GW95; HL 3
+33	2024	Price MN	10.1101/2023.03.17.533168	bioRxiv								
+34	2024	Shi ZJ	10.1101/2022.04.05.481366	bioRxiv								
+37	2024	Saichek NR	10.1101/2021.05.12.443848	bioRxiv								
+50	2023	Thorgersen MP	10.1016/j.envpol.2023.122674	Environmental pollution (Barking, Essex : 1987)	2007162	https://www.osti.gov/servlets/purl/2007162	42	6		Acidic uranium nitrate was among the primary wastes deposited at the S-3 76 Ponds, but waste from remote sites including East Tennessee Technology Park and X-10 sites 77 at ORR, Savannah River site, and Idaho National Engineering Lab was also placed within these 78 reservoirs.	12: EB106; EB106.; EB271; EB271.; FW104; FW106; FWB306; GW066; GW271; MT123; MT123.; MT58	0: 
+65	2022	Hunt KA	10.1002/bit.28155	Biotechnology and bioengineering	1874049	https://www.osti.gov/servlets/purl/1874049	26	5			0: 	0: 
+69	2022	Price M	10.1038/s41559-022-01936-3	Nature ecology & evolution	1901792	https://www.osti.gov/servlets/purl/1901792	3	0	10.6084/m9.figshare.20993512.v1; 10.6084/m9.figshare.9693689.v1	A list of the 127 bacteria, as well as a table comparing the spurious CarveMe “auxotrophies” to the GapMind annotations for those pathways and genomes, is available from figshare (https://doi.	0: 	0: 
+71	2022	Putt	10.3389/fenvs.2021.821882	Frontiers in Environmental Science	1839769							
+80	2022	West CG		book chapter, Impact through inquiry (UC Santa Cruz ISEE)								
+82	2022	Zheng W	10.1126/science.abm1483	Science (New York, N.Y.)	1959222	https://www.osti.gov/servlets/purl/1959222	24	7			0: 	1: HL120839
+84	2021	Hunt KA	10.1016/j.mimet.2021.106294	Journal of microbiological methods	1828000	https://www.osti.gov/servlets/purl/1828000	21	0			0: 	0: 
+106	2020	Moon JW	10.1016/j.chemosphere.2020.126951	Chemosphere	1617965							
+116	2020	Louie		book chapter, Comprehensive Natural Products III (Elsevier)								
+123	2019	Erbilgin O	10.1021/acschembio.8b01107	ACS chemical biology	1545148	https://www.osti.gov/servlets/purl/1545148	25	22			0: 	0: 
+126	2019	Krantz GP	10.1080/08927014.2019.1646731	Biofouling	1780729	https://www.osti.gov/servlets/purl/1780729						
+135	2019	Zelaya AJ	10.1016/j.watres.2019.114917	Water research	1607016	https://www.osti.gov/servlets/purl/1607016	15	5			6: FW301; FW301.; FW303; FW303.; FW305; FW305.	0: 
+137	2019	McKay LJ	10.1038/s41564-019-0362-4	Nature microbiology	1779059	https://www.osti.gov/servlets/purl/1779059	21	10	PRJNA492148		0: 	0: 
+141	2018	Duncombe TA	10.1021/acs.analchem.8b01989	Analytical chemistry	1779086	https://www.osti.gov/servlets/purl/1779086	5	5		Laser desorption ionization mass spectrometry (LDI-MS) has anes,12 can be similarly deposited atop silica or silicon sub- long been used to analyze a broad range of compounds, ranging strates via a simple condensation reaction to achieve various from metabolites to biopolymers.	0: 	0: 
+142	2018	Flowers JJ	10.1111/1758-2229.12619	Environmental microbiology reports	1777375	https://www.osti.gov/servlets/purl/1777375	12	12			0: 	0: 
+145	2018	Garber ME	10.1111/mmi.13909	Molecular microbiology	1440959	https://www.osti.gov/servlets/purl/1440959	36	5			0: 	0: 
+146	2018	Ge X	10.1111/1462-2920.14435	Environmental microbiology	1528691	https://www.osti.gov/servlets/purl/1528691	33	5			4: EB106; EB271; FW126; FW126.	0: 
+150	2018	Liu H	10.1016/j.copbio.2017.12.006	Current opinion in biotechnology	1477301	https://www.osti.gov/servlets/purl/1477301						
+152	2018	Otwell AE	10.1111/1462-2920.14378	Environmental microbiology	1777943	https://www.osti.gov/servlets/purl/1777943						
+154	2018	Paradis CJ	10.1016/j.jconhyd.2018.08.009	Journal of contaminant hydrology	1468668							
+156	2018	Price MN	10.1038/s41586-018-0124-0	Nature	1457011	https://www.osti.gov/servlets/purl/1457011						
+157	2018	Rajeev L	10.1111/1462-2920.14500	Environmental microbiology	1490210	https://www.osti.gov/servlets/purl/1490210	30	7		For these two organisms, only partial genome sequences are 223 available in GenBank, and TaoR binding sites are possibly located in non-sequenced regions.	0: 	2: DP0332.; DP4
+161	2018	de Raad M	10.1016/bs.coac.2018.06.006	Comprehensive Analytical Chemistry								
+162	2018	Hazen	10.1007/978-3-319-44535-9_5-1	Consequences of Microbial Interactions with Hydrocarbons, Oils, and Lipids: Biodegradation and Bioremediation	1471860							
+163	2018	Hazen	10.1007/978-3-319-44535-9_11-1	Consequences of Microbial Interactions with Hydrocarbons, Oils, and Lipids: Biodegradation and Bioremediation	1471858							
+164	2017	Baran R	10.1021/acschembio.6b00890	ACS chemical biology								
+166	2017	de Raad M	10.1021/acs.analchem.6b05004	Analytical chemistry	1393241	https://www.osti.gov/servlets/purl/1393241	7	3			0: 	0: 
+170	2017	King AJ	10.1021/acs.est.6b04751	Environmental science & technology	1348330	https://www.osti.gov/servlets/purl/1348330	27	3	SRP072431	257 Data Accessibility: Data have been deposited into the public GenBank SRA under the accession 258 number SRP072431.	1: FW305	0: 
+171	2017	Majumder	10.4236/ojic.2017.72003	Open Journal of Inorganic Chemistry	1779085	https://www.osti.gov/servlets/purl/1779085	33	0			0: 	0: 
+172	2017	Paradis	10.1007/s10040-017-1672-3	Hydrogeology Journal	1471864	https://www.osti.gov/servlets/purl/1471864	13	0			11: FW218; FW220; FW221; FW222; FW223; FW224; FW225; FW225.; FW227; FW229; FW230	0: 
+175	2017	Thompson AW	10.1111/1462-2920.13764	Environmental microbiology	1777942	https://www.osti.gov/servlets/purl/1777942						
+182	2017	Zhang P	10.1021/acs.est.6b02980	Environmental science & technology	1394592	https://www.osti.gov/servlets/purl/1394592	29	26		Nucleotide sequence accession numbers are given in parentheses for the 28 703 following organisms: Desulfovibrio desulfuricans (AJ289157), Desulfovibrio 853 (AY015495), 704 Desulfovibrio simplex (U78738), Desulfovibrio sp.	0: 	0: 
+188	2016	Fischer CR	10.1016/j.abb.2015.08.021	Archives of biochemistry and biophysics	1333754							
+189	2016	Gao J	10.1021/acs.analchem.5b03452	Analytical chemistry	1474922	https://www.osti.gov/servlets/purl/1474922						
+191	2016	Kosina SM	10.1021/acssynbio.5b00236	ACS synthetic biology	1429352	https://www.osti.gov/servlets/purl/1429352						
+200	2016	Rocha AM	10.1016/j.bios.2016.05.098	Biosensors & bioelectronics	1255343							
+204	2016	Thorgersen	10.21769/bioprotoc.1818	BIO-PROTOCOL								
+207	2016	Hazen	10.1128/9781555818821.ch5.1.6	Manual of Environmental Microbiology	1408597							
+208	2016	Lubbe	10.1007/978-3-319-46326-1_5	Microbial Metabolomics								
+212	2016	de Raad M	10.1016/j.cbpa.2015.10.012	Current opinion in chemical biology	1437950	https://www.osti.gov/servlets/purl/1437950	13	0			0: 	0: 
+213	2016	Paradis CJ	10.1016/j.jconhyd.2016.02.002	Journal of contaminant hydrology	1237977							
+216	2015	Brewer S	10.1016/j.mimet.2015.05.018	Journal of microbiological methods								
+220	2015	Deng Y	10.1111/1462-2920.12981	Environmental microbiology	1325419	https://www.osti.gov/servlets/purl/1325419	59	14			0: 	0: 
+224	2015	Korte HL	10.1021/es504484m	Environmental science & technology	1779302	https://www.osti.gov/servlets/purl/1779302	24	2			0: 	0: 
+228	2015	Raman AV	10.1111/1758-2229.12225	Environmental microbiology reports	1401125							
+229	2015	Ramos AR	10.1111/1462-2920.12689	Environmental microbiology								
+235	2015	Swenson TL	10.1016/j.soilbio.2014.10.007	Soil biology & biochemistry	1511423	https://www.osti.gov/servlets/purl/1511423	37	0			0: 	0: 
+236	2015	Thompson AW	10.1016/j.mimet.2015.07.009	Journal of microbiological methods	1246549							
+240	2015	Zhang P	10.1021/acs.est.5b00024	Environmental science & technology	1470905							
+244	2015	Rabus R	10.1016/bs.ampbs.2015.05.002	Advances in microbial physiology								
+245	2015	Fels		Ph.D. thesis, University of Missouri								
+246	2015	Korte		Ph.D. thesis, University of Missouri								
+247	2015	Silva LP	10.1016/j.copbio.2015.03.015	Current opinion in biotechnology	1242553							
+253	2014	Butland		FASEB Journal (meeting abstract)								
+261	2014	Lancaster WA	10.1039/c4mt00050a	Metallomics : integrated biometal science	1129620							
+262	2014	Meyer B	10.1111/1462-2920.12405	Environmental microbiology	1511381							
+264	2014	Novichkov PS	10.1111/1462-2920.12273	Environmental microbiology								
+272	2014	Shatsky M	10.1016/j.jsb.2014.03.017	Journal of structural biology	1198096							
+273	2014	Tu Q	10.1111/1755-0998.12239	Molecular ecology resources								
+278	2014	He Z	10.1016/j.copbio.2011.12.021	Current opinion in biotechnology	1154202							
+282	2013	Baran R	10.1021/cb300477w	ACS chemical biology								
+283	2013	Baran R	10.1021/ac402180c	Analytical chemistry								
+289	2013	Dubinsky EA	10.1021/es401676y	Environmental science & technology								
+292	2013	Hazen TC	10.1016/j.copbio.2012.10.020	Current opinion in biotechnology	1408599							
+296	2013	Krumholz LR	10.1099/mic.0.063818-0	Microbiology (Reading, England)								
+297	2013	Louie KB	10.1021/ac402240q	Analytical chemistry								
+302	2013	Novichkov PS	10.1111/1462-2920.12273	Environmental microbiology								
+308	2013	Rübel O	10.1021/ac402540a	Analytical chemistry	1164808	https://www.osti.gov/servlets/purl/1164808	27	12			0: 	0: 
+309	2013	Shatsky M	10.1016/j.jsb.2013.08.006	Journal of structural biology								
+316	2013	Zhou A	10.1021/es4018656	Environmental science & technology								
+319	2013	He	10.1007/978-1-4614-6418-1_760-4	Encyclopedia of Metagenomics								
+320	2013	Northen	10.1017/cbo9780511718786.029	Fundamentals of Materials for Energy and Environmental Sustainability								
+321	2013	Preheim SP	10.1016/b978-0-12-407863-5.00018-6	Methods in enzymology								
+322	2013	Stahl	10.1007/978-3-642-30123-0_34	The Prokaryotes								
+323	2013	Van Nostrand	10.1007/0-387-32892-0_17	Advanced Techniques in Diagnostic Microbiology								
+326	2013	Fischer CR	10.1021/cb400210q	ACS chemical biology								
+328	2013	Kang S	10.1111/1574-6941.12152	FEMS microbiology ecology								
+330	2013	Rübel O	10.1021/ac402540a	Analytical chemistry	1164808	https://www.osti.gov/servlets/purl/1164808	27	12			0: 	0: 
+336	2012	Borglin S	10.1016/j.copbio.2011.12.006	Current opinion in biotechnology	1034387							
+338	2012	Chakraborty R	10.1016/j.copbio.2012.01.015	Current opinion in biotechnology	1082199	https://www.osti.gov/servlets/purl/1082199	9	0			1: FW106	0: 
+339	2012	Chakraborty R	10.1016/j.mimet.2011.05.005	Journal of microbiological methods	1048254	https://www.osti.gov/servlets/purl/1048254	7	0			0: 	0: 
+341	2012	David LA	10.1038/nature09649	Nature								
+347	2012	Greving M	10.1007/s00216-012-5908-8	Analytical and bioanalytical chemistry	1153215							
+348	2012	Han BG	10.1016/j.jsb.2012.04.025	Journal of structural biology								
+350	2012	Hazen TC	10.1016/j.copbio.2012.04.004	Current opinion in biotechnology								
+351	2012	He Z	10.1016/j.copbio.2011.11.001	Current opinion in biotechnology	1154201							
+352	2012	He Z	10.1016/j.copbio.2011.12.021	Current opinion in biotechnology	1154202							
+362	2012	He Z	10.1016/j.copbio.2011.12.021	Current opinion in biotechnology	1154202							
+369	2012	Baidoo EE	10.1007/978-1-61779-827-6_9	Methods in molecular biology (Clifton, N.J.)								
+370	2012	Dong M	10.1007/978-1-61779-821-4_30	Methods in molecular biology (Clifton, N.J.)								
+371	2012	Vaccaro	10.1002/9780470559277.ch120031	Current Protocols in Chemical Biology								
+374	2012	Brodie EL	10.1016/j.chemosphere.2011.07.021	Chemosphere	1154197							
+385	2012	Zhou	10.1038/nclimate1331	Nature Climate Change								
