@@ -56,7 +56,7 @@ T.update({"microbial growth": "DA:0000019", "strain": "ME:0000042", "strain ID":
           "lower": "ME:0000341", "confidence": "ME:0000160", "confidence unit": "ME:0000380", "statistic": "ME:0000146",
           "relative growth": "ME:0000529", "growth inhibition": "ME:0000530", "half maximal inhibitory concentration": "ME:0000531",
           "confidence interval bound": "ME:0000532", "molar": "UO:0000062", "millimolar": "UO:0000063",
-          "ENIGMA Microbial Isolation Characterization": "ENIGMA:0000004", "Arkin Lab": "ENIGMA:0000036"})
+          "ENIGMA Microbial Isolation Characterization": "ENIGMA:0000004", "Deutschbauer Lab": "ENIGMA:0000058"})
 
 # Table S6 treatment columns, in file order: label as printed, normalized label, pH stated in the label, and for
 # single-ion treatments the Table S1 column whose ">5% Rhodanobacter" average is the dose
@@ -148,7 +148,7 @@ def build_screen(wb, strains: set[str]):
         bool_var("growth inhibition", [ctx("method", sval("growth more than 2 standard deviations below the mean of the no-stress control cultures"))], calls),
     ]
     array_context = [
-        ctx("ENIGMA campaign", oterm_value("ENIGMA Microbial Isolation Characterization")), ctx("personnel", oterm_value("Arkin Lab")),
+        ctx("ENIGMA campaign", oterm_value("ENIGMA Microbial Isolation Characterization")), ctx("personnel", oterm_value("Deutschbauer Lab")),
         ctx("publication", sval(f"doi:{DOI}")), ctx("media name", sval("R2A, buffered")),
         comment(f"Source: Table S6 ('Arrayed Isolates') of the Supplementary Tables file (41396_2018_328_MOESM2_ESM.xlsx) of Carlson et al., ISME J 2019, "
                 f"doi:{DOI}: sensitivity of arrayed Oak Ridge isolates to individual inorganic ions, ion mixtures and pH. The table has 194 rows for 193 "
@@ -166,7 +166,7 @@ def build_screen(wb, strains: set[str]):
                 "contaminated-well flag (properties of the isolates). The OD600 readings behind the percentages are not in the supplement"),
     ]
     b = brick("carlson_isolate_ion_sensitivity_2018",
-              "Arkin Lab growth of 193 Oak Ridge isolates under 17 inorganic-ion, ion-mixture and pH treatments at contaminated-groundwater concentrations "
+              "Deutschbauer Lab growth of 193 Oak Ridge isolates under 17 inorganic-ion, ion-mixture and pH treatments at contaminated-groundwater concentrations "
               "(Carlson et al. 2018, Table S6): growth relative to no-stress controls and the inhibition call",
               "microbial growth", array_context, [dim_strain, dim_treat], variables)
     return b, ids, {"inhibited_cells": sum(calls), "cells": len(calls), "growth_min": min(growth), "growth_max": max(growth)}
@@ -271,7 +271,7 @@ def build_ic50(wb, strains: set[str]):
             bool_var("below", flag, cols[pre + "_below"]),
         ]
     array_context = [
-        ctx("ENIGMA campaign", oterm_value("ENIGMA Microbial Isolation Characterization")), ctx("personnel", oterm_value("Arkin Lab")),
+        ctx("ENIGMA campaign", oterm_value("ENIGMA Microbial Isolation Characterization")), ctx("personnel", oterm_value("Deutschbauer Lab")),
         ctx("publication", sval(f"doi:{DOI}")),
         comment(f"Source: Table S5 ('IC50s') and Table S3 ('80 Inorganic Ion Array') of the Supplementary Tables file (41396_2018_328_MOESM2_ESM.xlsx) of "
                 f"Carlson et al., ISME J 2019, doi:{DOI}: IC50 of 80 inorganic compounds for Rhodanobacter sp. FW104-10B01 and Pseudomonas fluorescens "
@@ -295,7 +295,7 @@ def build_ic50(wb, strains: set[str]):
                 "in the supplement"),
     ]
     b = brick("carlson_inorganic_ion_ic50_2018",
-              "Arkin Lab IC50s of 80 inorganic compounds for Rhodanobacter sp. FW104-10B01 and Pseudomonas fluorescens FW300-N2E2 under 11 growth "
+              "Deutschbauer Lab IC50s of 80 inorganic compounds for Rhodanobacter sp. FW104-10B01 and Pseudomonas fluorescens FW300-N2E2 under 11 growth "
               "conditions, with 95% confidence interval bounds (Carlson et al. 2018, Table S5)",
               "microbial growth", array_context, [dim_cmp, dim_cond], variables)
     return b, dict(sorted(stats.items())), sum(1 for p in params if p), fixes

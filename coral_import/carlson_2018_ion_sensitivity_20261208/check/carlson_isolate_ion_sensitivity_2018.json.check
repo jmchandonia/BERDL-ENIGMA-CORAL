@@ -1,6 +1,6 @@
 property: data variables type <ME:0000293> = Microbial Growth <DA:0000019>
 property: ENIGMA Campaign <ENIGMA:0000002> = ENIGMA Microbial Isolation Characterization <ENIGMA:0000004>
-property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Arkin Lab <ENIGMA:0000036>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Deutschbauer Lab <ENIGMA:0000058>
 property: publication <ME:0000432> = doi:10.1038/s41396-018-0328-1
 property: media name <ME:0000049> = R2A, buffered
 property: comment <ME:0000011> = Source: Table S6 ('Arrayed Isolates') of the Supplementary Tables file (41396_2018_328_MOESM2_ESM.xlsx) of Carlson et al., ISME J 2019, doi:10.1038/s41396-018-0328-1: sensitivity of arrayed Oak Ridge isolates to individual inorganic ions, ion mixtures and pH. The table has 194 rows for 193 isolates: FW305-37 is listed twice with different results, kept here as replicate series 1 and 2 in table order

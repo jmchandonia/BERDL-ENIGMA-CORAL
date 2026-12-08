@@ -1,6 +1,6 @@
 {
  "name": "carlson_inorganic_ion_ic50_2018.hndarray",
- "description": "Arkin Lab IC50s of 80 inorganic compounds for Rhodanobacter sp. FW104-10B01 and Pseudomonas fluorescens FW300-N2E2 under 11 growth conditions, with 95% confidence interval bounds (Carlson et al. 2018, Table S5)",
+ "description": "Deutschbauer Lab IC50s of 80 inorganic compounds for Rhodanobacter sp. FW104-10B01 and Pseudomonas fluorescens FW300-N2E2 under 11 growth conditions, with 95% confidence interval bounds (Carlson et al. 2018, Table S5)",
  "data_type": {
   "term_name": "Microbial Growth",
   "oterm_ref": "DA:0000019",
@@ -39,8 +39,8 @@
    },
    "value": {
     "scalar_type": "oterm_ref",
-    "oterm_ref": "ENIGMA:0000036",
-    "string_value": "Arkin Lab"
+    "oterm_ref": "ENIGMA:0000058",
+    "string_value": "Deutschbauer Lab"
    }
   },
   {

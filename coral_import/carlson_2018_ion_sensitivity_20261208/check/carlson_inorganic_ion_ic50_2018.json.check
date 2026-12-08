@@ -1,6 +1,6 @@
 property: data variables type <ME:0000293> = Microbial Growth <DA:0000019>
 property: ENIGMA Campaign <ENIGMA:0000002> = ENIGMA Microbial Isolation Characterization <ENIGMA:0000004>
-property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Arkin Lab <ENIGMA:0000036>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Deutschbauer Lab <ENIGMA:0000058>
 property: publication <ME:0000432> = doi:10.1038/s41396-018-0328-1
 property: comment <ME:0000011> = Source: Table S5 ('IC50s') and Table S3 ('80 Inorganic Ion Array') of the Supplementary Tables file (41396_2018_328_MOESM2_ESM.xlsx) of Carlson et al., ISME J 2019, doi:10.1038/s41396-018-0328-1: IC50 of 80 inorganic compounds for Rhodanobacter sp. FW104-10B01 and Pseudomonas fluorescens FW300-N2E2 under 11 growth conditions
 property: comment <ME:0000011> = IC50 is the concentration (M) that inhibits growth (OD600) by 50% relative to cultures without the compound, from dose-response fits; the confidence interval bounds are the lower and upper bounds of the 95% confidence interval of the fit. Per the methods, the 24-h time point was used for most dose-response analyses and 48 h for comparisons between FW300-N2E2 and FW104-10B01; the table does not say which applies to each column
