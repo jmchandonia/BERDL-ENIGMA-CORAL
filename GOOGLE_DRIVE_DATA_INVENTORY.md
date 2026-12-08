@@ -604,6 +604,17 @@ ported wells differently (FW-602-26), so the counts mean "about the site", not "
 (Deng 2016, Ge 2018, Hunt 2022) were read about but not fetched; two bioRxiv preprints, Putt 2022 and 53 non-field
 papers without PMC text were not pursued; 5 PMC papers returned server errors. Not yet compared with CORAL's bricks.
 
+Third pass, 2026-12-07 (user's browser session, with downloads allowed): Wiley supplementary files for 11 papers
+(20 files), bioRxiv for 6 preprints, 4 more Elsevier papers and 9 Nature/Springer papers; all rescored into
+`enigma_publications_si_tables.tsv`. None of these adds field-site tables beyond those listed above (Deng 2016 has
+Tables S1-S2 for the EVO injection). Not visited: two Science papers, Metallomics, Microbiology, FEMS Microbiology
+Ecology, one Research Square preprint, and about 30 reviews, chapters and protocols.
+
+Data held only by people (found through this survey): Putt 2022 (Front. Environ. Sci., CPT effects on shallow
+hydrogeology) rests on Level TROLL 400 logs and a geochemistry logger in the Area 3 monitoring wells (FW024, FW103,
+FW106, FW112, FW115, FW126-FW128) for October-November 2020. The paper has no supplementary files; the logs are not
+on the Drive, in the EDR or in CORAL (monitoring bricks for those wells end in January 2020).
+
 Candidate row added to section 7d: **32** = published supplementary data not otherwise held (to be prioritized;
 start with the field geochemistry, hydrology, amplicon and enrichment papers whose data is not already in CORAL).
 
