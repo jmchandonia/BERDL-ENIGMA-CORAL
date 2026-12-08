@@ -615,6 +615,17 @@ hydrogeology) rests on Level TROLL 400 logs and a geochemistry logger in the Are
 FW106, FW112, FW115, FW126-FW128) for October-November 2020. The paper has no supplementary files; the logs are not
 on the Drive, in the EDR or in CORAL (monitoring bricks for those wells end in January 2020).
 
+Compared against CORAL, 2026-12-07 (sync-20261125-134831, 834 current bricks):
+
+| Paper | Table | Result |
+|---|---|---|
+| Carlson 2018 (ISME J, 10.1038/s41396-018-0328-1) | S6: growth relative to control for 194 isolates under 17 conditions, with inhibition calls | **new**; all 194 isolates are CORAL Strains; no inhibition brick exists |
+| Carlson 2018 | S5: IC50 with 95% CI for 80 inorganic compounds x 11 strain/medium conditions (FW104-10B01, FW300-N2E2); S3 gives compound CAS numbers | **new** |
+| Carlson 2018 | S1: 100 Well Survey ion concentrations and genus abundances (214 samples) | derivable from Brick0000010 and the 100WS OTU bricks |
+| Ning 2024 (Nat Microbiol, 10.1038/s41564-023-01573-x) | per-sample stress index (MSI), iChao1, Shannon, assembly-process importance for 93 100WS samples | derived analysis of data already in CORAL; sample IDs match CORAL Samples; optional |
+| Hunt 2024 (ES&T, 10.1021/acs.est.3c07972) | supplement is one PDF: well/adapter characteristics, measurement schedule, metagenome statistics | N2O and CO2 flux values are in figures only; flux data not in CORAL; held by the Stahl lab |
+| Chakraborty 2026 preprint (10.21203/rs.3.rs-11225303/v1) | necromass exometabolomics for B. subtilis 168 and FW104-10B01; sorption to FW306 sediment | **new** |
+
 Candidate row added to section 7d: **32** = published supplementary data not otherwise held (to be prioritized;
 start with the field geochemistry, hydrology, amplicon and enrichment papers whose data is not already in CORAL).
 
