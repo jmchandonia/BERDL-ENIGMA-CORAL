@@ -629,3 +629,62 @@ Compared against CORAL, 2026-12-07 (sync-20261125-134831, 834 current bricks):
 Candidate row added to section 7d: **32** = published supplementary data not otherwise held (to be prioritized;
 start with the field geochemistry, hydrology, amplicon and enrichment papers whose data is not already in CORAL).
 
+---
+
+## 9. Import priority list across all sources (2026-12-07)
+
+Covers the team Drive (section 5), the My Drive copy (section 6), ipa and KBase (section 7) and published
+supplementary data (section 8). Per-table results of the publication comparison: `data_catalog/enigma_publications_vs_coral.tsv`.
+"New" means no current CORAL brick of that kind was found by name or description (834 bricks, sync-20261125-134831);
+values were not compared.
+
+### A. Ready to build now (nobody to ask, fits existing types)
+
+| Rank | Data | Source | Size | Notes |
+|---|---|---|---|---|
+| A1 | Isolate inhibition by metals, nitrate and pH; IC50s for 80 inorganic compounds | Carlson 2018, Tables S5, S6 | 194 isolates x 17 conditions; 80 x 11 | all isolates are CORAL Strains |
+| A2 | Link the 134 Arkin-lab metagenome read sets to samples and communities | CORAL records + Lauren Lui's description sheet (item 31) | 134 Reads | no new data; repairs provenance |
+| A3 | Mercury resistance of isolates | Kothari 2019, Tables S1-S3 | 54 isolates | goes with ipa `mercury/` (item 25) |
+| A4 | Tailocin sensitivity of isolates | Carim 2021, Table S21 | 117 isolates | |
+| A5 | Growth in defined media (NLDM, soil defined media) | de Raad 2022; Jenkins 2017 | 109 and about 30 isolates | growth parameters first; curves and exometabolites second |
+| A6 | Small items: Rhodanobacter growth by pH (Goff 2024); EcoFAB genomes, GW247 reads, B. cereus CPT56D genome, FW306 2016 assembly (item 29) | published SI; KBase | small | |
+| A7 | Legacy FRC database exports (2019) | ipa `field/` (item 27) | 41 MB | compare with CORAL first; may hold pre-2015 field and lab data |
+| A8 | 2009 EVO injection geochemistry, if Michael 2024 mmc5 adds it | Michael 2024 | 44 rows | check against Brick0002181 first |
+
+### B. Needs a modelling decision
+
+| Rank | Data | Source | Decision |
+|---|---|---|---|
+| B1 | Necromass exometabolomics and sediment sorption | Chakraborty 2026 preprint (Research Square) | treatments and sorbents as conditions; preprint status |
+| B2 | Necromass-amended enrichments: metabolites, pH (16S at NCBI) | Finley 2025 | samples and communities for the enrichments |
+| B3 | Nitrate-respiring enrichments on 94 carbon sources | Carlson 2020, Tables S1-S4 | community and condition records |
+| B4 | Growth yields on carbon-source mixtures | Perry 2026 preprint | 45 of 76 strains are not ENIGMA isolates |
+| B5 | Plasmids, plasmidomes, viral sequences, mobile elements | ipa `mercury/`, KBase 30804/39471/63776 (items 25, 30); Kothari 2019/2021; Goff 2024 | how to represent plasmids and viral contigs |
+| B6 | Spatiotemporal filters and bug traps FW301/FW303/FW305 | ipa `spatiotemporal/`, KBase 29349 (item 26); Zelaya 2019 | demultiplex with the barcode sheet |
+| B7 | PPI datasets; single-cell genomes | Drive `PPI data/`, ipa `ppi/` (item 15); KBase 54590 (item 28) | new data types |
+| B8 | Ning 2024 per-sample stress and assembly statistics | published source data | whether derived analyses belong in CORAL |
+
+### C. Waiting on people
+
+| Data | Waiting on |
+|---|---|
+| EnCom M6 metagenomes; Torben's and Lauren's assemblies and bins; KBase 2017 pilot assemblies; Oklahoma and Wu 2023 MAGs (items 13, 22-24; Tian 2020 bins) | naming scheme (Lauren Lui, Alexey Kazakov; emailed 2026-12-04); Lauren's access to Torben's directory |
+| RecycNec enrichment 16S (item 13) | Mingfei Chen |
+| 2022 Discovery nitrifying reactors (item 11) | Kris Hunt (chemistry) |
+| 2024 pilot TOC/TN and one IC run | Chakraborty lab |
+| CPT47 depths | Jinwoo Im |
+| Manual monitoring bricks after May 2026 | Fall 2026 campaign downloads |
+| Walian EM images; three unsequenced-strain records (items 18, 20) | separate threads |
+
+### D. Published but not obtainable from supplementary files
+
+Hunt 2024 N2O/CO2 flux (Stahl lab); He 2018 100 Well Survey GeoChip matrix (Zhou lab); Putt 2022 Level TROLL logs
+(not to be requested); in-field bioreactor chemistry (King 2017, Christensen 2018: PDF only); core-pilot sediment
+tables in PDFs (Moon 2020, Thorgersen 2023, Ge 2018: low priority, transcription needed).
+
+### Not candidates
+
+Fitness (RB-TnSeq) papers: covered by the Fitness Browser and `enigma.fitprivate`. Model-organism transcriptomics,
+proteomics and structures (Desulfovibrio, Methanococcus, Halobacterium, E. coli phage): outside CORAL's current scope.
+Derived tables of data already in CORAL (Smith 2015, Thorgersen 2015, Hemme 2016, Fan 2025, Carlson 2018 Table S1).
+

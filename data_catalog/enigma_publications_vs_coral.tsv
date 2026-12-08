@@ -1,0 +1,29 @@
+year	first_author	doi	table_or_data	content	against_coral	import_candidate
+2018	Carlson HK	10.1038/s41396-018-0328-1	Table S6	growth relative to control, 194 isolates x 17 conditions, inhibition calls	new; all 194 isolates are CORAL Strains	yes
+2018	Carlson HK	10.1038/s41396-018-0328-1	Table S5, S3	IC50 with 95% CI, 80 inorganic compounds x 11 strain/medium conditions; compound CAS numbers	new	yes
+2018	Carlson HK	10.1038/s41396-018-0328-1	Table S1	100 Well Survey ion concentrations and genus abundances, 214 samples	covered by Brick0000010 and 100WS OTU bricks (not value-checked)	no
+2019	Kothari A	10.1128/msystems.00588-19	Tables S1-S3	mercury resistance of 54 isolates (OD at 0/56/112/224 uM HgCl2, merA, plasmid uptake), qPCR	new; 54 isolates are CORAL Strains	yes
+2021	Carim S	10.1038/s41396-021-00921-1	Table S21 (S22)	tailocin sensitivity of 117 isolates to Pse04/Pse05 tailocins; orthogroup presence	new; 117 isolates are CORAL Strains	yes (S21)
+2022	de Raad M	10.3389/fmicb.2022.855331	Table_1.xlsx	NLDM vs R2A: max OD, lag, growth rate for 109 isolates; growth curves; exometabolite table	new; 109 isolates are CORAL Strains	yes
+2017	Jenkins S	10.3389/fmicb.2017.02618	Table3.XLSX	growth (OD) of about 30 isolates in R2A and soil defined media; summary screen	new; 30-32 isolates are CORAL Strains	yes
+2026	Perry EK	10.64898/2026.11.06.764671	media-1..9	growth yields of 76 strains (31 in CORAL) on defined mixtures of 64 carbon sources	new; preprint	yes, after publication or with modelling decision
+2024	Goff JL	10.1186/s40793-024-00570-9	docx tables 4, 5	Rhodanobacter strains: growth rate, lag, max OD by pH (25 rows)	new; small	yes (small)
+2018	Kosina SM	10.1186/s12866-018-1256-y	Table S3	exometabolite peak table for a few isolates (4,852 rows)	new; method demonstration	low
+2026	Chakraborty R	10.21203/rs.3.rs-11225303/v1	S1, S2, Tables S9-S10	necromass exometabolomics, B. subtilis 168 and FW104-10B01, 6 conditions x 3; sorption to FW306 sediment, clay, ferrihydrite	new; preprint	yes, needs modelling decision
+2025	Finley BK	10.1093/ismeco/ycaf006	metabolite table, pH table	necromass-amended enrichments: identified metabolites (about 1,000 x 146), pH by day; 16S at NCBI PRJNA1137404	new; no necromass data in CORAL	yes, needs samples/communities
+2020	Carlson HK	10.1038/s41396-020-0666-7	Tables S1-S4	nitrate-respiring enrichments on 94 carbon sources: OD, nitrite, ammonium, end products, strain abundances	new	yes, needs modelling decision
+2021	Kothari A	10.1128/msystems.00537-21	Tables S1-S7	200 groundwater viral sequences, host predictions, strain table (261 isolates)	viral sequences new; isolate table overlaps the isolate list	with plasmid decision (item 25, 30)
+2024	Ning D	10.1038/s41564-023-01573-x	source data	per-sample stress index, richness, Shannon, assembly-process importance, 93 100WS samples	derived from data in CORAL; sample IDs match	optional
+2020	Tian R	10.1186/s40168-020-00825-w	docx tables 1-6	100WS sample table; statistics for 12 metagenomes; 158 Patescibacteria bins	metagenomes = PRJNA513876 (Oklahoma set, item 24)	with metagenome naming
+2025	Fan Y	10.1186/s40168-025-02105-x	docx tables	functional summaries of the same 12 metagenomes	derived	no
+2018	He Z	10.1128/mbio.02435-17	Table S1	65 wells: U, pH, nitrate, CO2, CH4, N2O, sulfide, AODC	100WS field data in CORAL (Brick0002194; gases not value-checked); GeoChip matrix itself not in SI	GeoChip held by Zhou lab
+2016	Hemme CL	10.1128/mbio.02234-15	Table S1	percent Rhodanobacter per well, 98 wells	derived from 100WS 16S	no
+2024	Michael JP	10.1016/j.watres.2024.121460	mmc5, mmc6	EVO injection geochemistry by day for FW215, FW216, GP01, GP03, MLSB3 (44 rows); zOTU coefficients	2017 geochemistry and 2009+2017 16S in CORAL (Brick0002181-0002184); check whether mmc5 adds 2009 geochemistry	check
+2024	Goff JL	10.1093/ismeco/ycae064	Tables S1-S15	MGE catalog from 24 metagenome samples; geochemistry compiled from earlier papers	geochemistry covered; MGEs new sequence-derived data	with plasmid decision
+2024	Hunt KA	10.1021/acs.est.3c07972	PDF	well/adapter characteristics, schedule, metagenome statistics	flux values only in figures	no (Stahl lab holds data)
+2019	Zelaya AJ	10.1016/j.watres.2019.114917	PDF	FW301/FW303/FW305 three-month series	reads on ipa spatiotemporal/ (item 26); geochemistry only in PDF	with item 26
+2020	Moon JW	10.1016/j.chemosphere.2020.126951	PDF	EB106/EB271 core sediment and pore water characterization	core pilot bricks exist; PDF tables not compared	low
+2023	Thorgersen M	10.1016/j.envpol.2023.122674	PDF	BCR sequential extraction, EB106/EB271 core segments	no sequential-extraction brick; PDF tables only	low
+2018	Ge X	10.1111/1462-2920.14435	PDF	Mo/Fe/Al in EB106/EB271 sediment	PDF only	low
+2022	Putt	10.3389/fenvs.2021.821882	none	Level TROLL logs Oct-Nov 2020, Area 3 wells	not in CORAL, Drive or EDR	no (user: do not request)
+2015	Smith MB	10.1128/mbio.00326-15	-	100 Well Survey 16S and geochemistry	in CORAL	no
