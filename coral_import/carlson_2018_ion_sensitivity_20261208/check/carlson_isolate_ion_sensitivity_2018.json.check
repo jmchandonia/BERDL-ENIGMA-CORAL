@@ -1,0 +1,24 @@
+property: data variables type <ME:0000293> = Microbial Growth <DA:0000019>
+property: ENIGMA Campaign <ENIGMA:0000002> = ENIGMA Microbial Isolation Characterization <ENIGMA:0000004>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Arkin Lab <ENIGMA:0000036>
+property: publication <ME:0000432> = doi:10.1038/s41396-018-0328-1
+property: media name <ME:0000049> = R2A, buffered
+property: comment <ME:0000011> = Source: Table S6 ('Arrayed Isolates') of the Supplementary Tables file (41396_2018_328_MOESM2_ESM.xlsx) of Carlson et al., ISME J 2019, doi:10.1038/s41396-018-0328-1: sensitivity of arrayed Oak Ridge isolates to individual inorganic ions, ion mixtures and pH. The table has 194 rows for 193 isolates: FW305-37 is listed twice with different results, kept here as replicate series 1 and 2 in table order
+property: comment <ME:0000011> = Isolates were grown aerobically in buffered R2A with each treatment at the mean concentration observed in 100 Well Survey groundwater samples with more than 5% Rhodanobacter; growth was read as OD600. 'relative growth' is growth as a percentage of the isolate's no-stress control cultures (the sheet's column heading; the table title calls it '% inhibition', but values near 100 carry the call 'No'). 'growth inhibition' is the paper's call: growth at least 2 standard deviations below the mean of the positive (no-stress) controls, so the cut-off differs by isolate and cannot be recomputed from the percentage
+property: comment <ME:0000011> = Treatments ('media addition') are named as in the table. pH is given only where the table states it. 'concentration' is the dose of the single-ion treatments Ca, nitrate, U, Mn, Al, Cd, Zn, Co and Ni, taken from the row 'Average concentration in wells with >5% Rhodanobacter' of the same file's Table S1; it is null for the mixtures and pH treatments (several components), for 'all other parameters', and for Cr(VI) and Cr(III), for which Table S1 has only total Cr (0.00215 mM)
+property: comment <ME:0000011> = Not taken from Table S6: RDP taxonomy, GenBank 16S accession, isolation conditions, source well, PTMW02 sequence type and the contaminated-well flag (properties of the isolates). The OD600 readings behind the percentages are not in the supplement
+dim: strain <ME:0000042>
+dim_var: strain ID <ME:0000044>
+dim_var: replicate series <ME:0000005> (count unit <UO:0000189>)
+dim_size: 194
+dim: condition <ME:0000006>
+dim_var: media addition <ME:0000052>
+dim_var: pH <ME:0000121> (pH <UO:0000196>)
+dim_var: concentration <ME:0000129>; category <ME:0000013> = media addition (millimolar <UO:0000063>)
+composite_microtype: concentration, category=media addition, millimolar
+dim_size: 17
+data_var: relative growth <ME:0000529>; measurement <ME:0000120> = optical density <ME:0000127>; relative <ME:0000020> = no-stress control cultures (percent <UO:0000187>)
+composite_microtype: relative growth, measurement=optical density, relative=no-stress control cultures, percent
+data_var: growth inhibition <ME:0000530>; method <ME:0000007> = growth more than 2 standard deviations below the mean of the no-stress control cultures
+composite_microtype: growth inhibition, method=growth more than 2 standard deviations below the mean of the no-stress control cultures
+Generic is OK!

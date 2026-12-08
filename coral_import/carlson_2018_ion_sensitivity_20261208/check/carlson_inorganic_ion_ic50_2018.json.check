@@ -1,0 +1,48 @@
+property: data variables type <ME:0000293> = Microbial Growth <DA:0000019>
+property: ENIGMA Campaign <ENIGMA:0000002> = ENIGMA Microbial Isolation Characterization <ENIGMA:0000004>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Arkin Lab <ENIGMA:0000036>
+property: publication <ME:0000432> = doi:10.1038/s41396-018-0328-1
+property: comment <ME:0000011> = Source: Table S5 ('IC50s') and Table S3 ('80 Inorganic Ion Array') of the Supplementary Tables file (41396_2018_328_MOESM2_ESM.xlsx) of Carlson et al., ISME J 2019, doi:10.1038/s41396-018-0328-1: IC50 of 80 inorganic compounds for Rhodanobacter sp. FW104-10B01 and Pseudomonas fluorescens FW300-N2E2 under 11 growth conditions
+property: comment <ME:0000011> = IC50 is the concentration (M) that inhibits growth (OD600) by 50% relative to cultures without the compound, from dose-response fits; the confidence interval bounds are the lower and upper bounds of the 95% confidence interval of the fit. Per the methods, the 24-h time point was used for most dose-response analyses and 48 h for comparisons between FW300-N2E2 and FW104-10B01; the table does not say which applies to each column
+property: comment <ME:0000011> = Where the table prints a limit instead of a number ('>0.005', '<0.0000024': the estimate lies outside the tested concentration range), the value is null, 'above' or 'below' is true, and the printed limit is in 'concentration, category = tested concentration limit'; this is done separately for the IC50 and for each bound
+property: comment <ME:0000011> = Conditions: strain; medium (R2A, LB, King's B, or the chemically defined minimal medium of the same file's Table S4 with glucose or lactate; '0.25x minerals' as labelled); electron acceptor dioxygen for the table's 'aerobic' and nitrate for its 'nitrate' (anaerobic, nitrate-respiring) columns; replicate series 2 for the columns the table labels '(2)'. Compounds ('media addition') are named as in the table, with the CAS number and stock concentration of Table S3; 'ORFRC field survey parameter' is the table's first column and is given only for the compound listed against a parameter measured in the field survey
+property: comment <ME:0000011> = CAS numbers are those of Table S3, null for the eight metal-NTA complexes ('synthetic, see methods'). Seven were restored from spreadsheet damage and verified with the CAS check digit (five had been converted to dates, two had a zero-padded check digit): Sodium perchlorate monohydrate: 2151829 -> 7791-07-3; Sodium Chlorate: 2146053 -> 7775-09-9; rubidium chloride: 2151958 -> 7791-11-9; Calcium chloride dihydrate: 10035-04-08 -> 10035-04-8; Ammonium chloride: 12125-02-09 -> 12125-02-9; Hydroxylamine hydrochloride: 1304222 -> 5470-11-1; Palladium(II) chloride: 2099324 -> 7647-10-1
+property: comment <ME:0000011> = Not taken: the selectivity indices of Table S5 (ratios of these IC50s with a non-overlap test). The dose-response OD600 readings are not in the supplement
+dim: molecule <ME:0000027>
+dim_var: media addition <ME:0000052>
+dim_var: CAS registry number <ME:0000428>
+dim_var: category <ME:0000013>; category <ME:0000013> = ORFRC field survey parameter
+composite_microtype: category, category=ORFRC field survey parameter
+dim_var: concentration <ME:0000129>; category <ME:0000013> = stock solution (molar <UO:0000062>)
+composite_microtype: concentration, category=stock solution, molar
+dim_size: 80
+dim: condition <ME:0000006>
+dim_var: strain ID <ME:0000044>
+dim_var: media name <ME:0000049>
+dim_var: electron acceptor <ME:0000058>
+dim_var: replicate series <ME:0000005> (count unit <UO:0000189>)
+dim_size: 11
+data_var: half maximal inhibitory concentration <ME:0000531> (molar <UO:0000062>)
+data_var: concentration <ME:0000129>; category <ME:0000013> = tested concentration limit; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531> (molar <UO:0000062>)
+composite_microtype: concentration, category=tested concentration limit, measurement=half maximal inhibitory concentration, molar
+data_var: above <ME:0000362>; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531>; relative <ME:0000020> = tested concentration range
+composite_microtype: above, measurement=half maximal inhibitory concentration, relative=tested concentration range
+data_var: below <ME:0000363>; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531>; relative <ME:0000020> = tested concentration range
+composite_microtype: below, measurement=half maximal inhibitory concentration, relative=tested concentration range
+data_var: confidence interval bound <ME:0000532>; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531>; position <ME:0000339> = lower <ME:0000341>; confidence <ME:0000160> = 0.95 (confidence unit <ME:0000380>) (molar <UO:0000062>)
+composite_microtype: confidence interval bound, measurement=half maximal inhibitory concentration, position=lower, confidence=0.95, confidence unit, molar
+data_var: concentration <ME:0000129>; category <ME:0000013> = tested concentration limit; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531>; statistic <ME:0000146> = confidence interval bound <ME:0000532>; position <ME:0000339> = lower <ME:0000341> (molar <UO:0000062>)
+composite_microtype: concentration, category=tested concentration limit, measurement=half maximal inhibitory concentration, statistic=confidence interval bound, position=lower, molar
+data_var: above <ME:0000362>; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531>; statistic <ME:0000146> = confidence interval bound <ME:0000532>; position <ME:0000339> = lower <ME:0000341>; relative <ME:0000020> = tested concentration range
+composite_microtype: above, measurement=half maximal inhibitory concentration, statistic=confidence interval bound, position=lower, relative=tested concentration range
+data_var: below <ME:0000363>; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531>; statistic <ME:0000146> = confidence interval bound <ME:0000532>; position <ME:0000339> = lower <ME:0000341>; relative <ME:0000020> = tested concentration range
+composite_microtype: below, measurement=half maximal inhibitory concentration, statistic=confidence interval bound, position=lower, relative=tested concentration range
+data_var: confidence interval bound <ME:0000532>; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531>; position <ME:0000339> = upper <ME:0000340>; confidence <ME:0000160> = 0.95 (confidence unit <ME:0000380>) (molar <UO:0000062>)
+composite_microtype: confidence interval bound, measurement=half maximal inhibitory concentration, position=upper, confidence=0.95, confidence unit, molar
+data_var: concentration <ME:0000129>; category <ME:0000013> = tested concentration limit; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531>; statistic <ME:0000146> = confidence interval bound <ME:0000532>; position <ME:0000339> = upper <ME:0000340> (molar <UO:0000062>)
+composite_microtype: concentration, category=tested concentration limit, measurement=half maximal inhibitory concentration, statistic=confidence interval bound, position=upper, molar
+data_var: above <ME:0000362>; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531>; statistic <ME:0000146> = confidence interval bound <ME:0000532>; position <ME:0000339> = upper <ME:0000340>; relative <ME:0000020> = tested concentration range
+composite_microtype: above, measurement=half maximal inhibitory concentration, statistic=confidence interval bound, position=upper, relative=tested concentration range
+data_var: below <ME:0000363>; measurement <ME:0000120> = half maximal inhibitory concentration <ME:0000531>; statistic <ME:0000146> = confidence interval bound <ME:0000532>; position <ME:0000339> = upper <ME:0000340>; relative <ME:0000020> = tested concentration range
+composite_microtype: below, measurement=half maximal inhibitory concentration, statistic=confidence interval bound, position=upper, relative=tested concentration range
+Generic is OK!

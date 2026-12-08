@@ -1,0 +1,42 @@
+{
+ "release": "20261208",
+ "isolate_rows": 194,
+ "isolates": 193,
+ "treatments": 17,
+ "screen": {
+  "inhibited_cells": 1925,
+  "cells": 3298,
+  "growth_min": -4.398700829,
+  "growth_max": 178.674363
+ },
+ "compounds": 80,
+ "conditions": 11,
+ "ic50_cells": {
+  "IC50 above": 253,
+  "IC50 below": 172,
+  "IC50 value": 455,
+  "lower above": 240,
+  "lower below": 236,
+  "lower value": 404,
+  "upper above": 291,
+  "upper below": 155,
+  "upper value": 434
+ },
+ "compounds_with_field_parameter": 48,
+ "cas_numbers_restored": [
+  "Sodium perchlorate monohydrate: 2151829 -> 7791-07-3",
+  "Sodium Chlorate: 2146053 -> 7775-09-9",
+  "rubidium chloride: 2151958 -> 7791-11-9",
+  "Calcium chloride dihydrate: 10035-04-08 -> 10035-04-8",
+  "Ammonium chloride: 12125-02-09 -> 12125-02-9",
+  "Hydroxylamine hydrochloride: 1304222 -> 5470-11-1",
+  "Palladium(II) chloride: 2099324 -> 7647-10-1"
+ ],
+ "hashes": {
+  "static/Protocol_additions_carlson_2018_ion_sensitivity_20261208.tsv": "2792e4cd9c0c1325ad3c7aa987fd0ce05bf40b04d1673dbb85c72e050d44a6a6",
+  "json/carlson_isolate_ion_sensitivity_2018.json": "add14bcce4e8f4d73938cd003e6fa7d832dc6eb56e915df0161d761d51e56f2a",
+  "json/carlson_inorganic_ion_ic50_2018.json": "c2a859b6d60e6236c7009597912442a9092bf1089ab839daa5f9a2c7e609b8b2",
+  "process/process_assay_growth_carlson_2018_isolate_screen_20261208.tsv": "39a1a2ba2e413cb316faa9e2c3f537bcb3820b5edd07b99a76171a23c6a785cc",
+  "process/process_assay_growth_carlson_2018_ic50_20261208.tsv": "a097ee500d1c51be4d5c3d018443bf3b0731237ae59a7dde991dfe9771fbed5e"
+ }
+}
