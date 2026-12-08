@@ -13,8 +13,26 @@
 # report as an ALERT (still one email), not a second cron mail.
 #
 #   run_daily.sh                 normal daily run
+#   run_daily.sh --exec cm|sso SCRIPT ARGS...
+#                                maintenance: open the proxy chain under the
+#                                daily lock and run one script from that
+#                                namespace's code/ with its venv python (a
+#                                fix_*.py, a *_load.py --sync-comments, a reload
+#                                of an old staging dir with --tables); prints
+#                                the script's output
+#
+# A namespace's state files (cm build_state / reading_schedule, sso gas_state)
+# advance only when its load exited 0: a load that dies part-way must leave the
+# watermark where it was, or the next run believes the staged rows were loaded
+# (this froze the gas feed from 2026-12-02 to 12-07 after a BERDL MinIO timeout).
 
 set -u
+EXEC=
+if [ "${1:-}" = "--exec" ]; then
+    EXEC=1; shift
+    case "${1:-}" in cm|sso) EXEC_NS=$1; shift ;; *) echo "usage: run_daily.sh --exec cm|sso SCRIPT [ARGS...]"; exit 2 ;; esac
+    [ $# -ge 1 ] || { echo "usage: run_daily.sh --exec cm|sso SCRIPT [ARGS...]"; exit 2; }
+fi
 EDR=${SSO_EDR_ROOT:-/data/edr/field_automated_measurements}
 CM_BASE=${CM_WORK_ROOT:-$EDR/continuous_monitoring}
 SSO_BASE=${SSO_WORK_ROOT:-$EDR/sso_staging}
@@ -73,6 +91,7 @@ send_report() {  # $1 = subject; body on stdin
     } | /usr/sbin/sendmail -t 2>>"$LOG" || log "combined report send failed"
 }
 
+if [ -z "$EXEC" ]; then
 # ---- refresh the Google-Drive NFS mirror (before fetch; no proxy) ----
 # Additive `rclone copy` of the ENIGMA team-drive data tree into the local
 # mirror that sso_fetch rsyncs from, so data added to Drive since the last run
@@ -103,6 +122,7 @@ log "sso fetch"; "$SSO_PY" "$SSO_CODE/sso_fetch.py" >> "$LOG" 2>&1 || log "sso f
 log "sso build"; "$SSO_PY" "$SSO_CODE/sso_build.py" --mode incremental --out "$SSO_STAGE" --state "$SSO_BASE/state" >> "$LOG" 2>&1
 sso_build_rc=$?
 [ "$sso_build_rc" -eq 3 ] && log "sso build: new columns or held ids flagged (see manifest / report)"
+fi  # not --exec
 
 # ---- proxy chain + JupyterHub spawn (once) ----
 
@@ -126,6 +146,23 @@ log "jupyterhub"
 "$SSO_BASE/.venv/bin/berdl-remote" login --hub-url https://hub.berdl.kbase.us >> "$LOG" 2>&1 || fail "berdl-remote login"
 "$SSO_BASE/.venv/bin/berdl-remote" spawn --timeout 180 >> "$LOG" 2>&1 || fail "berdl-remote spawn"
 
+if [ -n "$EXEC" ]; then
+    log "exec ($EXEC_NS): $*"
+    OUT=$SSO_BASE/logs/exec_$RUN_ID.out
+    if [ "$EXEC_NS" = cm ]; then
+        ( cd "$CM_CODE" && "$CM_PY" "$@" ) > "$OUT" 2>&1
+    else
+        ( cd "$SSO_CODE" && "$SSO_PY" "$@" ) > "$OUT" 2>&1
+    fi
+    rc=$?
+    cat "$OUT" >> "$LOG"
+    cat "$OUT"
+    [ $rc -eq 0 ] || fail "exec $EXEC_NS $1 (exit $rc)"
+    log "done"
+    cleanup
+    exit 0
+fi
+
 # ---- loads (through proxy; same Spark gateway) ----
 
 if [ "$cm_tables" -gt 0 ]; then
@@ -134,9 +171,14 @@ if [ "$cm_tables" -gt 0 ]; then
     log "cm corrections.json one-time applications (no-op once recorded)"
     "$CM_PY" "$CM_CODE/fix_offset_20261111.py" --all --if-needed >> "$LOG" 2>&1 || log "cm corrections step failed (continuing)"
     log "cm load"
-    "$CM_PY" "$CM_CODE/cm_load.py" --staging "$CM_STAGE" --run-id "$RUN_ID" --wait-for-spark 300 --check-staleness >> "$LOG" 2>&1 || log "cm load failed (see report)"
-    [ -f "$CM_STAGE/build_state_pending.json" ] && mv "$CM_STAGE/build_state_pending.json" "$CM_BASE/state/build_state.json"
-    [ -f "$CM_STAGE/reading_schedule_pending.json" ] && mv "$CM_STAGE/reading_schedule_pending.json" "$CM_BASE/state/reading_schedule.json"
+    "$CM_PY" "$CM_CODE/cm_load.py" --staging "$CM_STAGE" --run-id "$RUN_ID" --wait-for-spark 300 --check-staleness >> "$LOG" 2>&1
+    cm_load_rc=$?
+    if [ $cm_load_rc -eq 0 ]; then
+        [ -f "$CM_STAGE/build_state_pending.json" ] && mv "$CM_STAGE/build_state_pending.json" "$CM_BASE/state/build_state.json"
+        [ -f "$CM_STAGE/reading_schedule_pending.json" ] && mv "$CM_STAGE/reading_schedule_pending.json" "$CM_BASE/state/reading_schedule.json"
+    else
+        log "cm load failed (exit $cm_load_rc; see report); build state NOT advanced, the staged files are re-read next run"
+    fi
     log "cm out-of-water check (year-round rule on the last window of days; idempotent)"
     "$CM_PY" "$CM_CODE/cm_out_of_water.py" --run-id "$RUN_ID" --result "$CM_STAGE/load_result.json" >> "$LOG" 2>&1 || log "cm out-of-water check failed (continuing; the window is re-evaluated next run)"
 else
@@ -147,8 +189,13 @@ else
 fi
 
 log "sso load"
-"$SSO_PY" "$SSO_CODE/sso_load.py" --staging "$SSO_STAGE" --run-id "$RUN_ID" --wait-for-spark 300 --check-staleness >> "$LOG" 2>&1 || log "sso load failed (see report)"
-[ -f "$SSO_STAGE/gas_state_pending.json" ] && mv "$SSO_STAGE/gas_state_pending.json" "$SSO_BASE/state/gas_state.json"
+"$SSO_PY" "$SSO_CODE/sso_load.py" --staging "$SSO_STAGE" --run-id "$RUN_ID" --wait-for-spark 300 --check-staleness >> "$LOG" 2>&1
+sso_load_rc=$?
+if [ $sso_load_rc -eq 0 ]; then
+    [ -f "$SSO_STAGE/gas_state_pending.json" ] && mv "$SSO_STAGE/gas_state_pending.json" "$SSO_BASE/state/gas_state.json"
+else
+    log "sso load failed (exit $sso_load_rc; see report); gas watermark NOT advanced, the gas rows are restaged next run"
+fi
 
 # ---- one combined email ----
 

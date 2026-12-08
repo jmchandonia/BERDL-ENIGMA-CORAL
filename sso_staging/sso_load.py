@@ -435,6 +435,10 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--wait-for-spark", type=int, default=0)
     ap.add_argument("--check-staleness", action="store_true")
+    ap.add_argument("--tables", nargs="*", default=None,
+                    help="load only these tables from the staging manifest (e.g. --tables picarro_gas to re-run the "
+                         "gas append of an old staging directory after a failed load; the other tables' files in that "
+                         "directory are stale and must not be re-applied)")
     ap.add_argument("--sync-comments", action="store_true",
                     help="apply sso_schema column/table comments to existing tables (deliberate manual "
                          "run; the daily run only reports comment drift as an ACTION item)")
@@ -503,6 +507,8 @@ def main() -> None:
     comment_drift, comments_synced, schema_drift = {}, 0, {}
     try:
         for table, info in manifest["tables"].items():
+            if args.tables is not None and table not in args.tables:
+                continue
             spec = schema.TABLES[table]
             columns = spec["columns"]
             existed = table in existing
