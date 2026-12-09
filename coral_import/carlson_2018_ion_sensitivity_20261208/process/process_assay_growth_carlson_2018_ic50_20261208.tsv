@@ -1,2 +1,0 @@
-process	person	campaign	protocol	date_start	date_end	input_objects	output_objects
-Assay Growth <PROCESS:0000006>	Hans Carlson <ENIGMA:0000060>	ENIGMA Microbial Isolation Characterization <ENIGMA:0000004>	carlson-2018-inorganic-ion-sensitivity			Strain: FW104-10B01, Strain: FW300-N2E2	Generic: carlson_inorganic_ion_ic50_2018.hndarray

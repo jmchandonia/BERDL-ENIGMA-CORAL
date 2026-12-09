@@ -36,7 +36,11 @@ from pathlib import Path
 import openpyxl
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "growth_export"))
 import build_sso_batch_ab_coral_import as ab  # noqa: E402
+import carlson_2018_compounds as cc  # noqa: E402
+import export_enigma_growth_coral as gex  # noqa: E402
+from growth_media_map_cas import normalize as gnorm  # noqa: E402
 from build_sso_batch_ab_coral_import import T, bool_var, brick, comment, ctx, float_var, oterm_value, sval, typed, write_process  # noqa: E402
 
 REPO = ab.REPO
@@ -47,6 +51,9 @@ EXPORT = REPO / "sync-coral-to-berdl/exports/sync-20261125-134831/coral_export/s
 STAGED = Path("/tmp/claude-1000/-scratch-jmc-BERDL-ENIGMA-CORAL/e08931f7-7c7d-4424-a1ff-a5f1bad88ee0/scratchpad/stagedval")
 SRC = REPO / "coral_import/carlson_2018_ion_sensitivity_source/41396_2018_328_MOESM2_ESM.xlsx"
 DOI = "10.1038/s41396-018-0328-1"
+GROWTH = REPO / "coral_import/carlson_2018_growth_plates_20261209"
+GROWTH_SRC = REPO / "coral_import/carlson_2018_growth_plates_source"
+CHEBI = Path("/home/coral/prod/data_import/ontologies/chebi.obo")
 CAMPAIGN = "ENIGMA Microbial Isolation Characterization <ENIGMA:0000004>"
 PERSON_KEY = "Hans Carlson"
 PROTO = "carlson-2018-inorganic-ion-sensitivity"
@@ -242,8 +249,16 @@ def build_ic50(wb, strains: set[str]):
                 cols[key].append(v); cols[(pre + "lim") if pre else "lim"].append(lim)
                 cols[(pre + "above") if pre else "above"].append(a); cols[(pre + "below") if pre else "below"].append(b)
                 stats[("IC50", "lower", "upper")[off] + (" above" if a else " below" if b else " value")] += 1
+    terms = cc.map_compounds(names, cc.table_s3_cas(SRC), gex.load_simple_mapping(GROWTH_SRC / "media_mixes_compounds_simple_chebi_edited.tsv"), gnorm, CHEBI)
+    for n, (tid, _, _) in terms.items():
+        if tid not in ab.NAMES:
+            raise ValueError(f"{n}: term {tid} not in the staged ontologies")
+        if cc.table_s3_cas(SRC)[cc.key(n)] != cas[n][0]:
+            raise ValueError(f"{n}: CAS mismatch between readers")
     dim_cmp = {"data_type": ab.term("molecule"), "size": 80, "typed_values": [
         typed("media addition", "string", names),
+        {"value_type": ab.term("molecule from list"), "values": {"scalar_type": "oterm_ref", "oterm_refs": [terms[n][0] for n in names],
+                                                                  "string_values": [ab.NAMES[terms[n][0]] for n in names]}},
         typed("CAS registry number", "string", [cas[n][0] for n in names]),
         typed("category", "string", params, None, [ctx("category", sval("ORFRC field survey parameter"))]),
         float_var("concentration", "molar", [ctx("category", sval("stock solution"))], [cas[n][2] for n in names])]}
@@ -286,13 +301,17 @@ def build_ic50(wb, strains: set[str]):
         comment("Conditions: strain; medium (R2A, LB, King's B, or the chemically defined minimal medium of the same file's Table S4 with glucose or "
                 "lactate; '0.25x minerals' as labelled); electron acceptor dioxygen for the table's 'aerobic' and nitrate for its 'nitrate' (anaerobic, "
                 "nitrate-respiring) columns; replicate series 2 for the columns the table labels '(2)'. Compounds ('media addition') are named as in the "
-                "table, with the CAS number and stock concentration of Table S3; 'ORFRC field survey parameter' is the table's first column and is "
+                "table, each with its ontology term ('molecule from list': the ChEBI term, or a COMO 'molecules not in ChEBI' term for the metal-NTA "
+                "complexes, four hydrates and twelve compounds ChEBI lacks; the same terms as on the growth-curve bricks) and with the CAS number and "
+                "stock concentration of Table S3; 'ORFRC field survey parameter' is the table's first column and is "
                 "given only for the compound listed against a parameter measured in the field survey"),
         comment("CAS numbers are those of Table S3, null for the eight metal-NTA complexes ('synthetic, see methods'). Seven were restored from "
                 "spreadsheet damage and verified with the CAS check digit (five had been converted to dates, two had a zero-padded check digit): "
                 + "; ".join(fixes)),
         comment("Not taken: the selectivity indices of Table S5 (ratios of these IC50s with a non-overlap test). The dose-response OD600 readings are not "
-                "in the supplement"),
+                "in the supplement; the plates found in the Arkin and Deutschbauer lab growth curve database are the <upload date>_<strain>_IonArray_<plate> "
+                "bricks, which are the inputs of this brick's Computation process. Each of those bricks names its Table S5 column and how firmly it "
+                "was paired; the lactate and both glucose pairings are probable, and the two nitrate pairings are not confirmed by the curves"),
     ]
     b = brick("carlson_inorganic_ion_ic50_2018",
               "Deutschbauer Lab IC50s of 80 inorganic compounds for Rhodanobacter sp. FW104-10B01 and Pseudomonas fluorescens FW300-N2E2 under 11 growth "
@@ -340,19 +359,28 @@ def main() -> None:
                     "Rhodanobacter; an isolate was scored as inhibited when growth was at least 2 standard deviations below the mean of the no-stress "
                     "control cultures."})
     person = f"{PERSON_KEY} <{hc}>"
+    with (GROWTH / "reports/plate_manifest.tsv").open() as h:
+        growth = list(csv.DictReader(h, delimiter="\t"))
+    inputs = [g["brick"] for g in growth if not g["table_s5_column"].startswith("none")]
+    if len(growth) != 72 or len(inputs) != 66:
+        raise ValueError(f"growth package: {len(growth)} bricks, {len(inputs)} inputs")
     procs = []
-    for b, inputs, tag in ((screen, sorted(set(ids)), "isolate_screen"), (ic50, sorted({c[1] for c in CONDITIONS}), "ic50")):
-        p = ab.PROCESS_OUT / f"process_assay_growth_carlson_2018_{tag}_{RELEASE}.tsv"
-        write_process(p, [{"process": "Assay Growth <PROCESS:0000006>", "person": person, "campaign": CAMPAIGN, "protocol": PROTO, "date_start": "", "date_end": "",
-                           "input_objects": ", ".join(f"Strain: {s}" for s in inputs), "output_objects": f"Generic: {b['name']}"}])
-        procs.append(p)
-    files = [f"static/Protocol_additions_{TAG}.tsv"] + [f"json/{p.name}" for p in paths] + [f"process/{p.name}" for p in procs]
+    p1 = ab.PROCESS_OUT / f"process_assay_growth_carlson_2018_isolate_screen_{RELEASE}.tsv"
+    write_process(p1, [{"process": "Assay Growth <PROCESS:0000006>", "person": person, "campaign": CAMPAIGN, "protocol": PROTO, "date_start": "", "date_end": "",
+                        "input_objects": ", ".join(f"Strain: {s}" for s in sorted(set(ids))), "output_objects": f"Generic: {screen['name']}"}])
+    p2 = ab.PROCESS_OUT / f"process_computation_carlson_2018_ic50_{RELEASE}.tsv"
+    write_process(p2, [{"process": "Computation <PROCESS:0000036>", "person": person, "campaign": CAMPAIGN, "protocol": PROTO, "date_start": "", "date_end": "",
+                        "input_objects": ", ".join(f"Generic: {b}" for b in inputs), "output_objects": f"Generic: {ic50['name']}"}])
+    procs = [("Assay Growth", p1), ("Computation", p2)]
+    files = [f"static/Protocol_additions_{TAG}.tsv"] + [f"json/{p.name}" for p in paths] + [f"process/{p.name}" for _, p in procs]
     (OUT / "files_to_import.txt").write_text("\n".join(files) + "\n")
-    (OUT / "import_to_coral.py").write_text("\n".join([
-        "# Run on the CORAL hub after installing coral_import/ontology_update_20261208_inhibition (toolx.upload_ontologies()) and copying every file in",
-        "# files_to_import.txt to /home/coral/prod/data_import/data/ on coral-enigma.",
-        f"toolx.update_core('Protocol_additions_{TAG}.tsv', 'Protocol')"] + [f"toolx.upload_brick('{p.name}')" for p in paths]
-        + [f"toolx.upload_process('Assay Growth', '{p.name}')" for p in procs] + [""]))
+    gproc = [l.strip() for l in (GROWTH / "import_to_coral.py").read_text().splitlines() if l.startswith("toolx.")]
+    (OUT / "import_all_to_coral.py").write_text("\n".join([
+        "# Run on the CORAL hub after installing ontology_update_20261208_inhibition and ontology_update_20261209_compounds (toolx.upload_ontologies())",
+        "# and copying every file in files_to_import.txt of BOTH packages (this one and carlson_2018_growth_plates_20261209) to",
+        "# /home/coral/prod/data_import/data/ on coral-enigma. Order: protocol; growth-curve bricks and their processes; the paper's bricks; processes.",
+        f"toolx.update_core('Protocol_additions_{TAG}.tsv', 'Protocol')"] + gproc + [f"toolx.upload_brick('{p.name}')" for p in paths]
+        + [f"toolx.upload_process('{kind}', '{p.name}')" for kind, p in procs] + [""]))
     summary = {"release": RELEASE, "isolate_rows": len(ids), "isolates": len(set(ids)), "treatments": len(TREATMENTS), "screen": screen_stats, "compounds": 80, "conditions": len(CONDITIONS),
                "ic50_cells": ic_stats, "compounds_with_field_parameter": n_params, "cas_numbers_restored": cas_fixes,
                "hashes": {f: hashlib.sha256((OUT / f).read_bytes()).hexdigest() for f in files}}
@@ -362,14 +390,16 @@ def main() -> None:
 Built by `tools/build_carlson_2018_ion_sensitivity_coral_import.py` from the paper's Supplementary Tables file
 (`coral_import/carlson_2018_ion_sensitivity_source/`, doi:{DOI}). Needs the COMO update
 `coral_import/ontology_update_20261208_inhibition` (relative growth ME:0000529, growth inhibition ME:0000530, half maximal
-inhibitory concentration ME:0000531, confidence interval bound ME:0000532) installed and reloaded first.
+inhibitory concentration ME:0000531, confidence interval bound ME:0000532) and `coral_import/ontology_update_20261209_compounds`
+(24 compound terms) installed and reloaded first.
 
 | Brick | Shape | Variables |
 | --- | --- | --- |
 | carlson_isolate_ion_sensitivity_2018 | 194 rows (193 isolates; FW305-37 twice) x 17 treatments | relative growth (percent of no-stress controls), growth inhibition call |
 | carlson_inorganic_ion_ic50_2018 | 80 compounds x 11 conditions | IC50 (M) and lower/upper 95% confidence interval bounds, each with tested limit and above/below flags |
 
-Protocol `{PROTO}`; two Assay Growth processes ({person}, {CAMPAIGN}; no dates: the paper gives none).
+Protocol `{PROTO}`. Processes ({person}, {CAMPAIGN}; no dates: the paper gives none): Assay Growth, 193 strains -> isolate-screen brick;
+Computation, 66 growth-curve bricks of `coral_import/carlson_2018_growth_plates_20261209` -> IC50 brick. Load with `import_all_to_coral.py`.
 Isolate screen: {screen_stats['inhibited_cells']} of {screen_stats['cells']} cells called inhibited; relative growth {screen_stats['growth_min']:.1f} to {screen_stats['growth_max']:.1f} percent.
 IC50 table cells: {json.dumps(ic_stats)}; {n_params} of 80 compounds carry a field-survey parameter.\nCAS numbers restored from spreadsheet damage (check digit verified): {'; '.join(cas_fixes)}.
 """)
