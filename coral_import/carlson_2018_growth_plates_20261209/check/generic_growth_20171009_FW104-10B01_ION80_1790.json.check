@@ -1,0 +1,35 @@
+property: instrument <ME:0000012> = Tecan Infinite M1000-1
+property: date <ME:0000009> = 2017-10-09
+property: anaerobic <ME:0000015> = 0
+property: comment <ME:0000011> = Deutschbauer Lab strainMutantID is 139511
+property: comment <ME:0000011> = Deutschbauer Lab plate ID is 1790
+property: comment <ME:0000011> = Growth curves of the 80-inorganic-ion array of Carlson et al., ISME J 2019 (doi:10.1038/s41396-018-0328-1), from the Arkin and Deutschbauer lab growth curve database. Corresponds to Table S5 column: 10B01 R2A/aerobic; IC50s re-estimated from these curves at the final reading (about 115 h) agree with the column (about 20%). The fitted IC50s are in carlson_inorganic_ion_ic50_2018
+property: comment <ME:0000011> = The date is the day the plate was uploaded to the growth curve database; the run date is not recorded. Each run is six plates that together give 12 two-fold concentrations of each compound; wells with dimethyl sulfoxide are the no-inhibitor controls and wells with chloramphenicol the no-growth controls. Concentrations are as recorded in the database
+property: link <ME:0000203> = http://mprice.dev.microbesonline.org/cgi-bin/Fitness/plate_overview.pl?growth_plate=1790
+property: publication <ME:0000432> = doi:10.1038/s41396-018-0328-1
+dim: time series <ME:0000004>
+dim_var: time since inoculation <ME:0000081> (hour <UO:0000032>)
+dim_var: temperature <ME:0000123> (degree Celsius <UO:0000027>)
+dim_size: 6
+dim: microplate well <ME:0000412>
+dim_var: microplate well name <ME:0000410>
+dim_var: strain ID <ME:0000044>
+dim_var: media name <ME:0000049>
+dim_var: condition ID <ME:0000200>; context <ME:0000001> = media <ME:0000048>
+composite_microtype: condition ID, context=media
+dim_var: media addition <ME:0000052>; category <ME:0000013> = media addition 1
+composite_microtype: media addition, category=media addition 1
+dim_var: condition ID <ME:0000200>; context <ME:0000001> = media addition <ME:0000052>; category <ME:0000013> = media addition 1
+composite_microtype: condition ID, context=media addition, category=media addition 1
+dim_var: molecule from list <ME:0000381>; context <ME:0000001> = media addition <ME:0000052>; category <ME:0000013> = media addition 1
+composite_microtype: molecule from list, context=media addition, category=media addition 1
+dim_var: concentration <ME:0000129>; context <ME:0000001> = media addition <ME:0000052>; category <ME:0000013> = media addition 1 (milligram per milliliter <UO:0000176>)
+composite_microtype: concentration, context=media addition, category=media addition 1, milligram per milliliter
+dim_var: concentration <ME:0000129>; context <ME:0000001> = media addition <ME:0000052>; category <ME:0000013> = media addition 1 (millimolar <UO:0000063>)
+composite_microtype: concentration, context=media addition, category=media addition 1, millimolar
+dim_var: concentration <ME:0000129>; context <ME:0000001> = media addition <ME:0000052>; category <ME:0000013> = media addition 1 (volume percentage <UO:0000165>)
+composite_microtype: concentration, context=media addition, category=media addition 1, volume percentage
+dim_var: replicate series <ME:0000005> (count unit <UO:0000189>)
+dim_size: 384
+data_var: optical density <ME:0000127> (dimensionless unit <UO:0000186>)
+Generic is OK!

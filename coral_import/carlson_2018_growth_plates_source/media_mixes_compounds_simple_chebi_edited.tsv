@@ -1,0 +1,336 @@
+chebi_id	chebi_name	cas	compound	matched_compound	matched_via	cas_status	chebi_match_basis	status
+CHEBI:113451	sodium ascorbate	134-03-2	(+) Sodium L-ascorbate	(+) Sodium L-ascorbate	(+) Sodium L-ascorbate	matched	cas	matched
+CHEBI:15698	2'-deoxycytidine	951-77-9	2'-Deoxycytidine	2'-Deoxycytidine	2'-Deoxycytidine	matched	cas	matched
+CHEBI:28997	2'-deoxyinosine	890-38-0	2'-Deoxyinosine	2'-Deoxyinosine	2'-Deoxyinosine	matched	cas	matched
+CHEBI:16450	2'-deoxyuridine	951-78-0	2'-Deoxyuridine	2'-Deoxyuridine	2'-Deoxyuridine	matched	cas	matched
+CHEBI:78019	2,3,5-triphenyltetrazolium chloride	298-96-4	2,3,5-Triphenyltetrazolium chloride	2,3,5-Triphenyltetrazolium chloride	2,3,5-Triphenyltetrazolium chloride	matched	cas	matched
+CHEBI:18026	2,3-dihydroxybenzoic acid	303-38-8	2,3-dihydroxybenzoic acid	2,3-dihydroxybenzoic acid	2,3-dihydroxybenzoic acid	matched	cas	matched
+CHEBI:23673	2,6-diaminopimelic acid	583-93-7	2,6-diaminopimelic acid	2,6-diaminopimelic acid	2,6-diaminopimelic acid	matched	cas	matched
+CHEBI:28816	2-deoxy-D-ribose	533-67-5	2-Deoxy-D-Ribose	2-Deoxy-D-Ribose	2-Deoxy-D-Ribose	matched	cas	matched
+CHEBI:1148	2-hydroxybutyric acid	5094-24-6	2-Hydroxybutyric acid sodium salt	2-Hydroxybutyric acid sodium salt	2-Hydroxybutyric acid sodium salt	matched	simplified_name	matched
+CHEBI:16540	pyridin-2-ol	142-08-5	2-Hydroxypyridine	2-Hydroxypyridine	2-Hydroxypyridine	matched	cas	matched
+CHEBI:41218	mercaptoethanol	60-24-2	2-Mercaptoethanol	2-Mercaptoethanol	2-Mercaptoethanol	matched	cas	matched
+CHEBI:44115	3-(N-morpholino)propanesulfonic acid	1132-61-2	3-(N-morpholino)propanesulfonic acid	3-(N-morpholino)propanesulfonic acid	3-(N-morpholino)propanesulfonic acid	matched	cas	matched
+CHEBI:37081	3-aminobutanoic acid	541-48-0	3-aminobutyric acid	3-aminobutyric acid	3-aminobutyric acid	matched	cas	matched
+CHEBI:68566	3-methylglutaric acid	626-51-7	3-Methylglutaric acid	3-Methylglutaric acid	3-Methylglutaric acid	matched	cas	matched
+ME:0000488	3-O-Methyl-D-glucopyranose	13224-94-7	3-O-Methyl-D-glucopyranose	3-O-Methyl-D-glucopyranose	3-O-Methyl-D-glucopyranose	matched	context_measurement_ontology	matched
+CHEBI:30753	4-aminobenzoic acid	150-13-0	4-Aminobenzoic acid	4-Aminobenzoic acid	4-Aminobenzoic acid	matched	cas	matched
+CHEBI:16865	gamma-aminobutyric acid	56-12-2	4-Aminobutyric acid	4-Aminobutyric acid	4-Aminobutyric acid	matched	cas	matched
+CHEBI:15728	4-guanidinobutanoic acid	463-00-3	4-Guanidinobutyric acid	4-Guanidinobutyric acid	4-Guanidinobutyric acid	matched	cas	matched
+CHEBI:18101	4-hydroxyphenylacetic acid	156-38-7	4-hydroxyphenylacetic acid	4-hydroxyphenylacetic acid	4-hydroxyphenylacetic acid	matched	cas	matched
+CHEBI:15887	5-aminopentanoic acid	660-88-8	5-Aminovaleric acid	5-Aminovaleric acid	5-Aminovaleric acid	matched	cas	matched
+CHEBI:180368	5-Keto-D-gluconate	91446-96-7	5-Keto-D-Gluconic Acid potassium salt	5-Keto-D-Gluconic Acid potassium salt	5-Keto-D-Gluconic Acid potassium salt	matched	manual_alias	matched
+CHEBI:45996	ribothymidine	1463-10-1	5-methyluridine	5-methyluridine	5-methyluridine	matched	cas	matched
+CHEBI:40585	alpha-cyclodextrin	10016-20-3	a-Cyclodextrin	a-Cyclodextrin	a-Cyclodextrin	matched	cas	matched
+CHEBI:30915	2-oxoglutaric acid	305-72-6	a-Ketoglutaric acid	a-Ketoglutaric acid disodium salt hydrate	a-Ketoglutaric acid	matched	manual_alias	matched
+CHEBI:30915	2-oxoglutaric acid	305-72-6	a-Ketoglutaric acid disodium salt hydrate	a-Ketoglutaric acid disodium salt hydrate	a-Ketoglutaric acid disodium salt hydrate	matched	previous_edited	matched
+CHEBI:16708	adenine	73-24-5	Adenine	Adenine	Adenine	matched	cas	matched
+ME:0000414	adenine hydrochloride hydrate	2922-28-3	Adenine hydrochloride hydrate	Adenine hydrochloride hydrate	Adenine hydrochloride hydrate	matched	previous_edited	matched
+CHEBI:16335	adenosine	58-61-7	Adenosine	Adenosine	Adenosine	matched	cas	matched
+CHEBI:30832	adipic acid	0124-04-9	Adipic acid	Adipic acid	Adipic acid	matched	name	matched
+CHEBI:86465	potassium aluminium sulfate dodecahydrate	7784-24-9	AlK(SO4)2 12H2O	Aluminum potassium sulfate dodecahydrate	AlK(SO4)2 12H2O	matched	cas	matched
+CHEBI:15676	allantoin	97-59-6	Allantoin	Allantoin	Allantoin	matched	cas	matched
+CHEBI:74768	aluminium sulfate (anhydrous)	10043-01-3	Aluminium sulfate	Aluminium sulfate	Aluminium sulfate	matched	cas	matched
+CHEBI:30115	aluminium trichloride hexahydrate	10124-27-3	Aluminum chloride hydrate	Aluminum chloride hydrate	Aluminum chloride hydrate	matched	previous_edited	matched
+CHEBI:86465	potassium aluminium sulfate dodecahydrate	7784-24-9	Aluminum potassium sulfate dodecahydrate	Aluminum potassium sulfate dodecahydrate	Aluminum potassium sulfate dodecahydrate	matched	cas	matched
+CHEBI:31206	ammonium chloride	12125-02-9	Ammonium chloride	Ammonium chloride	Ammonium chloride	matched	cas	matched
+CHEBI:76181	ferrous ammonium sulfate hexahydrate	7783-85-9	ammonium iron(II) sulfate hexahydrate	ammonium iron(II) sulfate hexahydrate	ammonium iron(II) sulfate hexahydrate	matched	cas	matched
+CHEBI:86244	hexaammonium heptamolybdate tetrahydrate	12054-85-2	ammonium molybdate tetrahydrate	ammonium molybdate tetrahydrate	ammonium molybdate tetrahydrate	matched	name	matched
+CHEBI:30754	anthranilic acid	118-92-3	anthranilic acid	anthranilic acid	anthranilic acid	matched	cas	matched
+CHEBI:18403	L-arabinitol	7643-75-6	Arabitol	Arabitol	Arabitol	matched	cas	matched
+CHEBI:28669	bacitracin	1405-87-4	Bacitracin	Bacitracin	Bacitracin	matched	cas	matched
+CHEBI:86153	barium chloride dihydrate	10326-27-9	Barium chloride dihydrate	Barium chloride dihydrate	Barium chloride dihydrate	matched	cas	matched
+CHEBI:30746	benzoic acid	65-85-0	Benzoic acid	benzoic acid	benzoic acid	matched	cas	matched
+CHEBI:53502	beryllium sulfate tetrahydrate	7787-56-6	beryllium sulfate tetrahydrate	beryllium sulfate tetrahydrate	beryllium sulfate tetrahydrate	matched	cas	matched
+CHEBI:16958	beta-alanine	107-95-9	Beta-alanine	Beta-alanine	Beta-alanine	matched	cas	matched
+CHEBI:17270	glycerol 2-phosphate	154804-51-0	Beta-Glycerophosphate disodium salt hydrate	Beta-Glycerophosphate disodium salt hydrate	Beta-Glycerophosphate disodium salt hydrate	matched	simplified_name	matched
+CHEBI:36218	beta-lactose	5965-66-2	Beta-Lactose	Beta-Lactose	Beta-Lactose	matched	cas	matched
+CHEBI:17750	glycine betaine	107-43-7	Betaine	Betaine	Betaine	matched	cas	matched
+CHEBI:17750	glycine betaine	590-46-5	Betaine hydrochloride	Betaine hydrochloride	Betaine hydrochloride	matched	simplified_name	matched
+CHEBI:15956	biotin	58-85-5	biotin	biotin	biotin	matched	cas	matched
+none	none	7787-60-2	bismuth(III) chloride	bismuth(III) chloride	bismuth(III) chloride	matched	none	not_found
+CHEBI:33118	boric acid	10043-35-3	Boric Acid	Boric Acid	Boric Acid	matched	cas	matched
+CHEBI:232796	cadmium acetate	5743-04-4	Cadmium acetate dihydrate	Cadmium acetate dihydrate	Cadmium acetate dihydrate	matched	manual_alias	matched
+CHEBI:63938	cadmium dichloride hemipentahydrate	7790-78-5	Cadmium chloride hemipentahydrate	Cadmium chloride hemipentahydrate	Cadmium chloride hemipentahydrate	matched	cas	matched
+CHEBI:3312	calcium dichloride	10043-52-4	calcium chloride	Calcium chloride	Calcium chloride	matched	cas	matched
+CHEBI:86158	calcium chloride dihydrate	10035-04-8	Calcium Chloride Dihydrate	Calcium chloride dihydrate	Calcium chloride dihydrate	matched	cas	matched
+CHEBI:31345	Calcium pantothenate	none	calcium D,L-pantothenate			not_found_in_compounds	manual_alias	matched
+CHEBI:31345	Calcium pantothenate	137-08-6	calcium pantothenate	calcium pantothenate	calcium pantothenate	matched	cas	matched
+CHEBI:34609	carbenicillin disodium	4800-94-6	Carbenicillin	Carbenicillin disodium salt	Carbenicillin	matched	cas	matched
+CHEBI:48601	carnitinamide chloride	461-05-2	Carnitine Hydrochloride	Carnitine Hydrochloride	Carnitine Hydrochloride	matched	cas	matched
+none	none	65072-00-6	casamino acids	casamino acids	casamino acids	matched	none	not_found
+CHEBI:63039	caesium chloride	7647-17-8	Cesium chloride	Cesium chloride	Cesium chloride	matched	cas	matched
+CHEBI:17698	chloramphenicol	56-75-7	Chloramphenicol	Chloramphenicol	Chloramphenicol	matched	cas	matched
+CHEBI:15354	choline	62-49-7	Choline	Choline	Choline	matched	cas	matched
+CHEBI:133341	choline chloride	67-48-1	Choline chloride	Choline chloride	Choline chloride	matched	cas	matched
+CHEBI:30769	citric acid	77-92-9	Citric Acid	Citric Acid	Citric Acid	matched	cas	matched
+CHEBI:53503	cobalt chloride hexahydrate	7791-13-1	cobalt chloride	Cobalt chloride hexahydrate	Cobalt Chloride	matched	cas	matched
+CHEBI:53503	cobalt chloride hexahydrate	7791-13-1	Cobalt chloride hexahydrate	Cobalt chloride hexahydrate	Cobalt chloride hexahydrate	matched	cas	matched
+CHEBI:86214	cobalt dinitrate hexahydrate	10026-22-9	Cobalt(II) nitrate hexahydrate	Cobalt(II) nitrate hexahydrate	Cobalt(II) nitrate hexahydrate	matched	cas	matched
+CHEBI:86318	copper(II) chloride dihydrate	10125-13-0	copper (II) chloride dihydrate	copper (II) chloride dihydrate	copper (II) chloride dihydrate	matched	cas	matched
+CHEBI:31440	copper(II) sulfate pentahydrate	7758-99-8	Copper (II) sulfate pentahydrate	Copper (II) sulfate pentahydrate	Copper (II) sulfate pentahydrate	matched	cas	matched
+CHEBI:86318	copper(II) chloride dihydrate	10125-13-0	copper sulfate pentahydrate	copper (II) chloride dihydrate	copper sulfate pentahydrate	matched	cas	matched
+CHEBI:16737	creatinine	60-27-5	Creatinine	Creatinine	Creatinine	matched	cas	matched
+CHEBI:41688	crystal violet	548-62-9	Crystal Violet	Crystal Violet	Crystal Violet	matched	cas	matched
+CHEBI:17439	cyanocob(III)alamin	68-19-9	Cyanocobalamin	Cyanocobalamin	Cyanocobalamin	matched	cas	matched
+CHEBI:17562	cytidine	65-46-3	Cytidine	Cytidine	Cytidine	matched	cas	matched
+CHEBI:16040	cytosine	71-30-7	Cytosine	Cytosine	Cytosine	matched	cas	matched
+CHEBI:16494	lipoic acid	none	D,L-6,8-Thioctic Acid			not_found_in_compounds	manual_alias	matched
+CHEBI:15356	cysteine	3374-22-9	D,L-cysteine	D,L-cysteine	D,L-cysteine	matched	cas	matched
+CHEBI:27570	histidine	4998-57-6	D,L-histidine	D,L-histidine	D,L-histidine	matched	cas	matched
+CHEBI:6650	malic acid	6915-15-7	D,L-Malic Acid	D,L-Malic Acid	D,L-Malic Acid	matched	cas	matched
+CHEBI:181432	D-(+)-Galactosamine hydrochloride	1772-03-8	D-(+)-Galactosamine hydrochloride	D-(+)-Galactosamine hydrochloride	D-(+)-Galactosamine hydrochloride	matched	name	matched
+CHEBI:16217	D-glucono-1,5-lactone	90-80-2	D-(+)-Gluconic acid gamma-lactone	D-(+)-Gluconic acid gamma-lactone	D-(+)-Gluconic acid gamma-lactone	matched	cas	matched
+CHEBI:183824	D(+)-Melezitose	207511-10-2	D-(+)-Melezitose hydrate	D-(+)-Melezitose hydrate	D-(+)-Melezitose hydrate	matched	manual_alias	matched
+CHEBI:16789	aldehydo-D-lyxose	1114-34-7	D-(-)-lyxose	D-(-)-lyxose	D-(-)-lyxose	matched	cas	matched
+CHEBI:16719	(R)-pantolactone	599-04-2	D-(-)-Pantolactone	D-(-)-Pantolactone	D-(-)-Pantolactone	matched	cas	matched
+CHEBI:47693	keto-D-tagatose	87-81-0	D-(-)-tagatose	D-(-)-tagatose	D-(-)-tagatose	matched	cas	matched
+CHEBI:28797	D-alpha-aminobutyric acid	2623-91-8	D-2-Aminobutyric acid	D-2-Aminobutyric acid	D-2-Aminobutyric acid	matched	cas	matched
+CHEBI:15570	D-alanine	338-69-2	D-Alanine	D-Alanine	D-Alanine	matched	cas	matched
+CHEBI:17108	D-arabinose	10323-20-3	D-Arabinose	D-Arabinose	D-Arabinose	matched	cas	matched
+CHEBI:17364	D-aspartic acid	1783-96-6	D-Aspartic Acid	D-Aspartic Acid	D-Aspartic Acid	matched	cas	matched
+CHEBI:15956	biotin	58-85-5	d-Biotin	biotin	D-Biotin	matched	cas	matched
+CHEBI:17057	cellobiose	528-50-7	D-Cellobiose	D-Cellobiose	D-Cellobiose	matched	cas	matched
+CHEBI:15824	D-fructose	57-48-7	D-Fructose	D-Fructose	D-Fructose	matched	cas	matched
+CHEBI:57579	D-fructose 6-phosphate(2-)	26177-86-6	D-Fructose 6-phosphate disodium salt hydrate	D-Fructose 6-phosphate disodium salt hydrate	D-Fructose 6-phosphate disodium salt hydrate	matched	simplified_name	matched
+CHEBI:4139	D-galactopyranose	59-23-4	D-Galactose	D-Galactose	D-Galactose	matched	cas	matched
+CHEBI:18024	D-galacturonic acid	91510-62-2	D-Galacturonic Acid monohydrate	D-Galacturonic Acid monohydrate	D-Galacturonic Acid monohydrate	downloaded_addition	manual_alias	matched
+CHEBI:84997	sodium gluconate	527-07-1	D-Gluconic Acid sodium salt	D-Gluconic Acid sodium salt	D-Gluconic Acid sodium salt	downloaded_addition	manual_alias	matched
+CHEBI:58723	2-ammonio-2-deoxy-D-glucopyranose	66-84-2	D-Glucosamine Hydrochloride	D-Glucosamine Hydrochloride	D-Glucosamine Hydrochloride	matched	simplified_name	matched
+CHEBI:17234	glucose	50-99-7	D-Glucose	D-Glucose	D-Glucose	matched	cas	matched
+CHEBI:14314	D-glucose 6-phosphate	54010-71-8	D-Glucose-6-Phosphate sodium salt	D-Glucose-6-Phosphate sodium salt	D-Glucose-6-Phosphate sodium salt	matched	manual_alias	matched
+CHEBI:4178	D-glucuronic acid	6556-12-3	D-Glucuronic Acid	D-Glucuronic Acid	D-Glucuronic Acid	matched	cas	matched
+CHEBI:15966	D-glutamic acid	6893-26-1	D-Glutamic Acid	D-Glutamic Acid	D-Glutamic Acid	matched	cas	matched
+CHEBI:28225	D-leucine	328-38-1	D-Leucine	D-Leucine	D-Leucine	matched	cas	matched
+CHEBI:79285	leucrose	7158-70-5	D-Leucrose	D-Leucrose	D-Leucrose	matched	manual_alias	matched
+CHEBI:17306	maltose	6363-53-7	D-Maltose monohydrate	D-Maltose monohydrate	D-Maltose monohydrate	matched	manual_alias	matched
+CHEBI:16899	D-mannitol	69-65-8	D-Mannitol	D-Mannitol	D-Mannitol	matched	cas	matched
+CHEBI:4208	D-mannopyranose	3458-28-4	D-Mannose	D-Mannose	D-Mannose	matched	cas	matched
+CHEBI:16867	D-methionine	348-67-4	D-Methionine	D-Methionine	D-Methionine	matched	cas	matched
+CHEBI:16313	D-proline	344-25-2	D-Proline	D-Proline	D-Proline	matched	cas	matched
+CHEBI:189430	Raffinose Pentahydrate	17629-30-0	D-Raffinose pentahydrate	D-Raffinose pentahydrate	D-Raffinose pentahydrate	matched	manual_alias	matched
+CHEBI:47013	D-ribofuranose	50-69-1	D-Ribose	D-Ribose	D-Ribose	matched	cas	matched
+CHEBI:17814	salicin	138-52-3	D-Salicin	D-Salicin	D-Salicin	matched	cas	matched
+CHEBI:16523	D-serine	312-84-5	D-Serine	D-Serine	D-Serine	matched	cas	matched
+CHEBI:17924	D-glucitol	50-70-4	D-Sorbitol	D-Sorbitol	D-Sorbitol	matched	cas	matched
+CHEBI:232797	trehalose dihydrate	6138-23-4	D-Trehalose dihydrate	D-Trehalose dihydrate	D-Trehalose dihydrate	matched	cas	matched
+CHEBI:16296	D-tryptophan	153-94-6	D-tryptophan	D-tryptophan	D-tryptophan	matched	cas	matched
+CHEBI:53455	D-xylopyranose	58-86-6	D-Xylose	D-Xylose	D-Xylose	matched	cas	matched
+CHEBI:91249	ammonium molybdate	13106-76-8	Diammonium molybdate	Diammonium molybdate	Diammonium molybdate	matched	cas	matched
+CHEBI:35621	alpha-aminobutyric acid	2835-81-6	DL-2-Aminobutyric acid	DL-2-Aminobutyric acid	DL-2-Aminobutyric acid	matched	cas	matched
+CHEBI:27570	histidine	123333-71-1	DL-Histidine monohydrochloride monohydrate	DL-Histidine monohydrochloride monohydrate	DL-Histidine monohydrochloride monohydrate	matched	simplified_name	matched
+CHEBI:4698	Dopamine hydrochloride	62-31-7	Dopamine hydrochloride	Dopamine hydrochloride	Dopamine hydrochloride	matched	cas	matched
+CHEBI:27592	ectoine	96702-03-3	Ectoine	Ectoine	Ectoine	matched	cas	matched
+CHEBI:4735	ethylenediaminetetraacetic acid	60-00-4	EDTA	EDTA	EDTA	matched	cas	matched
+CHEBI:64758	EDTA disodium salt dihydrate	6381-92-6	EDTA (disodium salt)	EDTA (disodium salt)	EDTA (disodium salt)	matched	cas	matched
+none	none	13235-36-4	EDTA tetrasodium tetrahydrate salt	EDTA tetrasodium tetrahydrate salt	EDTA tetrasodium tetrahydrate salt	matched	none	not_found
+CHEBI:42355	erythromycin A	114-07-8	Erythromycin	Erythromycin	Erythromycin	matched	cas	matched
+CHEBI:16236	ethanol	64-17-5	Ethanol	Ethanol	Ethanol	matched	cas	matched
+CHEBI:741548	ethylmalonic acid	601-75-2	Ethylmalonic acid	Ethylmalonic acid	Ethylmalonic acid	matched	cas	matched
+CHEBI:86254	iron trichloride hexahydrate	10025-77-1	Ferric chloride	Ferric chloride	Ferric chloride	matched	cas	matched
+CHEBI:27470	folic acid	59-30-3	Folic Acid	Folic Acid	Folic Acid	matched	cas	matched
+CHEBI:15946	keto-D-fructose 6-phosphate	643-13-0	Fructose-6-phosphate	Fructose-6-phosphate	Fructose-6-phosphate	matched	cas	matched
+CHEBI:18012	fumaric acid	110-17-8	Fumaric Acid	Fumaric acid	Fumaric acid	matched	cas	matched
+none	none	13450-90-3	Gallium(III)chloride	Gallium(III)chloride	Gallium(III)chloride	matched	none	not_found
+CHEBI:16865	gamma-aminobutyric acid	5959-35-3	Gamma-Aminobutyric Acid Hydrochloride	Gamma-Aminobutyric Acid Hydrochloride	Gamma-Aminobutyric Acid Hydrochloride	matched	previous_edited	matched
+CHEBI:5291	gelatin	9000-70-8	Gelatin	Gelatin	Gelatin	matched	cas	matched
+CHEBI:17234	glucose	50-99-7	Glucose	D-Glucose	glucose	matched	cas	matched
+CHEBI:32323	beta-D-glucuronamide	3789-97-7	Glucuronamide	Glucuronamide	Glucuronamide	matched	name	matched
+CHEBI:16015	L-glutamic acid	56-86-0	Glutamic acid	L-Glutamic acid	Glutamic acid	matched	cas	matched
+CHEBI:73804	Gly-Asp	79731-35-4	Gly-DL-Asp	Gly-DL-Asp	Gly-DL-Asp	matched	manual_alias	matched
+CHEBI:73898	Gly-Gln	172669-64-6	Gly-Gln monohydrate	Gly-Gln monohydrate	Gly-Gln monohydrate	matched	simplified_name	matched
+CHEBI:73801	Gly-Glu	7412-78-4	Gly-Glu	Gly-Glu	Gly-Glu	matched	cas	matched
+CHEBI:17754	glycerol	56-81-5	Glycerol	Glycerol	Glycerol	matched	cas	matched
+CHEBI:15428	glycine	56-40-6	Glycine	Glycine	Glycine	matched	cas	matched
+CHEBI:17497	glycolic acid	79-14-1	Glycolic Acid	Glycolic Acid	Glycolic Acid	matched	cas	matched
+CHEBI:16235	guanine	73-40-5	Guanine	Guanine	Guanine	matched	cas	matched
+CHEBI:16750	guanosine	118-00-3	Guanosine	Guanosine	Guanosine	matched	cas	matched
+CHEBI:33118	boric acid	10043-35-3	H3BO3	Boric Acid	H3BO3	matched	cas	matched
+CHEBI:27612	hydantoin	461-72-3	Hydantoin	Hydantoin	Hydantoin	matched	cas	matched
+CHEBI:18240	4-hydroxy-L-proline	51-35-4	Hydroxy-L-Proline	Hydroxy-L-Proline	Hydroxy-L-Proline	matched	cas	matched
+CHEBI:17368	hypoxanthine	68-94-0	Hypoxanthine	Hypoxanthine	Hypoxanthine	matched	cas	matched
+CHEBI:16411	indole-3-acetic acid	6505-45-9	indole 3-acetic acid sodium salt	indole 3-acetic acid sodium salt	indole 3-acetic acid sodium salt	matched	manual_alias	matched
+CHEBI:43580	3-(1H-indol-3-yl)propanoic acid	830-96-6	Indole-3-propionic acid	Indole-3-propionic acid	Indole-3-propionic acid	matched	cas	matched
+CHEBI:17596	inosine	58-63-9	Inosine	Inosine	Inosine	matched	cas	matched
+CHEBI:86249	iron dichloride tetrahydrate	13478-10-9	Iron (II) chloride tetrahydrate	Iron (II) chloride tetrahydrate	Iron (II) chloride tetrahydrate	matched	cas	matched
+CHEBI:75836	iron(2+) sulfate heptahydrate	7782-63-0	Iron (II) sulfate heptahydrate	Iron (II) sulfate heptahydrate	Iron (II) sulfate heptahydrate	matched	cas	matched
+CHEBI:30838	itaconic acid	97-65-4	Itaconic Acid	Itaconic Acid	Itaconic Acid	matched	cas	matched
+CHEBI:6104	kanamycin	25839-94-0	Kanamycin	Kanamycin sulfate	kanamycin	matched	name	matched
+CHEBI:6109	kanamycin A sulfate	25839-94-0	Kanamycin sulfate	Kanamycin sulfate	Kanamycin sulfate	matched	name	matched
+CHEBI:32588	potassium chloride	7447-40-7	KCl	Potassium Chloride	KCl	matched	cas	matched
+CHEBI:17266	L-sorbose	87-79-6	L-(-)-sorbose	L-(-)-sorbose	L-(-)-sorbose	matched	cas	matched
+CHEBI:16977	L-alanine	56-41-7	L-Alanine	L-Alanine	L-Alanine	matched	cas	matched
+CHEBI:30849	L-arabinose	5328-37-0	L-Arabinose	L-Arabinose	L-Arabinose	matched	cas	matched
+CHEBI:16467	L-arginine	74-79-3	L-Arginine	L-Arginine	L-Arginine	matched	cas	matched
+CHEBI:29073	L-ascorbic acid	50-81-7	L-ascorbic acid	L-ascorbic acid	L-ascorbic acid	matched	cas	matched
+CHEBI:17196	L-asparagine	70-47-3	L-Asparagine	L-Asparagine	L-Asparagine	matched	cas	matched
+CHEBI:50347	L-asparagine residue	5794-13-8	L-Asparagine monohydrate	L-Asparagine monohydrate	L-Asparagine monohydrate	matched	simplified_name	matched
+CHEBI:17053	L-aspartic acid	56-84-8	L-Aspartic Acid	L-Aspartic Acid	L-Aspartic Acid	matched	cas	matched
+CHEBI:17053	L-aspartic acid	323194-76-9	L-Aspartic Acid sodium salt monohydrate	L-Aspartic acid sodium salt monohydrate	L-Aspartic acid sodium salt monohydrate	matched	manual_alias	matched
+CHEBI:16347	(R)-carnitine	6645-46-1	L-Carnitine	L-Carnitine hydrochloride	L-Carnitine	matched	name	matched
+CHEBI:16349	L-citrulline	372-75-8	L-Citrulline	L-Citrulline	L-Citrulline	matched	cas	matched
+CHEBI:17285	L-cysteic acid	23537-25-9	L-Cysteic acid monohydrate	L-Cysteic acid monohydrate	L-Cysteic acid monohydrate	matched	simplified_name	matched
+CHEBI:17561	L-cysteine	52-90-4	L-Cysteine	L-Cysteine	L-Cysteine	matched	cas	matched
+CHEBI:91248	L-cysteine hydrochloride hydrate	7048-04-6	L-Cysteine hydrochloride monohydrate	L-Cysteine hydrochloride monohydrate	L-Cysteine hydrochloride monohydrate	matched	cas	matched
+CHEBI:2181	L-fucopyranose	2438-80-4	L-Fucose	L-Fucose	L-Fucose	matched	cas	matched
+CHEBI:16015	L-glutamic acid	56-86-0	L-Glutamic acid	L-Glutamic acid	L-Glutamic acid	matched	cas	matched
+CHEBI:16015	L-glutamic acid	6382-01-0	L-Glutamic acid monopotassium salt monohydrate	L-Glutamic acid monopotassium salt monohydrate	L-Glutamic acid monopotassium salt monohydrate	matched	manual_alias	matched
+CHEBI:18050	L-glutamine	56-85-9	L-Glutamine	L-Glutamine	L-Glutamine	matched	cas	matched
+CHEBI:15971	L-histidine	71-00-1	L-Histidine	L-Histidine	L-Histidine	matched	cas	matched
+CHEBI:29979	L-histidine residue	5934-29-2	L-Histidine monohydrochloride monohydrate	L-Histidine monohydrochloride monohydrate	L-Histidine monohydrochloride monohydrate	matched	simplified_name	matched
+CHEBI:17191	L-isoleucine	73-32-5	L-Isoleucine	L-Isoleucine	L-Isoleucine	matched	cas	matched
+CHEBI:15603	L-leucine	61-90-5	L-Leucine	L-Leucine	L-Leucine	matched	cas	matched
+CHEBI:18019	L-lysine	56-87-1	L-Lysine	L-Lysine	L-Lysine	matched	cas	matched
+CHEBI:30797	(S)-malic acid	207511-06-6	L-Malic acid disodium salt monohydrate	L-Malic acid disodium salt monohydrate	L-Malic acid disodium salt monohydrate	matched	simplified_name	matched
+CHEBI:16643	L-methionine	63-68-3	L-Methionine	L-Methionine	L-Methionine	matched	cas	matched
+CHEBI:15729	L-ornithine	70-26-8	L-Ornithine	L-Ornithine	L-Ornithine	matched	cas	matched
+CHEBI:15729	L-ornithine	3184-13-2	L-ornithine monohydrochloride	L-ornithine monohydrochloride	L-ornithine monohydrochloride	matched	manual_alias	matched
+CHEBI:17295	L-phenylalanine	63-91-2	L-Phenylalanine	L-Phenylalanine	L-Phenylalanine	matched	cas	matched
+CHEBI:17203	L-proline	147-85-3	L-Proline	L-Proline	L-Proline	matched	cas	matched
+CHEBI:18183	5-oxo-L-proline	98-79-3	L-Pyroglutamic Acid	L-Pyroglutamic acid	L-Pyroglutamic acid	matched	cas	matched
+CHEBI:26546	rhamnose	10030-85-0	L-Rhamnose monohydrate	L-Rhamnose monohydrate	L-Rhamnose monohydrate	downloaded_addition	manual_alias	matched
+CHEBI:17115	L-serine	56-45-1	L-Serine	L-Serine	L-Serine	matched	cas	matched
+CHEBI:16857	L-threonine	72-19-5	L-Threonine	L-Threonine	L-Threonine	matched	cas	matched
+CHEBI:16828	L-tryptophan	73-22-3	L-Tryptophan	L-Tryptophan	L-Tryptophan	matched	cas	matched
+CHEBI:17895	L-tyrosine	60-18-4	L-tyrosine	L-tyrosine	L-tyrosine	matched	cas	matched
+CHEBI:53696	disodium L-tyrosinate	69847-45-6	L-tyrosine disodium salt	L-tyrosine disodium salt	L-tyrosine disodium salt	matched	cas	matched
+CHEBI:30015	L-valine residue	75-18-4	L-Valine	L-Valine	L-Valine	matched	name	matched
+CHEBI:6359	lactulose	4618-18-2	Lactulose	Lactulose	Lactulose	matched	cas	matched
+CHEBI:88212	lead(II) chloride	7758-95-4	lead (II) chloride	lead (II) chloride	lead (II) chloride	matched	cas	matched
+CHEBI:16494	lipoic acid	1077-28-7	Lipoic acid	Lipoic acid	Lipoic acid	matched	name	matched
+CHEBI:48607	lithium chloride	7447-41-8	Lithium chloride	Lithium chloride	Lithium chloride	matched	cas	matched
+CHEBI:17268	myo-inositol	87-89-8	m-Inositol	m-Inositol	m-Inositol	matched	cas	matched
+CHEBI:86345	magnesium dichloride hexahydrate	7791-18-6	Magnesium chloride hexahydrate	Magnesium chloride hexahydrate	Magnesium chloride hexahydrate	matched	cas	matched
+CHEBI:32599	magnesium sulfate	7487-88-9	Magnesium sulfate	Magnesium sulfate	Magnesium sulfate	matched	cas	matched
+CHEBI:31795	magnesium sulfate heptahydrate	10034-99-8	Magnesium Sulfate Heptahydrate	Magnesium Sulfate Heptahydrate	Magnesium Sulfate Heptahydrate	matched	cas	matched
+CHEBI:18300	maleic acid	203-742-5	Maleic acid	Maleic acid	Maleic acid	matched	name	matched
+CHEBI:68428	maltitol	585-88-6	Maltitol	Maltitol	Maltitol	matched	cas	matched
+CHEBI:86368	manganese(II) chloride tetrahydrate	13446-34-9	Manganese (II) chloride tetrahydrate	Manganese (II) chloride tetrahydrate	Manganese (II) chloride tetrahydrate	matched	cas	matched
+CHEBI:86364	manganese(II) sulfate monohydrate	10034-96-5	Manganese (II) sulfate monohydrate	Manganese (II) sulfate monohydrate	Manganese (II) sulfate monohydrate	matched	cas	matched
+CHEBI:86368	manganese(II) chloride tetrahydrate	none	manganese(II) chloride tetrahydrate			not_found_in_compounds	name	matched
+CHEBI:86356	manganese(II) sulfate dihydrate	none	manganese(II) sulfate dihydrate	manganese(II) sulfate dihydrate	manganese(II) sulfate dihydrate	matched_no_cas	name	matched
+CHEBI:28053	melibiose	585-99-9	Melibiose	Melibiose	Melibiose	matched	cas	matched
+CHEBI:48299	butane-1,2,3,4-tetrol	149-32-6	meso-Erythritol	meso-Erythritol	meso-Erythritol	matched	cas	matched
+CHEBI:17790	methanol	67-56-1	Methanol	Methanol	Methanol	matched	cas	matched
+CHEBI:320061	methyl alpha-D-glucopyranoside	97-30-3	Methyl alpha-D-glucopyranoside	Methyl alpha-D-glucopyranoside	Methyl alpha-D-glucopyranoside	matched	cas	matched
+CHEBI:32599	magnesium sulfate	7487-88-9	MgSO4	Magnesium sulfate	MgSO4	matched	cas	matched
+none	none	84082-64-4	Mucin from porcine stomach type III	Mucin from porcine stomach type III	Mucin from porcine stomach type III	matched	none	not_found
+CHEBI:506227	N-acetyl-D-glucosamine	7512-17-6	N-Acetyl-D-Glucosamine	N-Acetyl-D-Glucosamine	N-Acetyl-D-Glucosamine	matched	cas	matched
+CHEBI:172431	Acetyl-Glu	5817-08-3	N-Acetyl-glutamic acid	N-Acetyl-glutamic acid	N-Acetyl-glutamic acid	matched	cas	matched
+CHEBI:21553	N-acetyl-L-glutamine	5817-09-4	n-Acetyl-glutamine	n-Acetyl-glutamine	n-Acetyl-glutamine	matched	manual_alias	matched
+CHEBI:21547	N-acetyl-L-aspartic acid	997-55-7	N-Acetyl-L-aspartic acid	N-Acetyl-L-aspartic acid	N-Acetyl-L-aspartic acid	matched	cas	matched
+CHEBI:44337	N-acetyl-L-glutamate(2-)	1188-37-0	N-Acetyl-L-glutamic acid	N-Acetyl-L-Glutamic Acid	N-Acetyl-L-Glutamic Acid	matched	cas	matched
+CHEBI:73685	N(2)-acetylglutamine	2490-97-3	N-Acetyl-L-glutamine	N-Acetyl-L-glutamine	N-Acetyl-L-glutamine	matched	cas	matched
+CHEBI:35704	N(2)-acetyl-L-lysine	1946-82-3	n-Acetyl-lysine	n-Acetyl-lysine	n-Acetyl-lysine	matched	cas	matched
+CHEBI:47966	aldehydo-N-acetylmuramic acid	10597-89-4	n-Acetyl-muramic acid	n-Acetyl-muramic acid	n-Acetyl-muramic acid	matched	cas	matched
+CHEBI:17533	N-acetyl-L-glutamic acid	none	N-alpha-Acetyl-L-glutamate			not_found_in_compounds	manual_alias	matched
+CHEBI:17724	N,N-dimethylglycine	1118-68-9	N-N Dimethyl glycine	N-N Dimethyl glycine	N-N Dimethyl glycine	matched	cas	matched
+CHEBI:32145	sodium hydroxide	1310-73-2	NaOH	Sodium Hydroxide	NaOH	matched	cas	matched
+CHEBI:53542	nickel chloride hexahydrate	7791-20-0	Nickel (II) chloride hexahydrate	Nickel (II) chloride hexahydrate	Nickel (II) chloride hexahydrate	matched	cas	matched
+CHEBI:53437	nickel sulfate hexahydrate	10101-97-0	Nickel (II) sulfate hexahydrate	Nickel (II) sulfate hexahydrate	Nickel (II) sulfate hexahydrate	matched	cas	matched
+CHEBI:17154	nicotinamide	98-92-0	Nicotinamide	Nicotinamide	Nicotinamide	matched	cas	matched
+CHEBI:15940	nicotinic acid	59-67-6	Nicotinic Acid	Nicotinic Acid	Nicotinic Acid	matched	cas	matched
+CHEBI:44557	nitrilotriacetic acid	139-13-9	Nitrilotriacetic acid	Nitrilotriacetic acid	Nitrilotriacetic acid	matched	cas	matched
+CHEBI:44557	nitrilotriacetic acid	15467-20-6	Nitrilotriacetic acid disodium salt	Nitrilotriacetic acid disodium salt	Nitrilotriacetic acid disodium salt	matched	simplified_name	matched
+CHEBI:132766	sodium nitrilotriacetate	5064-31-3	nitrilotriacetic acid trisodium salt	nitrilotriacetic acid trisodium salt	nitrilotriacetic acid trisodium salt	matched	cas	matched
+CHEBI:28837	octanoic acid	124-07-2	Octanoic acid	Octanoic acid	Octanoic acid	matched	cas	matched
+CHEBI:16742	orotic acid	65-86-1	Orotic acid	Orotic acid	Orotic acid	matched	cas	matched
+CHEBI:16995	oxalic acid	144-62-1	Oxalic Acid	Oxalic Acid	Oxalic Acid	matched	name	matched
+CHEBI:30753	4-aminobenzoic acid	none	p-Amino Benzoic Acid			not_found_in_compounds	manual_alias	matched
+CHEBI:30753	4-aminobenzoic acid	150-13-0	p-aminobenzoic acid	4-Aminobenzoic acid	p-Aminobenzoic acid	matched	cas	matched
+CHEBI:18394	6-O-alpha-D-glucopyranosyl-D-fructofuranose	343336-76-5	palatinose hydrate	palatinose hydrate	palatinose hydrate	matched	simplified_name	matched
+CHEBI:31345	Calcium pantothenate	137-08-6	Pantothenic Acid	calcium pantothenate	pantothenic acid	matched	cas	matched
+CHEBI:74661	parabanic acid	120-89-8	Parabanic Acid	Parabanic Acid	Parabanic Acid	matched	cas	matched
+none	none	none	Pectic galactan from potato	Pectic galactan from potato	Pectic galactan from potato	matched_no_cas	none	not_found
+CHEBI:51765	benzylpenicillin sodium	69-57-8	Penicillin g	Penicillin g	Penicillin g	matched	cas	matched
+CHEBI:30531	pimelic acid	111-16-0	Pimelic acid	Pimelic acid	Pimelic acid	matched	cas	matched
+CHEBI:39033	PIPES	100037-69-2	PIPES sesquisodium salt	PIPES sesquisodium salt	PIPES sesquisodium salt	downloaded_addition	manual_alias	matched
+CHEBI:8310	Polymyxin B sulfate	1405-20-5	Polymyxin B sulfate	Polymyxin B sulfate	Polymyxin B sulfate	matched	cas	matched
+CHEBI:32029	potassium acetate	127-08-2	Potassium acetate	Potassium acetate	Potassium acetate	matched	cas	matched
+none	none	74978-20-4	Potassium aluminum chloride	Potassium aluminum chloride	Potassium aluminum chloride	matched	none	not_found
+CHEBI:32030	potassium bromide	7758-02-3	Potassium bromide	Potassium bromide	Potassium bromide	matched	cas	matched
+CHEBI:32588	potassium chloride	7447-40-7	Potassium Chloride	Potassium Chloride	Potassium Chloride	matched	cas	matched
+CHEBI:13997	citramalate(2-)	1030365-02-6	potassium citramalate monohydrate	potassium citramalate monohydrate	potassium citramalate monohydrate	matched	manual_alias	matched
+CHEBI:64148	oxalate salt	6487-48-5	Potassium oxalate monohydrate	Potassium oxalate monohydrate	Potassium oxalate monohydrate	matched	manual_alias	matched
+CHEBI:131527	dipotassium hydrogen phosphate	7758-11-4	Potassium phosphate dibasic	Potassium phosphate dibasic	Potassium phosphate dibasic	matched	cas	matched
+CHEBI:63036	potassium dihydrogen phosphate	7778-77-0	Potassium phosphate monobasic	Potassium phosphate monobasic	Potassium phosphate monobasic	matched	cas	matched
+CHEBI:326268	1,4-butanediammonium	333-93-7	Putrescine Dihydrochloride	Putrescine Dihydrochloride	Putrescine Dihydrochloride	downloaded_addition	manual_alias	matched
+CHEBI:30961	pyridoxine hydrochloride	58-56-0	pyridoxine HCl	Pyridoxine HCl	Pyridoxine HCl	matched	cas	matched
+CHEBI:30961	pyridoxine hydrochloride	58-56-0	pyridoxine hydrochloride	Pyridoxine HCl	pyridoxine hydrochloride	matched	cas	matched
+CHEBI:36751	pyrrole-2-carboxylic acid	634-97-9	Pyrrole-2-carboxylic acid	Pyrrole-2-carboxylic acid	Pyrrole-2-carboxylic acid	matched	cas	matched
+CHEBI:32816	pyruvic acid	127-17-3	Pyruvic Acid	Pyruvic acid	Pyruvic acid	matched	cas	matched
+CHEBI:61264	pectic arabinan	none	Red Arabinan from sugar-beet	Red Arabinan from sugar-beet	Red Arabinan from sugar-beet	matched_no_cas	manual_alias	matched
+CHEBI:17015	riboflavin	83-88-5	Riboflavin	Riboflavin	Riboflavin	matched	cas	matched
+CHEBI:15611	sarcosine	107-97-1	Sarcosine	sarcosine	sarcosine	matched	cas	matched
+CHEBI:26642	selenous acid	7783-00-8	Selenous acid	Selenous acid	Selenous acid	matched	cas	matched
+CHEBI:16119	shikimic acid	138-59-0	Shikimic Acid	Shikimic Acid	Shikimic Acid	matched	cas	matched
+CHEBI:30341	silver monochloride	7783-90-6	silver chloride	silver chloride	silver chloride	matched	cas	matched
+CHEBI:16870	choline alfoscerate	28319-77-9	sn-glycero-3-phosphocholine	sn-glycero-3-phosphocholine	sn-glycero-3-phosphocholine	matched	cas	matched
+CHEBI:57597	sn-glycerol 3-phosphate(2-)	29849-82-9	sn-Glycerol 3-phosphate bis(cyclohexylammonium) salt	sn-Glycerol 3-phosphate bis(cyclohexylammonium) salt	sn-Glycerol 3-phosphate bis(cyclohexylammonium) salt	matched	manual_alias	matched
+CHEBI:113449	sodium 4-hydroxybenzoate	114-63-6	Sodium 4-Hydroxybenzoate	Sodium 4-Hydroxybenzoate	Sodium 4-Hydroxybenzoate	matched	cas	matched
+CHEBI:32954	sodium acetate	127-09-3	Sodium acetate	Sodium acetate	Sodium acetate	matched	cas	matched
+CHEBI:91257	disodium hydrogenarsenate heptahydrate	10048-95-0	Sodium arsenate dibasic heptahydrate	Sodium arsenate dibasic heptahydrate	Sodium arsenate dibasic heptahydrate	matched	cas	matched
+CHEBI:113455	sodium benzoate	532-32-1	Sodium benzoate	Sodium Benzoate	Sodium Benzoate	matched	cas	matched
+CHEBI:32139	sodium hydrogencarbonate	144-55-8	Sodium bicarbonate	Sodium bicarbonate	Sodium bicarbonate	matched	cas	matched
+CHEBI:63004	sodium bromide	7647-15-6	sodium bromide	sodium bromide	sodium bromide	matched	cas	matched
+CHEBI:64103	sodium butyrate	156-54-7	Sodium butyrate	Sodium butyrate	Sodium butyrate	matched	cas	matched
+CHEBI:26710	sodium chloride	7647-14-5	Sodium Chloride	Sodium Chloride	Sodium Chloride	matched	cas	matched
+CHEBI:26711	sodium cholate	206986-87-0	Sodium cholate hydrate	Sodium cholate hydrate	Sodium cholate hydrate	matched	simplified_name	matched
+CHEBI:32142	sodium citrate dihydrate	6132-04-3	sodium citrate dihydrate	Trisodium citrate dihydrate	Sodium citrate dihydrate	matched	cas	matched
+CHEBI:78320	2-hydroxypropanoic acid	50-21-5	Sodium D,L-Lactate	Sodium D,L-Lactate	Sodium D,L-Lactate	matched	cas	matched
+CHEBI:75228	sodium lactate	920-49-0	Sodium D-Lactate	Sodium D-Lactate	Sodium D-Lactate	matched	manual_alias	matched
+CHEBI:28741	sodium fluoride	7681-49-4	sodium fluoride	sodium fluoride	sodium fluoride	matched	cas	matched
+CHEBI:62965	sodium formate	141-53-7	Sodium Formate	Sodium Formate	Sodium Formate	matched	cas	matched
+CHEBI:115156	disodium fumarate	17013-01-3	Sodium fumarate dibasic	Sodium Fumarate dibasic	Sodium Fumarate dibasic	matched	cas	matched
+CHEBI:114126	sodium hexanoate	10051-44-2	Sodium hexanoate	Sodium hexanoate	Sodium hexanoate	matched	cas	matched
+CHEBI:232798	sodium L-lactate	867-56-1	Sodium L-Lactate	Sodium L-Lactate	Sodium L-Lactate	matched	cas	matched
+CHEBI:78320	2-hydroxypropanoic acid	50-21-5	Sodium lactate	Sodium D,L-Lactate	sodium lactate	matched	cas	matched
+CHEBI:75215	sodium molybdate (anhydrous)	7631-95-0	Sodium molybdate	Sodium molybdate	Sodium molybdate	matched	cas	matched
+CHEBI:75213	sodium molybdate dihydrate	10102-40-6	Sodium Molybdate Dihydrate	Sodium Molybdate Dihydrate	Sodium Molybdate Dihydrate	matched	cas	matched
+CHEBI:63005	sodium nitrate	7631-99-4	Sodium nitrate	Sodium nitrate	Sodium nitrate	matched	cas	matched
+CHEBI:78870	sodium nitrite	7632-00-0	Sodium nitrite	Sodium nitrite	Sodium nitrite	matched	cas	matched
+CHEBI:132100	sodium octanoate	1984-06-1	Sodium octanoate	Sodium octanoate	Sodium octanoate	matched	cas	matched
+CHEBI:132106	sodium propionate	137-40-6	Sodium propionate	Sodium propionate	Sodium propionate	matched	cas	matched
+CHEBI:50144	sodium pyruvate	113-24-6	Sodium pyruvate	Sodium pyruvate	Sodium pyruvate	matched	cas	matched
+CHEBI:9180	Sodium salicylate	54-21-7	Sodium salicylate	Sodium salicylate	Sodium salicylate	matched	cas	matched
+CHEBI:77775	sodium selenate	13410-01-0	Sodium selenate	Sodium selenate	Sodium selenate	matched	cas	matched
+CHEBI:131361	disodium selenite pentahydrate	26970-82-1	Sodium selenite pentahydrate	Sodium selenite pentahydrate	Sodium selenite pentahydrate	matched	cas	matched
+CHEBI:63686	sodium succinate hexahydrate	6106-21-4	Sodium succinate dibasic hexahydrate	Sodium succinate dibasic hexahydrate	Sodium succinate dibasic hexahydrate	matched	cas	matched
+CHEBI:32149	sodium sulfate	7757-82-6	Sodium sulfate	Sodium sulfate	Sodium sulfate	matched	cas	matched
+CHEBI:86222	borax	1303-96-4	sodium tetraborate decahydrate	sodium tetraborate decahydrate	sodium tetraborate decahydrate	matched	cas	matched
+CHEBI:63939	sodium tungstate dihydrate	10213-10-2	Sodium tungstate dihydrate	Sodium tungstate dihydrate	Sodium tungstate dihydrate	matched	cas	matched
+CHEBI:16610	spermidine	124-20-9	spermidine	spermidine	spermidine	matched	cas	matched
+CHEBI:57834	spermidine(3+)	334-50-9	Spermidine trihydrochloride	Spermidine trihydrochloride	Spermidine trihydrochloride	matched	simplified_name	matched
+CHEBI:17164	stachyose	54261-98-2	Stachyose hydrate	Stachyose hydrate	Stachyose hydrate	matched	simplified_name	matched
+CHEBI:28017	starch	9005-25-8	Starch soluble	Starch	Starch soluble	matched	cas	matched
+CHEBI:36383	strontium dichloride	10476-85-4	Strontium chloride	Strontium chloride	Strontium chloride	matched	cas	matched
+CHEBI:36385	strontium dichloride hexahydrate	10025-70-4	Strontium chloride hexahydrate	Strontium chloride hexahydrate	Strontium chloride hexahydrate	matched	cas	matched
+CHEBI:9300	suberic acid	505-48-6	Suberic acid	Suberic acid	Suberic acid	matched	cas	matched
+CHEBI:15741	succinic acid	110-15-6	Succinic Acid	Succinic Acid	Succinic Acid	matched	cas	matched
+CHEBI:17992	sucrose	57-50-1	Sucrose	Sucrose	Sucrose	matched	cas	matched
+CHEBI:15891	taurine	107-35-7	Taurine	Taurine	Taurine	matched	cas	matched
+CHEBI:27902	tetracycline	none	Tetracycline			not_found_in_compounds	name	matched
+CHEBI:35006	Tetracycline hydrochloride	64-75-5	Tetracycline hydrochloride	Tetracycline hydrochloride	Tetracycline hydrochloride	matched	cas	matched
+CHEBI:49105	thiamine hydrochloride	67-03-8	Thiamine	Thiamine HCl	thiamine	matched	cas	matched
+CHEBI:49105	thiamine hydrochloride	67-03-8	thiamine HCl	Thiamine HCl	Thiamine HCl	matched	cas	matched
+CHEBI:17748	thymidine	50-89-5	Thymidine	Thymidine	Thymidine	matched	cas	matched
+CHEBI:17821	thymine	65-71-4	Thymine	Thymine	Thymine	matched	cas	matched
+CHEBI:18123	N-methylnicotinate	6138-41-6	Trigonelline	Trigonelline HCl	Trigonelline	matched	name	matched
+CHEBI:229203	Trigonelline HCl	6138-41-6	Trigonelline HCl	Trigonelline HCl	Trigonelline HCl	matched	name	matched
+CHEBI:17750	glycine betaine	107-43-7	Trimethylglycine	Betaine	Trimethylglycine	matched	cas	matched
+CHEBI:9754	tris	1185-53-1	Tris hydrochloride	Tris hydrochloride	Tris hydrochloride	matched	manual_alias	matched
+CHEBI:32142	sodium citrate dihydrate	6132-04-3	Trisodium citrate dihydrate	Trisodium citrate dihydrate	Trisodium citrate dihydrate	matched	cas	matched
+CHEBI:53424	polysorbate 20	9005-64-5	Tween 20	Tween 20	Tween 20	matched	cas	matched
+CHEBI:17568	uracil	66-22-8	Uracil	Uracil	Uracil	matched	cas	matched
+none	none	541-09-3	Uranyl acetate	Uranyl acetate	Uranyl acetate	matched	none	not_found
+CHEBI:16199	urea	57-13-6	Urea	Urea	Urea	matched	cas	matched
+CHEBI:16704	uridine	58-96-8	Uridine	Uridine	Uridine	matched	cas	matched
+CHEBI:57865	uridine 5'-monophosphate(2-)	3387-36-8	Uridine 5-monophosphate disodium salt	Uridine 5-monophosphate disodium salt	Uridine 5-monophosphate disodium salt	matched	manual_alias	matched
+none	none	7718-98-1	vanadium chloride	vanadium chloride	vanadium chloride	matched	none	not_found
+CHEBI:296881	3,4-dimethoxybenzoic acid	93-07-2	Veratric Acid	Veratric Acid	Veratric Acid	matched	cas	matched
+CHEBI:17439	cyanocob(III)alamin	68-19-9	Vitamin B12	Cyanocobalamin	Vitamin B12	matched	cas	matched
+CHEBI:17712	9H-xanthine	69-89-6	Xanthine	Xanthine	Xanthine	matched	cas	matched
+CHEBI:18107	xanthosine	146-80-5	Xanthosine	Xanthosine	Xanthosine	matched	cas	matched
+CHEBI:17151	xylitol	87-99-0	Xylitol	Xylitol	Xylitol	matched	cas	matched
+CHEBI:49976	zinc dichloride	7646-85-7	Zinc chloride	Zinc chloride	Zinc chloride	matched	cas	matched
+CHEBI:32312	zinc sulfate heptahydrate	7446-20-0	Zinc sulfate heptahydrate	Zinc sulfate heptahydrate	Zinc sulfate heptahydrate	matched	cas	matched
