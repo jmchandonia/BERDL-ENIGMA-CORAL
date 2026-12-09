@@ -524,6 +524,24 @@ BioProject PRJNA514088 (University of Oklahoma, IDBA-UD assemblies, 2019) and 30
 These MAGs are a different assembly and binning from Torben Nielsen's and Lauren Lui's (verified for FW106), and are
 **not in CORAL**. The Oklahoma assemblies themselves have not been located.
 
+### 7c-2. Metagenome checks, 2026-12-09
+
+- **Lauren Lui's co-assembly codes decoded** (`~/data/enigma/metagenomics/reads/all_renamed/shotgun_reads_mapping_table.tsv` on ipa maps
+  every sequencing library code to its CORAL Reads name): all three are FW106 groundwater of 2017-04-05. `AA_WF_A-C-Q` = the 0.2 um
+  filter (F02), Fields-lab extraction (libraries A, C, Q); `AA_WF_B-O` = the F01 filter, Fields-lab extraction (B, O); `AA_WF_D-U` = the
+  F02 filter, Arkin-lab extraction (D, U). `HL1G`-`HL1N` are the eight EB271 sediment libraries of the 2018-06-05 test run (so the
+  finished bins `HL1H_bin_57` and `HL1M-N_bin_14` come from EB271-03-01 and EB271-02-03).
+- **Raw reads on ipa vs the EDR** (`metagenomics/reads/`, 660 fastq.gz, 843 GB, compared by file size): 582 files have a same-size
+  copy under `shotgun_metagenomics/`. Not in the EDR: 24 undetermined-barcode files (31 GB); the raw files of test-run libraries
+  HL1A-HL1F (six libraries absent from the mapping table, about 1 GB each) and trimmed copies of HL1G-HL1N; the two negative
+  controls and two blanks; and `AA-S-9-T` (6.9 GB, not in the mapping table). No ENIGMA sample's reads are missing from the EDR.
+- **KBase does not hold Lauren's co-assemblies.** Dylan Chivian's narrative 106666 has one metaSPAdes assembly of the same reads as
+  `AA_WF_D-U` (9,230 contigs >= 2,000 bp, 74.5 Mb, from trimmed reads). Only 185 of the 5,255 contigs in Lauren's D-U bins (1.0 of
+  62.6 Mb) are identical to a KBase contig, and the longest contigs differ (1,120,275 vs 1,524,032 bp): a different assembly.
+- **Still missing** (candidates for Torben Nielsen's directory): the contigs of the three FW106 co-assemblies; any assemblies of the
+  GW271 (8 libraries) and FW115-24 (7) water filters and of the EB106/EB271 sediment libraries (110), for which we have no assembly
+  or bins outside KBase.
+
 ### 7d. Candidates added by this survey
 
 | # | Data | Source | Depends on |
