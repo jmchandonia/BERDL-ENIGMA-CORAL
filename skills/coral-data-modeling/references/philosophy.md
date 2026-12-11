@@ -109,5 +109,5 @@ and a file store, and the modelling has to hold in all three:
   static type, one per current brick, with the context carried in table and
   column comments and in system tables. See `berdl-representation.md`.
 
-Non-ENIGMA projects that have no CORAL instance use the same ideas directly in
-tabular form with the BERVO ontology; see `bervo-tabular.md`.
+Projects that have no CORAL instance use the same ideas directly in tabular
+form with the BERVO ontology; see `bervo-tabular.md`.

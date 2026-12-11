@@ -1,107 +1,171 @@
-# CORAL-Style Tabular Data with BERVO (non-ENIGMA projects)
+# CORAL-Style Tabular Data without a CORAL Instance (BERVO)
 
-Some projects publish to the BERDL Lakehouse with no CORAL instance and no
-COMO: the Watershed SFA soil moisture benchmark
-(`/scratch/jmc/bioepic-benchmark-datasets`, "WFSFA") and the CHESS / East River
-datasets (`/scratch/jmc/chess`). They apply the same paradigm directly in
-tables, with the BERVO ontology for concepts and UO for units. This file
-states the common rules, then how the two projects differ. Surveyed 2026-12-11.
+A project that has no CORAL instance can still model its data in the CORAL
+paradigm and publish it to the BERDL Lakehouse as tables. The concepts come
+from the BERVO ontology instead of COMO, units from UO, and the description of
+every array and column is carried in system tables that mirror what the CORAL
+sync produces for `enigma.coral`. Follow these conventions so that such
+databases read the same way as `enigma.coral`.
 
-## Common rules
-
-- **One logical array per dataset.** Row dimensions are columns of the data
-  table; measured values are data variables; the array is described by one row
-  of `ddt_ndarray` and one row per column in `sys_ddt_typedef`.
-- **The same thinking as CORAL** (`philosophy.md`,
-  `microtypes-and-contextons.md`): a primary term for the quantity, qualifiers
-  for subject and conditions, a unit term for every number, links instead of
-  text where a target table exists.
-- **CURIEs** are written `BERVO:8000528` and `UO:0000008` (never the OBO's
-  `bervo:BERVO_8000528`), always with the label beside the identifier. In
-  comments and metadata the form is `Label <BERVO:id>`.
-- **Dimension variables first**, grouped by dimension; `dimension_number` is
-  set on dimension columns and empty on measurements; numbering in
-  `sys_ddt_typedef` must agree with `ddt_ndarray`.
-- **Constants.** A value that is the same on every row belongs in
-  `ddt_ndarray_metadata`, not in a column, unless it is needed as a row key.
-  A value missing on some rows is not a constant.
-- **Missing values** are empty cells (null), never sentinel strings; source
-  sentinels (`-999`, `NA`) are converted. Wholly empty source columns are
-  dropped; no all-null column is published without an explicit decision.
-- **`sys_oterm`** holds the complete BERVO and UO snapshot used for the
-  dataset, not only the referenced terms.
-- **Provenance of each column** is kept: the source header and any
-  transformation (for example a unit conversion) in the typedef's last column
-  and in the comment.
-- **Never silently drop, invent or "fix" a field.** Suspect values are kept
-  and counted; source header errors (for example swapped latitude and
-  longitude) are corrected and documented.
-- **No term fits:** prefer a specific BERVO term when one exists; otherwise
-  compose; otherwise propose a term to BERVO and regenerate. An approximate
-  mapping is allowed only with a written caveat, and is not silently replaced
-  later.
-- **Uniqueness:** every column must map to a unique combination of term and
-  qualifiers.
-- **Staged CSVs contain commas and JSON**; readers must use quote `"` and
-  escape `"`.
+Read `philosophy.md` and `microtypes-and-contextons.md` first; the thinking is
+identical and only the vocabulary and the packaging differ.
 
 ## Table set
 
-| Table | Purpose |
+| Table | Content |
 | --- | --- |
-| data table(s) | the long-form array |
-| `ddt_ndarray` | one row per array: name, description, type term, shape, dimension and variable terms, `ddt_ndarray_metadata`, lifecycle |
-| `sys_ddt_typedef` | one row per data column (15 columns: array id, column name, data type, scalar type, foreign key, comment, unit term id and name, dimension number and term, variable number and term, source description) |
-| `sys_oterm` | ontology snapshot |
-| `sdt_*`, `sys_typedef` | static object tables and their column definitions (WFSFA only) |
+| `ddt_<name>` | one data table per logical array, in long form: one row per cell, dimension columns first, then measured variables |
+| `ddt_ndarray` | one row per array: identifier, name, description, type term, shape, dimension and variable terms, array metadata, lifecycle |
+| `sys_ddt_typedef` | one row per data-table column |
+| `sdt_<type>` | static object tables (sites, datasets, samples ...) that data tables point at |
+| `sys_typedef` | one row per static-table column |
+| `sys_oterm` | the complete snapshot of every ontology used (BERVO, UO), not only the referenced terms |
 
-## How the two projects differ
+Table names are singular. Each array has exactly one data table, and its
+identifier in `ddt_ndarray` and `sys_ddt_typedef` matches the table.
 
-| Aspect | WFSFA | CHESS |
-| --- | --- | --- |
-| Namespace | Iceberg `bervodata.watershed_sfa_soil_moisture` (plus a Delta mirror) | Delta `bervodata_chess` |
-| Table names | `ddt_`, `sdt_`, `sys_` prefixes; static tables with foreign keys | bare `<study>_<table>` names; no static tables, no foreign keys |
-| Qualifiers | none; one term per column | "BERVO combination" text in the typedef comment: `Main concept, Qualifier = value, ...`; only the main concept has a term id |
-| Column names | hand-written: BERVO label plus unit label; `is_` booleans; link columns named for the target | derived `<dimension prefix>_<combination>_<unit label>`, lower case, `Context = ...` dropped; many later columns hand-named |
-| Column comments | JSON with description, term and unit CURIEs, foreign key | JSON with the combination and unit label, no CURIEs |
-| `berdl_column_data_type` / `scalar_type` | physical type / logical type | role (dimension variable or variable) / physical type |
-| `ddt_ndarray` lists | comma-separated strings | JSON arrays |
-| Constants | on `sdt_dataset` rows | moved to `ddt_ndarray_metadata` as `["Label <BERVO:id>", value]` |
-| Booleans | `BOOLEAN`, `is_...` | strings typed "Binary" |
-| QC flags | location codes rewritten as a method description | kept as a string variable with a "Quality control flag" term |
-| Last typedef column | `original_csv_string` | `original_description` |
+### `sys_ddt_typedef`
 
-A reader cannot yet use one rule for both databases. New BERVO projects should
-follow the WFSFA conventions (prefixes, static tables with foreign keys,
-CURIEs in comments) and the CHESS practice of moving constants to array
-metadata, unless the user decides otherwise.
+`ddt_ndarray_id`, `berdl_column_name`, `berdl_column_data_type`,
+`scalar_type`, `foreign_key`, `comment`, `unit_sys_oterm_id`,
+`unit_sys_oterm_name`, `dimension_number`, `dimension_oterm_id`,
+`dimension_oterm_name`, `variable_number`, `variable_oterm_id`,
+`variable_oterm_name`, `original_csv_string`.
+
+- `berdl_column_data_type` is the column's role: `dimension_variable` or
+  `variable`. `scalar_type` is the value type (`string`, `float`, `int`,
+  `boolean`, `object_ref`, `oterm_ref`). This matches `enigma.coral`.
+- `dimension_number` is set on dimension columns and empty on measured
+  variables. Columns that describe the same dimension share its number and
+  its dimension term; `variable_number` restarts at 1 within each dimension,
+  and measured variables are numbered 1..n.
+- `foreign_key` is `table.column`, pointing at the unique name column of a
+  static table.
+- `original_csv_string` records the source header and any transformation
+  (for example "multiply by 1000 to convert kPa to Pa").
+- Numbering and terms here must agree with the array's row in `ddt_ndarray`.
+
+### `ddt_ndarray`
+
+List-valued columns are JSON arrays; dimension-variable lists are nested, one
+inner list per dimension. `ddt_ndarray_shape` lists the size of each
+dimension. `ddt_ndarray_metadata` is a JSON list of `[label, value]` pairs
+whose label is `Term name <CURIE>` with any qualifier
+(`Date, Context = Start <BERVO:...>`), exactly as array context appears in
+`enigma.coral`. Lifecycle columns (`withdrawn_date`,
+`superceded_by_ddt_ndarray_id`) are present even when empty.
+
+## Describing a column
+
+- **One primary term** for the quantity, in `variable_oterm_id`, with its
+  label beside it.
+- **Qualifiers** follow the same construction as CORAL context:
+  `Main concept, Qualifier = value, ...`. Qualifier keys and values are
+  ontology concepts wherever a term exists; units inside a qualifier are
+  written out (`Depth = 20 (centimeter)`).
+- **Statistic first**: `Standard error, Context = leaf area index`, not the
+  measurement with `statistic = ...`.
+- **Every column has a unique combination** of term and qualifiers. Two
+  columns with the same combination mean a qualifier is missing (replicate,
+  depth, statistic, method).
+- **Prefer a specific term** to a generic one plus qualifiers when the
+  ontology has it (a named water-content measure, Easting and Northing).
+- **Units** are UO terms for every number, including dimensionless
+  quantities (ratio, percent, count, dimensionless). The same quantity uses
+  the same unit across datasets of one database.
+- **Links**: a column that names a row of a static table is a foreign key to
+  that table's unique name column, named for the target
+  (`sdt_location_name`). Codes are resolved to names; raw codes are not
+  published.
+
+## Writing terms
+
+- CURIEs are `BERVO:8000528` and `UO:0000008`, never the OBO's
+  `bervo:BERVO_8000528`. The label is always stored beside the identifier; in
+  comments and metadata the form is `Label <BERVO:id>`.
+- Check identifiers against the ontology release in use every time a package
+  is regenerated. Identifiers can be renumbered between releases; a package
+  must be internally consistent with the `sys_oterm` snapshot it ships.
+- A term label must be the ontology's label, not a local paraphrase. If the
+  ontology has no term for a unit or concept, do not attach a different
+  term's identifier with a rewritten label.
+
+## When no term fits
+
+1. Compose from existing concepts (see `microtypes-and-contextons.md`).
+2. Otherwise propose the term to the ontology, add it, and regenerate. Record
+   the proposal in one place in the mapping file (a `proposed_term` column),
+   not in ad hoc notations.
+3. An approximate term is allowed only with a written caveat in the comment
+   and the data model notes, and is not silently replaced in a later refresh.
+4. Administrative source fields that carry no scientific meaning are marked
+   as not needed and left out.
+
+"A term exists" is not proof that it means the same thing; check the
+definition.
 
 ## Column names
 
-No hard length limit in either project. The guidance in
-`berdl-representation.md` ("Column names") applies: keep what distinguishes
-columns and what changes the meaning, drop what is constant, redundant or
-explanatory. Additional BERVO-specific practice: the full UO unit label is
-appended, not an abbreviation; dots are not allowed in names (Spark reads them
-as nested fields); a dimension prefix is not repeated when the name already
-starts with it.
+The guidance in `berdl-representation.md` ("Column names") applies. In
+addition:
 
-## Known inconsistencies (not yet resolved; do not copy)
+- lower case; spaces, commas, `=`, hyphens and dots become `_`; parentheses
+  dropped; no dots (Spark reads them as nested fields);
+- a dimension column is prefixed with its dimension (`location_`, `time_`,
+  `taxon_`), unless the name already starts with it; measured variables have
+  no prefix;
+- the full UO unit label is appended, not an abbreviation;
+- a `Context = ...` qualifier is left out of the name unless it is what tells
+  two columns apart;
+- booleans are `BOOLEAN` columns named `is_...`.
 
-- CHESS uses BERVO identifiers that were later renumbered (the LAI terms
-  around `BERVO:8000532`-`8000536`); it has not been regenerated.
-- Two CHESS LAI columns lost their term and unit through a duplicate row in
-  the mapping file.
-- CHESS labels `UO:0010002` "millisiemens per meter"; in UO it is
-  "millisiemens".
-- Volumetric water content is a ratio in WFSFA and a percentage in CHESS.
-- Statistics are composed both ways in CHESS (measurement-first and
-  statistic-first). The rule in this skill is statistic first.
-- Three notations for "no term" in CHESS mapping files (`suggested`,
-  `not added`, a `proposed_bervo_term` column).
-- No documented rule in either project for when to compose versus add a term;
-  use `microtypes-and-contextons.md`.
+## Values
 
-Project-specific procedures: the import skill in
-`/scratch/jmc/bioepic-benchmark-datasets/skills/` and the scripts in
-`/scratch/jmc/chess/scripts/`.
+- **Constants.** A value that is the same on every row is removed from the
+  data table and recorded in `ddt_ndarray_metadata`, unless it is needed as a
+  row key. A value that is missing on some rows is not a constant.
+  Dataset-level facts (DOI, campaign, date range, coordinate reference
+  system) go there too, or on the static dataset record.
+- **Missing values** are empty cells that load as null. Source sentinels
+  (`NA`, `-999`, `-9999`) are converted. Columns that are entirely empty in
+  the source are left out; no all-null column is published without an
+  explicit decision.
+- **Suspect values** (out of range, duplicates, rows with no measurement) are
+  kept and counted, and the counts are pinned in tests. They are source-data
+  decisions, not something to edit silently.
+- **Quality flags** from the source are kept as a variable with a
+  quality-control-flag term and their value set explained in the comment. A
+  caveat that applies to a whole column goes in that column's comment.
+- **Unit conversion** is done only when the unit ontology lacks the source
+  unit; the conversion is stated in the comment and in
+  `original_csv_string`, and checked by the validator.
+- **Timestamps** are ISO 8601 strings that keep their offset. A date, a
+  date-time and a time of day are different terms.
+- **Source errors** in headers (for example swapped latitude and longitude)
+  are corrected and documented.
+
+## Comments
+
+Every table and column has a comment. A column comment is a JSON object with
+the description, the variable or dimension term (identifier and label), the
+unit term, and for links `type: foreign_key` with `references`. Comments are
+generated from the typedef tables, applied at ingest, and verified by reading
+them back.
+
+## Rules that hold throughout
+
+- Never silently drop, invent or alter a field. Never infer missing
+  provenance or coordinates.
+- Preserve the provenance of every column.
+- Staged CSVs contain commas and JSON: readers must use quote `"` and escape
+  `"`. Decide whether a staged file changed by its checksum, not its size.
+- Publish to an Iceberg namespace `<tenant>.<dataset>`.
+
+## Relation to COMO
+
+BERVO is a good alternative vocabulary to COMO, and work on BERVO has produced
+terms and corrections that COMO lacks. The intended direction (not yet
+scheduled) is to merge those BERVO updates back into COMO, and to move CORAL
+from its internal `ME:` ontology to the released COMO ontology. Until then:
+ENIGMA data in CORAL use COMO `ME:` terms; projects without CORAL use BERVO;
+when the same concept is added to one, note it for the other.

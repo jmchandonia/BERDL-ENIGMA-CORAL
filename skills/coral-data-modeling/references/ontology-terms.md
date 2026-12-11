@@ -67,3 +67,14 @@ the `production/` files. Installing is a change to CORAL and is done under
 A term's `xref` lines are copied to `sys_oterm_links`. The linked term has its
 own row in `sys_oterm` only if some table uses it, so add the linked compound's
 name as a synonym when name search matters.
+
+## Direction: COMO, BERVO and the internal `ME:` ontology
+
+CORAL currently uses an internal copy of the context-and-measurement ontology
+with `ME:` identifiers. BERVO, used by projects without a CORAL instance, has
+since gained terms and corrections that COMO lacks. The user's intended
+direction (stated 2026-12-11, not yet scheduled) is to merge those BERVO
+updates back into COMO and to move CORAL to the released COMO ontology in
+place of the internal `ME:` one. When adding a term to either vocabulary,
+check whether the other already has it, use the same name and definition, and
+note the counterpart, so the eventual merge is mechanical.

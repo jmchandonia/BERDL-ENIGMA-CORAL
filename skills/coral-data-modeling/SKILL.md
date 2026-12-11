@@ -32,7 +32,7 @@ layers in order for one data family.
 | No existing term fits | `references/ontology-terms.md` |
 | Before presenting any brick, and whenever a table or column would change | `references/berdl-representation.md` |
 | Before presenting a package to the user | `references/review-checklist.md` |
-| Non-ENIGMA projects that use BERVO and no CORAL instance | `references/bervo-tabular.md` |
+| A project with no CORAL instance (BERVO vocabulary, tables only) | `references/bervo-tabular.md` |
 | Metagenome assemblies, bin sets, bins, MAGs | `references/domains/metagenomes.md` |
 
 The philosophy comes from the CORAL paper (Novichkov, Chandonia and Arkin,

@@ -117,4 +117,4 @@ name and a column comment in `enigma.coral`. Check the predicted names in
 
 The same construction applies when the vocabulary is BERVO and not COMO:
 primary term for the quantity, qualifiers for subject and method, UO units.
-See `bervo-tabular.md` for how those projects write it down.
+See `bervo-tabular.md` for how it is written down in tables.

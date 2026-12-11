@@ -3174,3 +3174,17 @@ Not done / open:
   scratchpad.
 - "Promote Bin" process term not yet proposed in an ontology update.
 - Carlson 2018 packages and the compound-term ontology update remain on hold (not loaded).
+
+## 2026-12-11 CORAL paper PDF added; BERVO reference made project-independent
+
+- The article and its supplementary information were downloaded from the user's publications page into
+  `docs/coral_paper/` (`chandonia-2022-gigascience-coral.pdf`, `...supinfo.pdf`), with a README listing all four files.
+- User decisions: the defects found in the two BERVO projects are not to be fixed (they were proof of concept); the
+  skill should state the conventions and rules themselves, not describe those projects; BERVO is a good alternative
+  to COMO, and at some point the BERVO updates should be merged back into COMO and CORAL moved from the internal
+  `ME:` ontology to the released COMO.
+- `skills/coral-data-modeling/references/bervo-tabular.md` rewritten as conventions for CORAL-style tables without
+  a CORAL instance (table set, typedef columns, term writing, column names, values, comments), aligned with what
+  the CORAL sync produces for `enigma.coral`; where the two projects had differed I chose one convention. The
+  COMO/BERVO direction is recorded there and in `ontology-terms.md`.
+- Open: the user and I are reviewing the column-name guidance in `berdl-representation.md` together.
