@@ -2,8 +2,9 @@
 
 Source: Novichkov PS, Chandonia JM, Arkin AP. "CORAL: A framework for rigorous
 self-validated data modeling and integrative, reproducible data analysis."
-GigaScience 11 (2022), giac089. Markdown conversion in the repository:
-`docs/coral_paper/giac089.md`. This file summarises the ideas the modelling
+GigaScience 11 (2022), giac089. In the repository under `docs/coral_paper/`:
+the article and supplement as PDF, and markdown conversions `giac089.md`
+(article) and `supinfo.md` (supplement). This file summarises the ideas the modelling
 rules rest on; section names in parentheses point into the paper.
 
 ## The problem it solves
@@ -96,6 +97,16 @@ identifiers for every object, microtype and term; Interoperable and Reusable
 because context is formal, validated and complete. Community-standard
 ontologies are preferred over local ones so that other systems can read the
 result.
+
+## The paper's supplement
+
+The supplementary information (`docs/coral_paper/supinfo.md`) lists the
+ontologies and core types of the ENIGMA instance as first deployed, sketches
+how other domains would choose theirs, and documents the interface and API.
+Its figure S6 is the worked example of a compound contexton (concentration of
+nitrate). The point to carry over: choosing the core types and ontologies is
+the expensive, deliberate step; after that, new data types need only small
+additions to the vocabulary.
 
 ## How this repository extends the paradigm
 

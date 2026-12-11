@@ -3188,3 +3188,18 @@ Not done / open:
   the CORAL sync produces for `enigma.coral`; where the two projects had differed I chose one convention. The
   COMO/BERVO direction is recorded there and in `ontology-terms.md`.
 - Open: the user and I are reviewing the column-name guidance in `berdl-representation.md` together.
+
+## 2026-12-11 column-name rules reviewed; comment conventions formalized; supplement converted
+
+- Checked the article PDF against the markdown conversion: the article has no tables and the conversion holds the
+  full text and figure captions; only the figures themselves and the reference list are absent. The supplement had
+  not been converted; `docs/coral_paper/supinfo.md` now holds its text (ENIGMA ontologies and core types, other
+  domains, interface and API). `philosophy.md` points at both.
+- Column-name rules in `skills/coral-data-modeling/references/berdl-representation.md` reviewed with the user:
+  same column name in different bricks with different methods is acceptable (the protocol states the method); the
+  unit is always in the name; a name still needing about three or more qualifiers, or otherwise long, is flagged
+  for discussion; foreign-key columns are kept as they are; further rules are added only after discussion. The
+  BERVO conventions I had chosen were confirmed.
+- Added formal conventions for table and column comments to the same file (content of each, JSON keys, the rule
+  that a brick column's description is its contexton, where longer explanation goes, how comments are applied and
+  changed), taken from what the sync produces and the existing comment contract.

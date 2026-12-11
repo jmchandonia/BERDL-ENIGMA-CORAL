@@ -42,7 +42,9 @@ For example `concentration` + `molecule from list` = dioxygen +
 Object links are named for the target table's key (`sdt_strain_name`).
 
 There is **no hard length limit**. The aim is the shortest name that still
-tells two columns of the same table apart and says what the value is. Whether
+tells two columns of the same table apart and says what the value is. These
+rules were reviewed with the user on 2026-12-11; when either of us finds a
+case they do not cover, discuss it and then add the rule here. Whether
 a part belongs in the name is decided at modelling time, by what goes into the
 contexton:
 
@@ -54,7 +56,11 @@ contexton:
   methods are both present);
 - it changes the meaning of the number (what a value is relative to; dissolved
   or total; the two reference ends of a depth);
-- it is the unit.
+- it is the unit. The unit is always part of the name.
+
+A column that is a foreign key is always named for its target's key
+(`sdt_location_name`, `sdt_strain_name`) and is kept as is; the shortness
+rules do not apply to it.
 
 **Drop a part (leave it out of the variable's context) when**
 
@@ -62,7 +68,10 @@ contexton:
   an instrument that is identical for all variables is array context, not a
   qualifier on each one;
 - the protocol or the brick description already states it and it does not
-  distinguish columns (method details, extraction steps, instrument settings);
+  distinguish columns (method details, extraction steps, instrument settings).
+  A method qualifier is kept only when two methods appear in the same brick.
+  It is acceptable for columns in two different bricks to have the same name
+  although the methods differ, because each brick's protocol states its method;
 - it repeats what another part already says. Two columns whose names differ
   only by near-synonymous context are a sign that one qualifier is redundant
   or that the two are really one variable;
@@ -84,6 +93,12 @@ contexton:
 - one new specific term over a chain of three or four qualifiers that will
   recur across many bricks.
 
+**Flag for discussion** any name that still needs about three or more
+qualifiers after applying these rules, or is otherwise long. Do not silently
+accept it and do not silently shorten it: show the user the predicted name,
+the alternatives (drop a qualifier, move it to array context, propose a term)
+and a recommendation.
+
 Check the predicted names while reviewing a brick. The names are only
 confirmed when the sync runs, so say so when presenting them.
 
@@ -99,10 +114,64 @@ confirmed when the sync runs, so say so when presenting them.
 
 ## Comments
 
-Every table and every column has a comment. Column comments carry the term,
-context, unit and, for links, the foreign-key declaration; they also record
-the source column (`source_column`, or `source_label` with `source_headers`)
-where known. Comments are applied only through the sync's comment path.
+Every table and every column in the Lakehouse has a comment. Comments are part
+of the model: they are how a reader, or a program, learns what a column means
+without CORAL. They are generated from the model, never typed by hand, and
+never taken from a live source file.
+
+### Table comments
+
+Plain text, one sentence or two.
+
+| Table | Comment |
+| --- | --- |
+| Static type `sdt_<type>` | what one row is: "A sample of material collected from a field location on which further assays or experiments are performed" |
+| Brick `ddt_brick<id>` | `<brick name> - <brick description>` |
+| System table | what the table holds: "Normalized CORAL process input-object links" |
+
+Because a brick's table comment is its description, write brick descriptions
+to stand alone: lab, what was measured, on what, where and when, and the
+source (paper, table). No internal jargon, no file paths.
+
+### Column comments
+
+A JSON object. Keys:
+
+| Key | When | Value |
+| --- | --- | --- |
+| `description` | always | static tables: a sentence saying what the value is; brick tables: the contexton as text, `primary term, context=value, context=value` |
+| `unit` | every numeric column | the unit term's label |
+| `type` | keys and links | `primary_key`, `unique_key` or `foreign_key` |
+| `references` | foreign keys | `table.column` of the target's unique key |
+| `source_column` | tables loaded from a file or feed | the source column this value came from |
+| `source_label`, `source_headers` | feed tables whose source headers vary | the canonical label, and every source header mapped to it |
+
+Rules:
+
+- The description of a brick column is exactly its contexton, so the comment
+  and the column name are two renderings of the same thing: the name is
+  compact, the comment is readable. If the comment needs words the contexton
+  does not have, the contexton is incomplete; fix the model, not the comment.
+- A static column's description says whether it is a key
+  ("... (Primary key)", "... (Foreign key)") in words as well as in `type`.
+- Units appear in `unit`, not inside the description.
+- A column that is a link must declare `type: foreign_key` and `references`;
+  that declaration is what the foreign-key checks read.
+- Longer explanation (how a value was derived, caveats, corrections to the
+  source, what a category means) belongs in the brick's array-context comments,
+  which are kept in `ddt_ndarray_metadata`, not in column comments.
+- Projects without CORAL additionally put the term identifiers in the column
+  comment (variable or dimension term, unit term); see `bervo-tabular.md`.
+
+### Applying and changing comments
+
+- Comments are applied by the ingest from the structured schema, then read
+  back and compared; a table or column with a missing or different comment
+  fails verification.
+- A comment-only change is applied as a metadata update without reloading data.
+- For daily feed tables, a source header that would change a comment is
+  reported to the user as an action item and held; comments are changed only
+  by a deliberate comment sync after the user agrees.
 
 ## Changes are never silent
 
