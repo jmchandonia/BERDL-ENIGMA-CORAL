@@ -3203,3 +3203,72 @@ Not done / open:
 - Added formal conventions for table and column comments to the same file (content of each, JSON keys, the rule
   that a brick column's description is its contexton, where longer explanation goes, how comments are applied and
   changed), taken from what the sync produces and the existing comment contract.
+
+## 2026-12-07 sso_staging: gas feed frozen since 12-02; reload; runner fix
+
+- Diagnosis (user asked why the latest Picarro data was not imported): the 2026_11_30 gas export reached the Drive
+  mirror on 12-02; the combined run staged 733,810 rows but the load died mid-append on a BERDL-side MinIO connect
+  timeout after 98,176 rows. `run_daily.sh` then moved the gas watermark into place regardless of the load's exit
+  code, so every later run saw "nothing new".
+- Fix (commit 6f5e5e5): the combined runner advances cm/sso state files only when the load exited 0; new
+  `run_daily.sh --exec cm|sso SCRIPT ARGS` maintenance mode; `sso_load.py --tables` to re-run one table of an old
+  staging directory. Reload of the 12-02 staging as `20261202T143001Z-gasreload` ran 10 h and appended 601,325 rows
+  before the hub pod's Spark Connect server went away; `20261202T143001Z-gasreload2` (trimmed to the remaining
+  analyzer B rows) appended 34,306 on 12-08. All 733,810 rows accounted for, 0 duplicates. Analyzer B's data ends
+  2026-11-26 17:22Z in the export itself; A's 2026-11-30.
+
+## 2026-12-11 sso_staging: token, raw-data folder ignored, lab-sheet ids, reference_gas column
+
+- Token: both importers' credential file held a token KBase had revoked (the user made a new one). The user ran my
+  script to copy the new token from the repo `.env` into `continuous_monitoring/credentials.env` (valid to
+  2027-01-10); the sso loader reads the same file through the combined runner.
+- Kris Hunt's new Drive folder `Gas_Data/12_09_2026_raw_data/` (raw Picarro DataLog .dat, Eosense logs, Firesting
+  backups, DataCompiler.ipynb, intermediate exports) produced 3,410 NEW SOURCE FILE items in the daily email. User
+  decision: ignore the folder. `sso_build.inventory_sources` now accepts folder entries (path ending in "/") in
+  `state/ignored_sources.json`; the folder is listed there with its reason. Nothing in it needs ingesting: the
+  compiled CSV is the product. Noted for Kris: the current notebook keeps well rows only after 600 s of dwell, the
+  loaded exports kept rows from 240 s.
+- User answers (after talking with Katy): Katy will add the EFPW, rain and runoff Assay Metadata rows herself in one
+  batch (we must not add them piecemeal); rain samples are from the WS3 collector; the runoff is a pipe at the
+  S-3 lot corner, lat/long to come from Katy; the EFPW03-101426 outlier goes to Mingfei; the campaign runs to the
+  end of December; sonde cadence and faulty-sonde questions wait until it ends.
+- At the user's request I edited the shared lab sheet `SSO_timeseries_102626` (team drive): SampleID
+  `EFPW02-100626` -> `EFPW02-100826`, `EFPW03-100626` -> `EFPW03-100826` (Date Sampled was already 10/08). My first
+  write was one row high (ORDER = row - 1) and briefly overwrote `L9-SZ2-110326`; restored in the same minute and
+  verified by re-reading rows 269-275.
+- New column `picarro_gas.reference_gas` (user approved): what a reference port actually delivered at the time,
+  from the campaign event log in the raw folder's Firesting README (port 10 HighSTD -> LowSTD/MidSTD 2026-10-30 ->
+  LowSTD 11-17 13:58; port 12 Air (Drierite) -> UHPN2 11-05 -> Air (no drierite) 11-06; ports 11/12 swapped 11-18
+  10:00 to 11-20 09:30). Dated table `sso_schema.GAS_REFERENCE_GAS`, applied at stage time in `sso_build.read_gas`;
+  `reference_channel` keeps the compiled export's port label, its comment now says so. Live: `sso_load.py
+  --add-columns` (column added after reference_channel), `--sync-comments --comments-only` (1 comment),
+  `fix_reference_gas_20261211.py` backfilled 756,138 reference rows (ingest run `reference-gas-20261211`; 0 reference
+  rows unlabelled, 0 well rows labelled; the HighSTD/MidSTD/LowSTD means are 19.2/1.0/516, 3.2/29.2/3075,
+  2.0/10.0/1217 ppm N2O/CH4/CO2). Data anomalies noted, not acted on (user: lower priority): port 12 read well-like
+  gas 10-22..10-29; port 11 reads like air whenever it has rows; all reference ports read well-like gas on 11-26.
+- Open: `Water_Isotopes_UTK/` appeared on Drive (analysis request form only); a result table will be needed when
+  data arrive. The 14 held anion rows load once Katy's batch is in; the "PL Runoff" ids will then need the parser to
+  accept that name and the new Locations.
+- Code changes of 12-11 (sso_build.py, sso_schema.py, fix_reference_gas_20261211.py, README, examples) are deployed
+  to dipa and not yet committed.
+
+## 2026-12-11 metagenome convention: EDR layout, manifest, scripts; EnCom and co-assemblies worked through
+
+Discussion with the user; no data changed. `skills/coral-data-modeling/references/domains/metagenomes.md` rewritten
+with the outcome.
+
+- Decisions: folder name `assembliesAndAnnotations` as for isolates; a folder and contigs file per bin (as raw
+  bins are stored by MetaBAT2 and anvi'o, and as the genome scripts expect), with a generated `bins.tsv` index;
+  no BAM files; CheckM and GTDB-Tk rerun on bins as for genomes, originator's results kept under `original/`;
+  an assembly may be made from assemblies; non-numeric bin labels are numbered in listing order; KBase extracted
+  bins are bins unless the owner selected them (HQ = MAG, MQ = not a MAG); whole-assembly gene calls stay as
+  files; the assembly name includes the filter fraction whenever one fraction was used, and is the bare sample
+  name only when fractions were pooled.
+- Found: `-F01` = 0.1 um filter and `-F02` = 0.2 um (stated in KBase narrative 48549). The 2017 Fields-lab and
+  Arkin-lab extractions are different CORAL samples (`...-17-11`, `...-17-2`), not one community. Lauren Lui's five
+  water co-assemblies and `HL1M-N` each pool replicate libraries of a single community. EnCom has exactly three
+  Flye assemblies (NLDM, SGW, and a combined one made from the other two in subassembly mode) and one anvi'o bin
+  set of 41 bins, all whole contigs (1,653 of 1,666 contigs binned), none promoted. KBase narrative 262281 also
+  has four unexplained paired-end sets (`SSO_M6_C3/C5/C7/C10`).
+- Confirmed: the 134 Arkin-lab metagenome Reads in CORAL are neither the output nor the input of any process, and
+  the 2017 water filters have no Community records.
