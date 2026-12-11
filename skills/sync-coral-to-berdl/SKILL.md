@@ -17,6 +17,14 @@ KBase's supported `data_lakehouse_ingest` package. The legacy Delta namespace
 run the driver with `--skip-delta-compat` (Iceberg only). The dual-write code
 path remains available only for a cluster that still accepts Delta.
 
+## Related skills
+
+Design rules live in `coral-data-modeling`: which brick context becomes a
+column, how column names are kept short, join keys, comments, and the rule that
+table or column changes are never silent (`references/berdl-representation.md`
+there). This skill implements them. Loading data into CORAL itself is
+`update-coral`.
+
 ## Guardrails
 
 - Do not run the actual CORAL export until the user confirms the working disk.

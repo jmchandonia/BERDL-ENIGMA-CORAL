@@ -2,7 +2,7 @@
 
 The plan is to convert `enigma.sso_staging` into CORAL bricks at the end of the
 fall-2026 campaign, so all IDs must be CORAL-legal from the start. Rules below
-are from the coral-ndarray-generation skill and the `coral_import/` SSO
+are from the coral-data-modeling skill (formerly coral-ndarray-generation) and the `coral_import/` SSO
 precedents (confirmed 2026-10-28).
 
 ## Sample IDs — `sdt_sample_name` (static-import TSV header `name`)

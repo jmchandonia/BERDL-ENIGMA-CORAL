@@ -4,7 +4,8 @@ This directory contains Codex skills for working with ENIGMA/CORAL data:
 
 - `berdl-mcp`: BERDL MCP API discovery and querying workflow.
 - `cleanup-coral-process-data`: CORAL Process.tsv duplicate/conflict cleanup workflow.
-- `coral-ndarray-generation`: CORAL generic ndarray, static-object TSV, and BERVO metadata generation/validation workflow.
+- `coral-data-modeling`: modelling data in the CORAL paradigm (philosophy, microtypes and contextons, bricks, static objects, processes, ontology terms, Lakehouse representation, naming conventions, BERVO tabular projects). Replaces `coral-ndarray-generation`.
+- `update-coral`: loading reviewed packages into the live CORAL instance and approved in-place corrections.
 - `enigma-berdl-query`: ENIGMA/CORAL queries constrained to the published schema.
 - `enigma-object-relationships`: Object lineage and provenance workflows using a bundled CLI.
 - `sync-coral-to-berdl`: CORAL export packaging and changed-table sync planning for BERDL ingest.
@@ -18,7 +19,9 @@ Copy the skill folders into your Codex skills directory. By default this is
 mkdir -p ~/.codex/skills
 cp -R skills/berdl-mcp ~/.codex/skills/
 cp -R skills/cleanup-coral-process-data ~/.codex/skills/
-cp -R skills/coral-ndarray-generation ~/.codex/skills/
+rm -rf ~/.codex/skills/coral-ndarray-generation
+cp -R skills/coral-data-modeling ~/.codex/skills/
+cp -R skills/update-coral ~/.codex/skills/
 cp -R skills/enigma-berdl-query ~/.codex/skills/
 cp -R skills/enigma-object-relationships ~/.codex/skills/
 cp -R skills/sync-coral-to-berdl ~/.codex/skills/

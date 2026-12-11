@@ -105,3 +105,49 @@ files after any JSON or filename change. For heterogeneous arrays, separately
 verify that the exported shape begins with the number of measured variables.
 Independently validate static TSVs against the current typedef as described in
 `static-imports.md`.
+
+## Design rules from reviews
+
+These were set by the user while reviewing packages; apply them when choosing
+a brick's shape.
+
+- **No Sample objects when nothing was collected.** Instrument-only data
+  (sondes, weather stations, borescope, probe profiles) hang off a Location
+  with port, depth and date-time; do not mint samples for them.
+- **Physical join keys.** Related bricks share Location, port, depth and
+  date-time. Never join on free text such as `description`. A source file name
+  may be kept as `comment; category = source file` for provenance only.
+- **Depths are below ground surface**, with both reference ends stated
+  (`top`, `bottom`). Keep a casing height in the brick only when CORAL has no
+  other record of it.
+- **Drop derivable columns** (a second depth reference, ratios of stored
+  values, selectivity indices, elevations derivable from another brick).
+- **Per-row metadata stays a dimension variable** (weather, samplers that vary
+  by field day); only true constants move to array context.
+- **Rows identified by a combination** get each part as its own dimension
+  variable (strain plus replicate series when a source lists an isolate twice).
+- **Treatments and conditions:** a plain condition dimension with a name, and
+  dose or pH where the source states them, is preferred to minting Condition
+  records for a handful of treatments. Existing high-throughput growth bricks
+  link media to Condition records; follow the existing pattern within a family.
+- **Chemicals are terms.** Every compound is a `molecule from list` term
+  (ChEBI, or a COMO "molecules not in ChEBI" term), on every brick that
+  mentions it, so bricks join on it.
+- **Null means not available.** Below or above a measurable range: null value,
+  `below` or `above` flag, and the limit in its own variable when the source
+  prints one. Zero is not a substitute for "below detection".
+- **Derived values keep their source.** Do not recompute published values
+  (IC50s, statistics) from raw data; store what was published and link the raw
+  bricks through a process.
+- **Dates:** a run date, an upload date and a publication date are different
+  things. Store the one the source gives and say which it is.
+- **Timestamps** carry their UTC offset; state the clock's basis when the
+  instrument does not observe daylight time.
+- **Source defects** (cells damaged by a spreadsheet, a title that contradicts
+  a header, shifted columns, a label that is not a group heading) are resolved
+  on evidence and recorded in the brick's comments.
+- **One brick per plate or per instrument file** is acceptable for a family
+  that is already modelled that way; name the bricks systematically
+  (`<date>_<strain>_<source>_<id>`), with lower-case or title-case components.
+- **Reuse an existing family's exporter** when adding more of the same kind of
+  data, so the new bricks have the same structure as the old.

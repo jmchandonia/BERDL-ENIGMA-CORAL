@@ -2637,3 +2637,540 @@ Validation completed before live export:
   and package left as recorded at the user's decision. sync-20261125-134831 (PREV sync-20261125-121532): sdt_sample reloaded,
   download differs in those two descriptions only, 3/3 foreign keys. Cleanup round finished (Taxon duplicates done; no builder
   in the repo writes "residue" terms).
+
+## 2026-12-11 Backfill note (entries from here to 2026-12-11)
+
+- The sections below were written on 2026-12-11 in one pass, at the user's request, from git history, the package
+  READMEs under `coral_import/`, `GOOGLE_DRIVE_DATA_INVENTORY.md`, `data_catalog/`, the sync run directories, the
+  memory notes and the user's messages in the session transcript. They were not written at the time of the work.
+  Transcript times are UTC; dates here are Pacific time.
+- What the log already held: the last *heading* is "2026-10-27 Zhou Lab 16S protocol fix package", but dated bullets
+  under it continue to 2026-11-25 (bioreactor sample descriptions). Two sessions appended there (the CORAL import
+  thread and the continuous_monitoring / sso_staging thread), so those bullets are not in strict date order: the
+  2026-11-11 to 2026-11-18 lakehouse bullets sit before the 2026-11-04 CPT bullets. Nothing above was edited or moved.
+- What the backfill adds: (1) an index of the bullets already logged for 2026-10-27 to 2026-11-25, so they can be
+  found by topic; (2) items from that period that sources show but no bullet records; (3) everything from
+  2026-12-01 to 2026-12-11, which had no entry at all. No work is recorded between 2026-11-25 (afternoon) and
+  2026-12-01 in any source.
+- Each statement rests on a commit, a README, a sync run directory or a memory note. Where only the transcript
+  supports something, the entry says so. "Drafted" means built and validated locally, not on the hub.
+
+## 2026-10-27 to 2026-11-25 index of the bullets already logged under the previous heading
+
+No new facts here; this only points at the bullets above.
+
+- 2026-10-27: Zhou 16S protocol fix loaded and patched; hub record notebook created; sync-20261027-134534; RecycNec
+  (D4) findings and parent samples; 27-well bug traps (D6) and Fields packed-bed reactors (D7) package built.
+- 2026-10-28 to 2026-10-29: `time elapsed` as a dimension variable; `baseline control` ME:0000516; bug-trap package
+  reworked, loaded (Brick0002139-0002145) and synced (sync-20261029-174321).
+- 2026-10-30 to 2026-11-03: inventory refresh; CPT AODC/DOC package (Brick0002157-0002159, loaded 2026-11-02); CPT
+  depth review (corrections held for Jinwoo Im); EDR `images/` collection; sync-20261102-154352 and
+  sync-20261103-153558; MinIO mirror delete stage and cleanup; niya/dipa EDR comparison.
+- 2026-11-04 to 2026-11-06: sso_staging `toc_tn_anions`, source-header comments, two-analyzer gas model, naming,
+  datetime and `field_draw_id` reviews; CPT physical data (Brick0002160-0002162, SBT ontology, ME:0000518);
+  sync-20261105-153237 with the converter's all-null-row and replicate rules and the 45-table rebuild; Walian image
+  sets and micro-CT move (Brick0002163; sync-20261106-140801, sync-20261106-145216).
+- 2026-11-07 to 2026-11-10: 2024 SSO borescope (Brick0002164-0002165); duplicate Brick0000450 withdrawn; 2017 Pilot
+  Core ITS and GeoChip (Brick0002166-0002170, GEOCHIP ontology); sync-20261110-162303 without campaign/personnel
+  context columns.
+- 2026-11-11 to 2026-11-13: FEBa update to fitprivate 2026-10-21 (Brick0002171-0002177, sync-20261111-183230); EVO
+  injection, FWB-306 sediment chemistry and the Brick0000007 replacement (Brick0002178-0002184,
+  sync-20261111-195223); Brick0002185 (sync-20261112-152215); ChEBI term fix, 160 replacement bricks
+  Brick0002186-0002345 (sync-20261113-102740); FW305 core geochemistry (Brick0002346-0002348, sync-20261113-162127);
+  continuous_monitoring corrections (L9-SZ2 offset, L8-SZ1, air readings); sso_staging conductivity column and the
+  gas export's Picarro column.
+- 2026-11-17 to 2026-11-19: sso_staging date-format fix and token renewal; continuous_monitoring sentinels and the
+  year-round out-of-water rule; monitoring update, 134 bricks Brick0002349-0002482 (sync-20261119-211840).
+- 2026-11-24 to 2026-11-25: monitoring update 2 with the WS3 clock correction (Brick0002483-0002487,
+  sync-20261124-131101); Taxon spelling fixes in place, parts 1 and 2 (sync-20261125-104240,
+  sync-20261125-121532); bioreactor sample descriptions (sync-20261125-134831).
+
+## 2026-10-28 continuous_monitoring: only newly silent instruments raise an alert (backfilled)
+
+- Commit 846c287. The morning report listed every table past its staleness threshold, so instruments dead for
+  months (efpw02/03/06, ws1/ws2) came back in the ALERT section daily. `cm_report.py` gained `stale_diff()` over a
+  `--state` file: only tables absent from the last report are "newly silent", tables that drop out are "resumed",
+  and a missing state file seeds the current set without alerting. `run_daily.sh` passes
+  `state/stale_reported.json` with `--commit` on weekdays only, so the state advances when a message goes out.
+- The dipa state file was seeded from that day's `load_result.json`, baselining the nine long-dead instruments
+  (per the commit message; not re-checked on dipa for this backfill).
+
+## 2026-10-30 enigma.sso_staging created; COMO liter per minute; sync-20261030-180047 (backfilled)
+
+- User decision (2026-10-28 to 2026-10-30, memory note sso-sampling-mission-control): the fall-2026 SSO sampling
+  campaign lands in a new namespace `enigma.sso_staging`, in CORAL-brick style, to be converted to real CORAL bricks
+  when the campaign ends (December 2026). This supersedes the 2026-10-26 plan of splitting it between
+  continuous_monitoring and CORAL. The sondes and level loggers stay in continuous_monitoring.
+- Commits af59228, 791ac8c: the pipeline (daily fetch, build, load, email on dipa) with three tables: `picarro_gas`
+  (append, dedup on epoch_time), `field_metadata` (full refresh, shrink-guarded), `sample_registry` (upsert on
+  sdt_sample_name). Sample ids must be CORAL-legal; illegal or duplicate ids are held and reported, never rewritten.
+  `combined_report.py` and a combined `run_daily.sh` send one daily email for continuous_monitoring and sso_staging,
+  replacing the standalone continuous_monitoring cron entry. Runtime directories resolve under
+  `<FAM_ROOT>/sso_staging`.
+- COMO `ME:0000517 liter per minute` (`coral_import/ontology_update_20261030_liter_per_minute/`, commits 497cec0,
+  cea8146): the one term minted for the namespace (pump flow rate). Installed on stout and coral-enigma and reloaded
+  with `toolx.upload_ontologies()`; verified live; recorded in `upload_new_data_claude.ipynb`.
+- Sync change (commit 1d600b3): `sys_oterm` was built only from terms that enigma.coral data references, so a term
+  minted for a sibling namespace never appeared. The small ENIGMA-authored and unit ontologies (context_measurement,
+  uo, enigma_specific, data_type, process) are now included in full (`FULL_INCLUDE_ONTOLOGIES`); the large external
+  ones stay reference-filtered.
+- sync-20261030-180047 (PREV sync-20261029-174321; status passed, 2026-10-30 18:44-18:45 PDT): one table, `sys_oterm`,
+  6,444 -> 7,212 rows, 1/1 foreign key, no drops; schema references republished (commit e6c7895).
+- Commit 193d423 the same day gathered the October builders, the COMO update packages, the import plan and the
+  lab-question drafts into the repository.
+
+## 2026-11-02 to 2026-11-03 sso_staging: first load, Drive mirror refresh, daily email redesign (backfilled)
+
+- 2026-11-02 (commit 5dcc10c): the first load could not succeed because fixed 20,000-row chunks of the 28-column gas
+  table exceeded the Spark Connect gateway's request size (HTTP 413). Chunks are now sized by bytes (400 kB target),
+  as in `cm_load`. First live load: picarro_gas 945,384 rows, field_metadata 210, sample_registry 8,090.
+- 2026-11-02 (commit 60bcc6f): the combined `run_daily.sh` refreshes the Google Drive mirror with an additive rclone
+  copy of the team drive's data tree before the fetch (non-fatal; falls back to the existing mirror).
+- 2026-11-03 (commits 3ae49de, 4c623a7): the daily email is organised around what needs a person. Subject
+  `[enigma lakehouse] <date> OK|ACTION (n)|FAILED`; a STATUS block of ACTION items first, then sso_staging, then the
+  continuous_monitoring table list. ACTION = failed or missing load, a data file in the campaign folder that the
+  pipeline does not ingest, a new or missing source column, held sample ids, a newly silent instrument, a KBase token
+  within 14 days of expiry. "No new sso data" is never an action. `state/ignored_sources.json` entries may be pinned
+  to a file's mtime, so an ignored file resurfaces when it changes.
+
+## 2026-11-06 sync-20261106-160159: borescope bricks published (backfilled)
+
+- The borescope bullet above (dated 2026-11-07, like its package `sso_borescope_20261107`) does not name its sync.
+  Run directory and commit fe7e964 show it: sync-20261106-160159 (PREV sync-20261106-145216), status passed,
+  2026-11-06 16:18-16:21 PST; 9 tables (two new: ddt_brick0002164, ddt_brick0002165), 58/58 foreign keys, row counts
+  and comments verified, no drops.
+- Date note: the commit and the sync are dated 2026-11-06; the package name and the earlier bullet say 2026-11-07.
+  The run directory is the firmer evidence, so the load and sync were most likely on 2026-11-06.
+
+## 2026-11-10 Drive inventory re-review (backfilled)
+
+- Commit dad97a7: `GOOGLE_DRIVE_DATA_INVENTORY.md` section 5 gained "Re-review 2026-11-10" (status of every gap after
+  the October and early-November loads). Commit de6e3b0 (2026-11-13) marked the EVO 16S and FW305/FW306 core
+  geochemistry as loaded.
+
+## 2026-11-19 to 2026-11-20 BERDL Data API check; SSO dashboard mirror design (backfilled)
+
+- `SSO_DASHBOARD_DATA_MIRROR.md` (repo root, still untracked on 2026-12-11): a design for a daily local copy of
+  `enigma.continuous_monitoring` and `enigma.sso_staging` for a dashboard on an Arkin Lab server. Recommendation: the
+  BERDL Data API, not Spark Connect; a full daily re-pull of every table except `picarro_gas`, which is pulled
+  incrementally each day and in full weekly; one Parquet file per table plus a manifest; DuckDB for queries.
+- Verified 2026-11-20 from stout (memory note berdl-data-api): the Data API at hub.berdl.kbase.us answers with only a
+  KBase token and no tunnel; raw SQL works through the async endpoint; 5,000-row pages. The line in
+  `skills/berdl-mcp/SKILL.md` saying SQL is not supported is stale (not corrected). spark.berdl, metrics.berdl and
+  minio.berdl still need the tunnel.
+- Which session wrote the design is not recorded in the sources read; the memory note carries no session id.
+
+## 2026-11-23 Nitrifier Discovery Project: survey and decisions; import on hold
+
+- The user asked for the next bricks to import; `2022_Discovery_Nitrifying_Community` was surveyed (16S+18S and
+  archaeal and bacterial amoA; two fluidized-bed reactors, planktonic and sediment fractions, 100 time points,
+  2023-01-06 to 2023-07-24; nitrate spike 2023-04-16 to 04-25).
+- User decisions: each discovery project gets its own campaign, added to the ontology only when its data is loaded;
+  the name is "Nitrifier Discovery Project"; the inoculum (groundwater from MLSD and MLSF, 2019-06-17) is a Sample;
+  reactor material need not be Samples (Community may fit); the location of a lab reactor does not matter; the
+  sequence data must be modelled so that the chemistry can be linked to it later.
+- ON HOLD, waiting on Kris Hunt: the user emailed him on 2026-11-23 for the reactor chemistry (pH, DO, ammonia,
+  nitrite, nitrate), DNA yields, inoculum ports and spike dates, to go in a `Reactor_Chemistry` subfolder of the
+  shared-drive folder. Not chosen yet: time-point Communities with fraction Communities below them, or phase as a
+  brick dimension; whether to create about 1,600 Reads objects. Nothing was built. Source: memory note
+  nitrifier-discovery-project and the user's messages.
+- Also that day (user): telemetry questions go to the continuous_monitoring thread, not this one.
+
+## 2026-11-24 continuous_monitoring: relay-note items applied (backfilled)
+
+- The relay note of the previous bullets (`continuous_monitoring/RELAY_NOTE_20261124.md`) was acted on in the other
+  session (commit ed29362; user: "do 1, 4, 5"; items 2-3, the hourly thinning at L8/L9/M6/U3 and floor
+  conductivity, deferred to the cadence meeting).
+- WS3: `cm_build.py` reads a LI-COR export time without an offset as fixed UTC-5 (`EXPORT_NAIVE_OFFSET`);
+  `fix_ws3_export_20261124.py` rebuilt the export rows of `hazen_hobo_ws3` (71,441 deleted, 71,445 appended; ingest
+  run ws3-export-est-20261124). Anemometer null range now starts 2025-03-26T18:45:00 (id ws3-anemometer-20261124).
+- `column_map.json`: total dissolved solids is parts per thousand (UO:0000168). `table_metadata.deployment_depth_m`
+  is described as depth below the top of the well casing (values unchanged). `--sync-comments` also covers
+  table_metadata and ingest_runs. New `run_daily.sh --exec SCRIPT ARGS` maintenance mode.
+
+## 2026-12-01 Status review; what to work on while waiting
+
+- No work between 2026-11-25 (afternoon) and 2026-12-01. On 2026-12-01 the user asked for a two-week summary, then
+  for Drive datasets not blocked on anyone, then for how CORAL models metagenomes today.
+- Finding from that check, filled in over the following days: CORAL holds Torben Nielsen's 2019 groundwater metagenomes as
+  Sample -> Community -> Reads (raw, cleaned) -> Assembly -> Bin, and 134 Arkin-lab metagenome Reads (KBase
+  workspace 48549) that no process links to a sample or community.
+- Waiting list at that date: Kris Hunt (nitrifier reactor chemistry), Mingfei Chen (RecycNec), Chakraborty lab (2024
+  pilot TOC/TN and one IC run), Jinwoo Im (CPT47 depths).
+
+## 2026-12-02 enigma.fitprivate.scaffold_genome_accession (new derived Lakehouse table)
+
+- User question: is there a list of genome accessions for the private fitness data. There was not: 80 of the 150
+  fitprivate organisms use NCBI scaffold names, but no table held an assembly accession, and the user wanted the
+  exact versioned genome id (".1", ".2").
+- Built in the fitprivate working tree, outside this repository:
+  `/scratch/jmc/fitprivate-rbtnseq/scripts/build_scaffold_genome_accession.py` writes
+  `config/scaffold_genome_accession_20261022.tsv` (1,715 rows, one per scaffold, all 150 organisms; columns orgId,
+  scaffoldId, sequence_accession, assembly_accession, paired_assembly_accession, ncbi_taxid, match_basis,
+  sequence_md5, length_bp, checked_date). Versions were established by comparing sequences, not by trusting NCBI's
+  current record.
+- User decisions: include the ENIGMA isolates; the column is `match_basis`, not "match"; "local name" becomes "local
+  scaffold name not deposited to NCBI"; add a "same organism, different assembly" category and record those cases;
+  record the three reference strains (hand-supplied candidates: Keio U00096.2, DvH NC_002937.3 / NC_005863.1, Miya
+  NC_011769.1) and anything matchable by other means.
+- match_basis counts: identical sequence 413; identical sequence found by content in an NCBI assembly of the strain
+  409; in the isolate's GenBank assembly 55; in an NCBI record supplied by hand 4; identical circular sequence with
+  a different start position 4; same organism, different assembly 61; local scaffold name not deposited to NCBI 769.
+- Loaded with the user's OK: `enigma.fitprivate.scaffold_genome_accession` is live with 1,715 rows and table and
+  column comments; stored length and MD5 agree with `scaffoldseq` for every row. The update-fitprivate skill gained
+  step 7a. Source for the load: the transcript and its 2026-12-08 summary; there is no commit in this repository
+  (the work lives in the fitprivate tree) and the table was not re-queried for this backfill.
+- Noted: the KBase token in the fitprivate tree's `.env` was rejected; the load used this repository's `.env`. The
+  user is to replace the stale one.
+
+## 2026-12-03 EnCom (SSOM6SED) planning; read counts in the EDR
+
+- "Let's get back to EnCom." Survey of `2025_EnCom_SSO_sediment_M6_pilot`: Chakraborty and Baliga lab enrichments
+  (Zac Cooper) from SSO M6 core section C2; 288 enrichment wells (96 in NLDM medium, 192 in synthetic groundwater,
+  gradients of pH, nitrate and carbon source), 288 quality-trimmed Nanopore read files (163 GB), three assemblies,
+  bins, and gene and contig coverage tables.
+- Inventory correction: "SSOM6SED enrichment 16S, blocked for lack of a count table" was wrong. `SSOM6SED_metadata.xlsx`
+  is the metadata sheet of these 288 metagenome samples (fixed in the inventory, commit 9ba7e90).
+- Inoculum: the README says only "M6 C2". CORAL has `SSO-M6-C2-00` (0.95 m) and `SSO-M6-C2-16` (1.33 m). The
+  Chakraborty lab isolated 137 strains from `SSO-M6-C2-00` in November 2023 and nothing links `-16` to any lab, so
+  `-00` is the probable inoculum. This is inference, not a record. KBase narrative 262281 (found 2026-12-09) names
+  four paired-end sets for cores C3, C5, C7 and C10, which has not been reconciled with it.
+- User decisions: create the 288 Reads records; count reads on dipa over ssh, not over the network mount; store the
+  reads in the EDR; new EDR data is written on dipa and then synced to niya without overwriting files changed on
+  niya (dry run first). The user agreed to the five-step plan (reads under `enrichments/SSOM6SED/reads/nanopore/`,
+  gzipped, 288 manifest rows; Community, Reads, Assembly and Bin records; two bricks). Bins are not registered as
+  Genomes, following Torben's precedent.
+- Done on dipa: a `count_reads.pl` that works for any EDR area was installed at `/data/edr/enrichments/scripts/` and
+  `/data/edr/shotgun_metagenomics/scripts/` (modelled on `genome_processing/scripts/count_reads.pl`, which niya's
+  hourly cron runs) and started; the enrichments area (1,190 files) finished, shotgun_metagenomics (338 files) was
+  still running when last checked. Whether it finished is not recorded.
+- Not done: the niya sync of those two areas, scheduling on niya (`run_all.sh` and the crontab are the user's
+  files), and any EnCom file or record. Everything else is on hold with the naming question below.
+
+## 2026-12-03 to 2026-12-04 Assembly and bin naming; email to Lauren Lui and Alexey Kazakov (on hold)
+
+- The user wants Torben Nielsen's 2019 assemblies and bins moved from `~/data/enigma/metagenomics` on ipa into the
+  EDR with the CORAL links fixed (the 16 Assembly and 16 Reads links are already stale), and both Torben's and
+  Lauren Lui's bin sets kept in CORAL and the EDR, as the template for other metagenomes.
+- Established: Lauren's April 2019 FW106 bins (`metagenomics/from_lauren/FW106_bins.tgz`) are a re-binning of
+  Torben's exact MetaSPAdes contigs at >= 1,000 bp (Torben: MetaBAT2, >= 2,500 bp), so a new bin set, not a new
+  assembly. A third FW106 set exists: University of Oklahoma IDBA-UD MAGs (NCBI PRJNA514088), held in
+  `enigma.genome_depot_enigma`, Alexey Kazakov's genome depot backend in the Lakehouse (33 tables; 3,110 genomes, of
+  which 185 are MAGs from 21 samples, named `<sample code>_bin.<n>`).
+- User requirements: names consistent across sets and systematic like the assemblies; no arbitrary codes such as
+  `AA_WF_A-C-Q` for co-assemblies; bin numbers are reused by tools, so the name must carry the set.
+- Proposal at that date: Assembly `<source>.a<n>`, bin set `<assembly>.b<m>`, bin `<bin set>.<k>`, with `<source>` the
+  CORAL sample, or what a co-assembly's reads share. Superseded by the convention agreed on 2026-12-11 (below).
+- 2026-12-04: the user sent the email (short version, FW106 as the example) to Lauren Lui and Alexey Kazakov asking
+  for feedback on the scheme, and asking Lauren for read access to Torben's metagenome directory on the Arkin
+  server, which the user cannot read. EnCom, the EDR move, the KBase 2017 pilot assemblies and the Oklahoma and
+  Wu 2023 MAGs all wait on this (memory note metagenome-assembly-bin-naming).
+
+## 2026-12-04 Catalog of sources beyond the Drive; publications, first pass
+
+- While waiting, the user asked for a catalog of datasets not yet considered: published ENIGMA papers with data in
+  their supplements, `~/data/enigma` on ipa (reached by ssh, not NFS), and KBase (the main ENIGMA narrative's links
+  and every narrative in the ENIGMA organization). Instruction: add the sources to the existing inventory; prioritize
+  only after the publication survey. Nothing was imported or changed.
+- Commit 9ba7e90: inventory section 7 and `data_catalog/`. 7a KBase: 115 organization narratives plus linked ones
+  (`kbase_enigma_narratives.tsv`); 77 are the isolate pipeline and in CORAL; gaps include Dylan Chivian's 15 "MG
+  Assembly" narratives of the 2017 core pilot, the EB271 narrative, 22 single-cell genomes, plasmid and plasmidome
+  narratives. 7b ipa (`ipa_data_enigma_folders.tsv`, 1.9 TB outside `metagenomics/`): `mercury/` (291 GB, plasmid
+  work), `spatiotemporal/`, legacy FRC database exports in `field/`. 7c the genome depot tables. 7d candidates 22-31.
+- Commit 67811c3: section 8, first pass over https://enigma.lbl.gov/publications/ (run by a subagent): 385 entries,
+  about 375 unique papers; `enigma_publications.tsv` (DOI, PMID, PMCID) and `enigma_publications_with_data.tsv` (219
+  papers with data; 186 read from full text, 33 from the abstract only). Limits recorded in the section: no
+  supplementary file opened, no accession checked, about 156 papers set aside from the title or abstract.
+- The pasted KBase main narrative contained shared logins for internal sites. They were not used and not copied.
+
+## 2026-12-07 Publications second and third pass; comparison with CORAL; priority list
+
+- Second pass (commit 940e63a), after the user approved a better method: supplementary files opened, working area
+  `/scratch/jmc/enigma_si_survey` (not in the repository). Europe PMC archives for 268 of 273 papers with PMC full
+  text, figshare for 28, Elsevier's file server for 8, Springer Nature for 2. 1,010 structured tables from 106 papers
+  scored for Oak Ridge well codes and CORAL strain and sample names. New tables: `enigma_publications_si_tables.tsv`,
+  `enigma_publications_repository_links.tsv`, `enigma_publications_osti.tsv`,
+  `enigma_publications_browser_notes.tsv`.
+- Rules the user set for this: requests one at a time, not in parallel (Europe PMC publishes 10 requests/s or 500/min
+  per IP); the user's work address may be used for Unpaywall only; no CAPTCHA solving by the agent (the user solved
+  one); the user set up the browser extension in Chromium and allowed automatic downloads per publisher themselves.
+- Third pass (commits 0c7c7a2, f1d276e, 5a25c53), through the user's browser session: Wiley files for 11 papers (20
+  files), bioRxiv for 6 preprints, 4 more Elsevier and 9 Nature/Springer papers, the necromass preprint's files; all
+  rescored. No field-site table beyond those already listed. Not visited: two Science papers, Metallomics,
+  Microbiology, FEMS Microbiology Ecology, about 30 reviews, chapters and protocols (the user: skip those).
+- Putt 2022 (CPT effects on shallow hydrogeology) rests on Level TROLL logs of October-November 2020 that are not on
+  the Drive, in the EDR or in CORAL. User: do not ask for the logs. User: necromass enrichments are in scope.
+- Comparison with CORAL (commit 58efc64, `enigma_publications_vs_coral.tsv`, against sync-20261125-134831, 834 current
+  bricks, by name and description, values not compared): new = Carlson 2018 Tables S5 and S6, the Chakraborty 2026
+  necromass preprint; derivable or derived = Carlson 2018 Table S1, Ning 2024; Hunt 2024 flux values are in figures
+  only.
+- Commit dc9088a: inventory section 9, the import priority list across the Drive, the My Drive copy, ipa, KBase and
+  published data. A (ready to build): A1 Carlson 2018 isolate inhibition and IC50s; A2 link the 134 Arkin-lab
+  metagenome Reads; A3 mercury resistance (Kothari 2019); A4 tailocin sensitivity (Carim 2021); A5 defined-media
+  growth; A6-A8 small items, legacy FRC exports, the 2009 EVO injection check. B (needs a modelling decision):
+  necromass, carbon-source enrichments, plasmids, spatiotemporal filters, PPI and single-cell genomes. C (waiting on
+  people) and D (published but not obtainable from supplements) as listed there.
+
+## 2026-12-07 to 2026-12-08 sso_staging: gas feed stalled since 2026-12-02, fixed and reloaded (backfilled)
+
+- From the continuous_monitoring / sso_staging thread (commit 6f5e5e5, memory note sso-staging-namespace). On
+  2026-12-02 the 2026_11_30 gas export (733,810 new rows) died mid-append on a BERDL MinIO connect timeout after
+  98,176 rows, but the combined `run_daily.sh` moved the pending state files into place whatever the load's exit code,
+  so the watermark jumped to the file's end and every run to 2026-12-07 saw nothing new.
+- Fix: state files of both namespaces advance only when the load exits 0; `run_daily.sh --exec cm|sso SCRIPT ARGS`;
+  `sso_load.py --tables` so an old staging directory can be re-run for one table (a stale field_metadata, registry or
+  toc file must never be re-applied).
+- Reload: run 20261202T143001Z-gasreload appended 601,325 rows in about 10 h before the hub pod's Spark server went
+  away; 20261202T143001Z-gasreload2 (trimmed staging) appended the last 34,306. All 733,810 staged rows accounted
+  for, no duplicates (memory note, 2026-12-08). Open: analyzer B's data ends 2026-11-26 in that export (ask Kris);
+  the KBase token in the pipeline's credentials file expires 2026-12-17 and the user must replace it.
+
+## 2026-12-08 Carlson et al. 2018: draft package and four growth-inhibition terms
+
+- Priority A1. Source: the paper's supplementary tables (doi:10.1038/s41396-018-0328-1), copied to
+  `coral_import/carlson_2018_ion_sensitivity_source/`. Builder `tools/build_carlson_2018_ion_sensitivity_coral_import.py`,
+  package `coral_import/carlson_2018_ion_sensitivity_20261208/` (commit 2774c72). DRAFT: validated locally, not loaded.
+- Bricks: `carlson_isolate_ion_sensitivity_2018` (Table S6; 194 rows for 193 isolates, FW305-37 twice and kept as
+  two replicates, x 17 treatments; relative growth in percent of no-stress controls and the growth inhibition call;
+  1,925 of 3,298 cells inhibited) and `carlson_inorganic_ion_ic50_2018` (Tables S5 and S3; 80 compounds x 11
+  strain/medium conditions for FW104-10B01 and FW300-N2E2; IC50 in M with lower and upper 95% bounds). Protocol
+  `carlson-2018-inorganic-ion-sensitivity`.
+- Ontology, decided with the user term by term: the user agreed to an IC50 term, asked whether the others could be
+  composed from existing terms, then chose a dedicated "confidence interval bound" over the composition and asked
+  for "relative growth" to be fitted among the growth terms; the yes/no call needed a fourth. Result,
+  `coral_import/ontology_update_20261208_inhibition/`: ME:0000529 relative growth (under growth parameter),
+  ME:0000530 growth inhibition (under binary), ME:0000531 half maximal inhibitory concentration (under
+  concentration), ME:0000532 confidence interval bound (under statistic; context names the estimate, the bound and
+  the level).
+- Modelling choices in the draft: censored IC50s (more than half the cells are `>x` or `<x`) are a blank value plus
+  the existing above/below flags and an extra variable holding the tested limit; a plain treatment dimension for the
+  isolate screen (name, pH, dose) and no Condition records; selectivity indices, Table S1 and the strain metadata
+  columns left out. Found in the source: the table title says "% inhibition" but the values are growth relative to
+  control; seven CAS numbers damaged by the spreadsheet were restored and pass the check digit (listed in the
+  README); chromium doses are blank.
+- User correction (commit f0b3f15): Hans Carlson is in the Deutschbauer Lab (CORAL's own ontology already files him
+  there), so the bricks' personnel is the Deutschbauer Lab. Campaign "ENIGMA Microbial Isolation Characterization"
+  confirmed by the user on 2026-12-09. Process dates blank (the paper gives none).
+
+## 2026-12-08 Growth curve database: Carlson 2018 plates located; offline inventory
+
+- The user asked for the growth curves behind the paper. They are in the Arkin and Deutschbauer lab growth curve
+  database (Morgan Price's plate browser), the source of CORAL's existing high-throughput growth bricks. The agent
+  does not enter its login; the user signed in in Chromium and the agent browsed through that session (memory note
+  growth-curve-database, which also lists the pages).
+- Searching by a compound unique to the 80-inorganic-ion array finds every run of it, in sets of six plates. 102
+  plates were downloaded first (files in `/scratch/jmc/enigma_si_survey/growth_plates/`), and an IC50 re-estimated
+  from the curves by simple interpolation was compared with each Table S5 column. This is a rough check, not the
+  paper's fit.
+- At the user's suggestion a complete plate inventory was downloaded for offline search:
+  `/scratch/jmc/enigma_si_survey/growth_plates/inventory/` (`plates.tsv`, 3,649 plates with ids 1-4516;
+  `plate_strains.tsv`; `plate_conditions.tsv`). 1,235 plates have no date; organism labels are free text with typos.
+- What the inventory settled: the paper's FW104-10B01 runs are filed as `rhododanobacter_10B1` (plates 1786-1791 and
+  1822-1827 R2A aerobic, 1828-1833 R2A + nitrate). Plates 1792-1797, labelled "Rhodanobacter sp. MT042", really are
+  MT42, a separate run. MT42 and FW104-10B01 are different isolates from the same sample: their Sanger 16S differ
+  at nine positions over 1,255 bp (99.2% identical), with separate genome assemblies.
+- Not found: the raw readings of the Table S6 isolate screen. The only many-strain plates are 24 dose plates of
+  aluminum, calcium and manganese in LB (a different experiment).
+
+## 2026-12-09 Inhibition terms installed; 72 growth-plate bricks and compound terms drafted; put on hold
+
+- User: import the related growth data as part of the paper's import; do the ontology update, but review every
+  brick and static object before anything is loaded.
+- DONE on the hubs (commit 4e113ed): `ontology_update_20261208_inhibition` installed on stout and coral-enigma (both
+  matched the baseline first; previous files kept as `*.pre_inhibition_20261209`), reloaded with
+  `toolx.upload_ontologies()`; ME:0000529-0000532 verified in the OTerm collection; only the three known UBERON
+  indexing errors.
+- Growth package, first draft (commit e155ba4): 60 plates, one brick each, in the format of the existing growth
+  bricks, with the exporter that built those saved as `tools/growth_export/`. Review round with the user changed it:
+  - compounds: the user wants ChEBI wherever mappable, and every compound without a ChEBI term as a COMO term under
+    `ME:0000365 molecules not in ChEBI`, not as Condition records, so all compounds are handled alike. Hydrates and
+    metal-NTA complexes also get COMO terms, with links for searchability: hydrates to the anhydrous ChEBI term;
+    metal-NTA complexes to the metal (the ChEBI atom terms the metals bricks use) and to nitrilotriacetic acid;
+  - the user asked to check that the Lakehouse keeps such links: it does, the sync copies a term's `xref` lines
+    into `sys_oterm_links` (precedent: the GeoChip terms' ChEBI xrefs). A linked term has its own `sys_oterm` row
+    only if some data references it, so each hydrate also carries the anhydrous name as a synonym;
+  - provenance: the IC50 brick is derived from the growth bricks by a Computation process (published values kept;
+    the re-estimates are checks only);
+  - names: `IonArray`, not upper case, e.g. `20171009_FW104-10B01_IonArray_1786`;
+  - the two missing Table S5 columns: the user suggested looking near the same upload dates and plate ids. Plates
+    1442-1447 (glucose) and 1448-1453 (lactate) fit weakly on their own, but with them the table's column order
+    matches the upload dates exactly, which also assigns the two LB runs. They are labelled "probable".
+- Result (commit c34a90a), DRAFT, validated against a staged ontology, NOT loaded:
+  - `coral_import/carlson_2018_growth_plates_20261209/` (builder
+    `tools/build_carlson_2018_growth_plates_coral_import.py`, source in
+    `coral_import/carlson_2018_growth_plates_source/`): 72 bricks `<upload date>_<strain>_IonArray_<plate>`, each
+    [time points x 384 wells] of optical density; 82 compounds, 58 as ChEBI and 24 as COMO
+    (`reports/compound_mapping.tsv`); one Assay Growth process per brick. The README table gives each plate set's
+    Table S5 column and how firm the pairing is (LB/nitrate and 10B01 R2A/nitrate are not confirmed by the curves).
+  - `coral_import/ontology_update_20261209_compounds/`: 24 terms ME:0000533-0000556 (eight metal-NTA complexes, four
+    hydrates, twelve compounds ChEBI lacks; list in `tools/carlson_2018_compounds.py`). NOT INSTALLED.
+  - the ion-sensitivity package rebuilt: an ontology term on all 80 compounds of the IC50 brick, identical to the
+    growth bricks' terms; a Computation process from 66 growth bricks to the IC50 brick (the six November 10B01
+    repeat plates are loaded but are not inputs); one script, `import_all_to_coral.py`, loads both packages in order.
+    Static objects: 1 Protocol, 0 Conditions, 74 processes (72 + 1 Assay Growth, 1 Computation).
+- Left out of the packages: the Table S6 raw readings (not in the database), array runs in media the paper does not
+  tabulate, the 2016 pilot runs, the MT42 run and the arrayed-isolate dose plates.
+- ON HOLD by the user (2026-12-09 afternoon): "let's put this on hold for now". To resume: install the compound-term
+  update on both hosts, then load both packages with the user's OK, then sync. Questions for Hans Carlson, not yet
+  asked as far as the sources show: whether `RCH2_defined_YE` is the lactate medium and what "YE" means (the paper's
+  recipe has no yeast extract); where the Table S6 raw readings are.
+
+## 2026-12-09 Metagenome checks; FW602_bin_15 provenance error; KBase narratives; T_water
+
+- Three checks that did not need Lauren's reply (commit e2b2b95, inventory section 7c-2):
+  - Lauren's co-assembly codes decoded with `shotgun_reads_mapping_table.tsv` on ipa (library code -> CORAL Reads
+    name). All three are FW106 groundwater of 2017-04-05: `AA_WF_A-C-Q` = 0.2 um filter, Fields-lab extraction;
+    `AA_WF_B-O` = F01 filter, Fields-lab extraction; `AA_WF_D-U` = 0.2 um filter, Arkin-lab extraction. `HL1G`-`HL1N`
+    are the eight EB271 sediment libraries of the 2018-06-05 test run, so `HL1H_bin_57` and `HL1M-N_bin_14` come from
+    EB271-03-01 and EB271-02-03;
+  - raw reads on ipa against the EDR (660 files, 843 GB, by file size): 582 have a same-size copy; the rest are
+    undetermined-barcode files, test-run libraries HL1A-HL1F, controls and blanks, and `AA-S-9-T`. No ENIGMA sample's
+    reads are missing from the EDR;
+  - Dylan Chivian's KBase assembly of the `AA_WF_D-U` reads (narrative 106666) is a different assembly from Lauren's
+    (185 of 5,255 binned contigs identical).
+- State of Torben's bins in CORAL (read-only): 623 bins from 15 of the 16 assemblies (FW301 has none); a Bin is a name,
+  its assembly and a contig list. 622 bins have no consumer. One continues: Bin `FW602_bin_15` -> Refine Bin
+  (Process0011430) -> Assembly `FW602_bin_15_finished.fasta_assembly` -> Genome `FW602_bin_15_finished_annot`. Three
+  other "finished" assemblies have no producing process. The 16 assembly links still point into the user's home
+  directory.
+- PROVENANCE ERROR FOUND, NOT FIXED: the finished FW602 genome (1 contig, 791,997 bp) shares no sequence with the
+  330 contigs of CORAL's `FW602_bin_15`. It matches `FW602_contig_5` (792,096 bp), the sole member of `FW602_bin_55`.
+  So the Refine Bin process has the wrong input, and it is credited to Torben although the finishing was Lauren's.
+  The "15" is probably a number from Lauren's own bin set for FW602, which we do not hold (not confirmed). Not yet
+  checked: whether ipa's `bin.15.fa` matches CORAL's contig list. User: "ignore that for now". Nothing was changed
+  on the hub.
+- KBase narratives (`data_catalog/kbase_enigma_narratives.tsv`, now 143 rows): commit eba58be added 54709 (EB271 MG
+  assemblies and MAGs, Dylan Chivian; same counts as 105972), 25901 (Lauren Lui's FW306 assemblies and MaxBin2 bin
+  sets) and 262281 (the EnCom M6 study: 288 Nanopore read sets, 41 bin assemblies). Commit 652facb added 24 more
+  from a scan of all 284 workspaces the user's account can read. The ones that matter: 54707 and 54706 (Dylan's "DEV"
+  narratives with whole assemblies under Lauren's codes: `FW115-24_AA_WF_E-F-T`, `FW115-24_AA_WF_G-H-W`,
+  `EB271-03-01_HL1H`, `EB271-02-03_HL1M-N`, contigs >= 2,000 bp; not verified against her files), 47363 (Lauren's
+  Patescibacteria genomes, the source of the finished assemblies), 90581 (168 groundwater MAGs of Tian et al. 2020,
+  the Oklahoma set). None of the 24 has been compared with CORAL by object name.
+- User decision: ignore everything `T_water`. It is a co-assembly of all the water samples that proved too
+  contaminated to be useful. Do not register, move or ask about `T_water_*`. CORAL holds one such record,
+  `T_water_bin_312_finished`; it was left in place (withdrawal was offered; the user has not answered).
+- What is still wanted from Lauren, after these finds: the contigs of the three FW106 co-assemblies; her bin sets for
+  the 2019 groundwater samples (at least FW602); whether she assembled GW271.
+
+## 2026-12-11 MAG and bin naming convention agreed; skills to be refactored
+
+- The user discussed naming with Alexey Kazakov and Lauren Lui and gave the agent a photo of the whiteboard. After
+  six questions, the agreed convention (the user's answers of 2026-12-11; a written document is still to be
+  drafted):
+  - chain: Location -> Sample -> Community -> Reads (raw -> processed) -> Assembly (contigs) -> Bin (one or more of
+    that assembly's contigs, no sequence of its own) -> refine or promote -> Assembly (the MAG) -> Genome (assembly
+    plus gene calls);
+  - Location through Reads are already modelled in the EDR and do not change; the convention covers the rest;
+  - bin `{source}.a1.bset1.bin11`; assembly `{source}.a1`; bin set `{source}.a1.bset1` (CORAL has no bin-set type
+    today, so it is a name component and an EDR folder); MAG assembly `{source}.mag1`; genome `{source}.mag1.1`,
+    versioned the same way as isolate genomes in the EDR;
+  - `{source}` is compact, with no spaces, and will usually be the sample name, not the community name. For pooled
+    communities it is a name that stands for a meaningful combination: if X-F02 was pooled with X-F10 the pool is
+    X. It must read like a sample name, never a library code such as A_B_C_E;
+  - MAGs are numbered per source in order of promotion; the bin they came from is recorded in the process;
+  - a bin becomes a MAG by "refine bin" (assumed to change the contigs) or by "promote bin" (does not). Not every
+    bin is promoted, and an unpromoted bin is not called a MAG in this project, whatever the convention elsewhere;
+  - no `T_water`.
+  This supersedes the `<source>.a<n>` / `.b<m>` / `.<k>` proposal of 2026-12-04. Noted by the agent: CORAL's process
+  ontology has "Refine Bin" but no "Promote Bin", so one new process term is needed.
+- Skills, decided by the user: everything worked out in this session becomes a modelling skill named
+  `coral-data-modeling` ("model data in a CORAL-like paradigm"), replacing `coral-ndarray-generation`. It covers
+  ndarrays and static objects, processes, the philosophy of building complex contextons from individual microtypes,
+  and how bricks are represented in BERDL. It is separate from a skill for updating CORAL (hub procedure; working
+  name `update-coral`, not confirmed by the user) and from the existing `sync-coral-to-berdl`. Further instructions:
+  - it must also serve modelling projects that are not ENIGMA and do not use COMO
+    (`/scratch/jmc/bioepic-benchmark-datasets/`, `/scratch/jmc/chess/`);
+  - the philosophy is to be derived from the CORAL paper, which is to be downloaded into this repository with a
+    markdown conversion; the skill must not contain the paper's full text;
+  - Lakehouse column names: no hard length limit; write down the user's detailed rules on when part of a name is
+    dropped and when it is kept;
+  - the Codex copies of the skills may be redone;
+  - the metagenome convention is to be a domain reference of the modelling skill, with a copy or link in the
+    repository for Lauren and Alexey.
+- Logging: the user asked that future actions be logged in `AGENT_LOG.md` again and that the gap be backfilled;
+  this backfill is that request.
+- State at the time of writing: the working tree shows a staged, uncommitted rename of
+  `skills/coral-ndarray-generation/` to `skills/coral-data-modeling/` (`model.md` -> `ndarrays.md`,
+  `static-imports.md` -> `static-objects.md`). Nothing else of the refactor, the convention document or the CORAL
+  paper download is evidenced yet.
+
+## 2026-12-11 Open items at the end of the backfill
+
+Drafted, not loaded:
+- Carlson 2018: `carlson_2018_ion_sensitivity_20261208` (2 bricks) and `carlson_2018_growth_plates_20261209` (72
+  bricks); COMO compound terms ME:0000533-0000556 (`ontology_update_20261209_compounds`) not installed. On hold by
+  the user since 2026-12-09. The inhibition terms ME:0000529-0000532 are installed but no loaded brick uses them yet.
+
+On hold, waiting on people:
+- Metagenomes (EnCom SSOM6SED reads and records; Torben's and Lauren's assemblies and bin sets into the EDR; KBase
+  2017 pilot assemblies; Oklahoma and Wu 2023 MAGs): the naming convention is now agreed and needs writing up; still
+  needed from Lauren Lui: the FW106 co-assembly contigs, her 2019 bin sets, whether GW271 was assembled, and access
+  to Torben's directory.
+- Nitrifier Discovery Project: Kris Hunt (reactor chemistry), asked 2026-11-23.
+- RecycNec enrichment 16S: Mingfei Chen. 2024 pilot TOC/TN and one IC run: Chakraborty lab.
+- CPT sediment depth corrections (six known plus CPT47 B/C): Jinwoo Im, asked 2026-11-02.
+- Manual monitoring bricks after May 2026 and the builder corrections (item 3 of the EDR `CORAL_FIXES_PENDING.md`):
+  after the fall 2026 campaign downloads.
+- sso_staging: EFPW anion, rain and parking-lot runoff results held until the manifest lists those samples; whether
+  analyzer B stopped on 2026-11-26 (Kris).
+
+Found, not fixed:
+- Refine Bin Process0011430 takes `FW602_bin_15` as input; the sequence says `FW602_bin_55`. Three finished
+  assemblies have no producing process. The 134 Arkin-lab metagenome Reads have no process (priority A2).
+- The 16 Assembly and 16 Reads links of Torben's metagenomes point at stale paths in the user's home directory.
+- `skills/berdl-mcp/SKILL.md` still says SQL is not supported by the Data API.
+- Growth-plate and isolate-update builders must use the plain amino-acid ChEBI terms before their next run (noted
+  2026-11-13; the 2026-11-25 check found no builder in this repository writing "residue" terms).
+
+Housekeeping:
+- EDR: `count_reads.pl` results on dipa for `enrichments` and `shotgun_metagenomics` not confirmed complete, not
+  synced to niya, not scheduled.
+- Taxon spelling backups on coral-enigma (`data_store_backup_taxon_spelling_20261125` and `..._part2`) remain until
+  the user says to remove them.
+- KBase tokens: the daily pipeline's token expires 2026-12-17; the fitprivate tree's `.env` token is stale.
+- Uncommitted in the working tree and not explained by any source read for this backfill: changes under
+  `benchmarks/` (deleted query and answer files, new registries and runners) and `SSO_DASHBOARD_DATA_MIRROR.md`.
+
+## 2026-12-11 skills refactored: coral-data-modeling, update-coral; MAG naming convention written
+
+Decisions (user, 2026-12-11): modelling knowledge goes in one skill named `coral-data-modeling`, separate from the
+skill that updates CORAL and from `sync-coral-to-berdl`; it covers the philosophy from the CORAL paper (paper kept
+in the repository with a markdown conversion, not copied into the skill), how contextons are built from microtypes,
+ndarrays, static objects, the Lakehouse column rules (written guidance on what to keep and drop, no hard length
+limit), and the non-ENIGMA BERVO projects (`/scratch/jmc/bioepic-benchmark-datasets`, `/scratch/jmc/chess`). Keep
+logging in this file from now on; the gap since late November was backfilled today (sections above). Codex copies of
+the skills are to be redone by the user.
+
+Done:
+- `skills/coral-ndarray-generation` renamed to `skills/coral-data-modeling`. New `SKILL.md` (three layers: model,
+  update CORAL, sync) and references: `philosophy.md`, `microtypes-and-contextons.md`, `ndarrays.md` (was `model.md`,
+  plus the user's review rules), `static-objects.md` (was `static-imports.md`, plus naming and name-only
+  corrections), `processes.md`, `ontology-terms.md`, `berdl-representation.md`, `review-checklist.md`,
+  `bervo-tabular.md`, `domains/metagenomes.md`.
+- New `skills/update-coral` (procedure for loading packages and in-place corrections) with the hub scripts
+  `run_import.py`, `run_long.py`, `coral_kernel.py`, `hub_notebook.py`, copied from the session scratchpad so they
+  no longer live only there.
+- `sync-coral-to-berdl/SKILL.md` points at the modelling skill for design rules. `skills/MANIFEST.md`,
+  `skills/README.md`, `sso_staging/NAMING.md` updated. Links in `~/.claude/skills` repointed
+  (`coral-data-modeling`, `update-coral`; the old `coral-ndarray-generation` link removed).
+- CORAL paper: Europe PMC full-text XML and a markdown conversion in `docs/coral_paper/` (giac089, CC BY 4.0). The
+  PDF could not be fetched by script (every source returned a browser check page).
+- Metagenome naming convention written as `skills/coral-data-modeling/references/domains/metagenomes.md`, linked
+  from `docs/metagenome_naming_convention.md`. Names and object chain are as agreed with Lauren Lui and Alexey
+  Kazakov (whiteboard photo `mag_conventions.webp`): `<source>.a<n>`, `.bset<m>`, `.bin<k>`, `<source>.mag<j>`,
+  `<source>.mag<j>.<v>`; source is a compact sample-like name; a pooled source is named for what the pool
+  represents; MAGs are numbered in order of promotion; Refine Bin changes contigs, Promote Bin does not; not every
+  bin is a MAG; `T_water` excluded. The EDR layout, manifest rows and CORAL process table in that file are my
+  proposal, not yet agreed.
+- Survey of the two BERVO projects (read-only) found inconsistencies recorded in `bervo-tabular.md`: stale BERVO
+  identifiers and two unmapped LAI columns in CHESS, a mislabelled UO term, and different meanings of two
+  `sys_ddt_typedef` columns between the projects. Nothing in those projects was changed.
+
+Not done / open:
+- The column-name guidance in `berdl-representation.md` is assembled from the user's review comments of
+  2026-11-05 to 2026-11-10; the user has not yet reviewed it as written.
+- Shared builder helpers still live in `tools/build_sso_batch_ab_coral_import.py`; `sync_prep.sh` is still in the
+  scratchpad.
+- "Promote Bin" process term not yet proposed in an ontology update.
+- Carlson 2018 packages and the compound-term ontology update remain on hold (not loaded).

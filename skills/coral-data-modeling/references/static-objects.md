@@ -96,3 +96,44 @@ fractions append the filter code (`...-F01`, `...-F8`) in both.
 
 Do not address these by adding both alias variants. Replace the wrong header
 with the current typedef field name and rerun the full preflight.
+
+## Naming
+
+- An object's unique name is its join key everywhere (CORAL, process files,
+  bricks, Lakehouse). Names are systematic and derived from real things: a
+  sample name, a strain name, a date. Arbitrary sequencing-library or bench
+  codes are not names; keep them as searchable attributes.
+- Derived objects carry the name of what they derive from, extended with a
+  short, ordered suffix (isolate genome versions `<strain>.<n>`; metagenome
+  assemblies, bin sets, bins, MAGs and MAG genomes as in
+  `domains/metagenomes.md`).
+- No spaces in names that become file or directory names.
+- Earlier names and external accessions are kept as attributes, not lost.
+
+## Name-only corrections
+
+A correction that changes no data value (spelling, capitalisation, a
+systematic rename) may be made in place instead of issuing new versions, with
+the user's approval each time:
+
+1. Show the complete list of changes first.
+2. Back up the affected records and stored brick files.
+3. Rename the object, and every place that stores the name (the type's name
+   index, process inputs and outputs, stored brick files that hold the name).
+4. Verify by re-exporting: the changed objects, the bricks that reference
+   them, and the downloaded tables.
+5. Force the next sync to re-download, re-convert and reload the affected
+   bricks and tables, since their identifiers did not change.
+
+Taxon names follow standard nomenclature (genus capitalised, species lower
+case, spaces not underscores, "Candidatus" kept). The mechanics are in the
+`update-coral` skill.
+
+## When not to create objects
+
+- No Sample for instrument-only measurements.
+- No Condition records for one-off treatment labels; use ontology terms.
+- No object for something that is only a grouping (a bin set is a name
+  component, a folder and a process, not an object type).
+- A campaign, lab or person term is added to the ontology when its data
+  arrive, not in advance.

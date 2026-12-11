@@ -1,0 +1,3 @@
+display_name: CORAL Data Modeling
+short_description: Model data in the CORAL paradigm and build reviewed import packages.
+default_prompt: Model, build or review CORAL static objects, processes and data bricks (or CORAL-style BERVO tables) using microtypes and contextons, the project's naming conventions, and the rules for how the model appears in the BERDL Lakehouse. Do not load anything into CORAL.
