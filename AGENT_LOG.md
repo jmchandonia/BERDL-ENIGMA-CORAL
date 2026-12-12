@@ -3371,3 +3371,12 @@ hackathon's FW106 pilot (sheet "EB/FW106 data"; doc "Goals for CDM Hackathons", 
 `shared/alexey_enigma_drop - 106 bins - GTDB output, .fna` as the environmental contig sets to load). So Lauren
 packaged the bins and they were delivered through Alexey Kazakov's drop directory for that pilot. Noted in the
 inventory. No email or Slack record was available to me.
+
+## 2026-12-11 metagenomes: CORAL provenance assumed wrong
+
+Read the README in Lauren Lui's `FW106_bins.tgz` for the user (a six-row table of assembly, campaign, filter and
+where filtered; the FW106-10 row lacks a tab). It gives plain `FW106` as 0.2 um, while CORAL records that sample's
+reads as sequenced from both the 0.2 and 10 um filter communities. The user decided: assume the provenance in
+CORAL is wrong for these datasets; existing CORAL objects are deprecated or updated in place later, in one pass,
+after a significant amount of the data has been processed. Recorded in `docs/metagenome_modeling_status.md` (open
+point 1, with the two disagreements found so far).

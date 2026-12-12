@@ -31,13 +31,25 @@ convention, and what is open. Nothing has been renamed, moved or registered yet.
 | Finished genome `FW602_bin_15_finished` (sequence matches the bin now called `FW602_bin_55`) | MAG `FW602-26-06-10-14-F02.mag1`, genome `.mag1.1` |
 | EnCom M6: NLDM, SGW and combined Flye assemblies; 41 anvi'o bins | `SSOM6SED-NLDM.a1`, `SSOM6SED-SGW.a1`, `SSOM6SED.a1` (made from the other two); `SSOM6SED.a1.bset1.bin1` ... `bin41`; no MAGs until someone promotes bins |
 
-The fraction of each single-fraction sample above is taken from CORAL's
-community names and must be confirmed per sample before anything is renamed.
+The fraction of each single-fraction sample above was first taken from CORAL's
+community names; confirm each against the owner's records (open point 1)
+before anything is registered.
 
 ## Open points
 
-1. Whether existing CORAL names are corrected in place, and where the old
-   names are recorded.
+1. Decided (user, 2026-12-11): for these metagenome datasets, **assume the
+   provenance now in CORAL is wrong**. Build the new records from the source
+   evidence (the data owners' own records such as Lauren Lui's archive README
+   and library sheet, KBase narratives, file contents). Existing CORAL static
+   objects and processes for them are deprecated or updated in place later,
+   in one pass, once a significant amount of the data has been processed; do
+   not patch them one at a time, and do not use them to settle a question.
+   A disagreement between CORAL and a source is listed for that pass.
+   Disagreements found so far: the reads of sample FW106-06-09-14 are recorded
+   in CORAL as sequenced from both the 0.2 um and 10 um filter communities,
+   while the owner's README gives 0.2 um only (so the assembly stays
+   `FW106-06-09-14-F02.a1`); Refine Bin Process0011430 names the wrong source
+   bin for `FW602_bin_15_finished`.
 2. The new "Promote Bin" process term.
 3. The 134 Arkin-lab metagenome read sets in CORAL have no producing process
    and their 2017 water filters have no Community records; both are needed
