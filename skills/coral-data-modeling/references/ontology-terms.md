@@ -4,6 +4,33 @@ The vocabulary is deliberately limited (`philosophy.md`). Add to it only after
 trying to compose from existing microtypes
 (`microtypes-and-contextons.md`, "Compose or add a term?").
 
+## Finding and verifying terms
+
+Every term written into a package is looked up, not remembered.
+
+- Ontology files are in the directory named by `$CORAL_ONTOLOGIES` (repository
+  `.env`); the installed copy is `/home/coral/prod/data_import/ontologies/`.
+- `scripts/find_term.py <words>` searches names and synonyms in the project's
+  own ontologies and prints, for each hit, the identifier, exact name, scalar
+  type, where the term may be used, permitted units, parents, synonyms and
+  definition. Add `--in chebi` (or `envo`, `ncbitaxon`) or `--all` for the
+  large ontologies; `--children <CURIE>` lists a value set or a branch.
+- **Use the name exactly as printed.** The validator rejects a label that
+  differs from the ontology file.
+- **Check the role.** A term can be valid as a data variable, a dimension, a
+  dimension variable or a property (context); the lookup prints "usable as".
+  A statistic or any variable in a multi-variable brick must be usable as a
+  dimension variable.
+- **Check the units.** A numeric term lists its permitted units or a unit
+  class; the unit must be one of them or a child of the class.
+- **Value sets.** A term whose scalar type is an ontology term takes values
+  from the branch named in its `ORef:` xref (`find_term.py --children`).
+- **Data type** of a brick: a term from the data type ontology
+  (`find_term.py --in data_type_ontology <word>`). **Process type**: the
+  process ontology. **Campaigns, labs, people**: the project ontology.
+- Re-verify every identifier and label when a package is rebuilt after an
+  ontology change.
+
 ## Before proposing
 
 1. Search the installed ontologies by name and synonym, including the unit
@@ -31,9 +58,13 @@ neighbours, as in the "relative growth" review.
 ## Conventions
 
 - **COMO** (`context_measurement_ontology`, prefix `ME:`) holds ENIGMA's
-  microtypes. New terms take the next free identifier. Both the `.obo` and the
-  `.txt` source are updated; new terms go before the `[Typedef]` section of
-  the `.obo`.
+  microtypes. New terms take the next free identifier
+  (`scripts/find_term.py --next-id ME`). Two files are kept in step: the `.obo`
+  (what CORAL and the validator read) and the indented `.txt` outline of the
+  same hierarchy (a term's line shows its scalar type and units; `*` marks a
+  term usable as a dimension variable; `alias:` lines are synonyms). In the
+  `.obo`, new `[Term]` stanzas go before the first `[Typedef]` stanza; in the
+  `.txt`, under the parent's line at the parent's indent plus two spaces.
 - **Value-set microtypes** declare their allowed values with
   `xref: ORef:<parent term>` (as ENIGMA Campaign does).
 - **Molecules not in ChEBI** (`ME:0000365`, itself under ChEBI's "chemical

@@ -25,6 +25,16 @@ table or column changes are never silent (`references/berdl-representation.md`
 there). This skill implements them. Loading data into CORAL itself is
 `update-coral`.
 
+## Preparing a run
+
+`scripts/sync_prep.sh <previous completed run directory>` (run from the
+repository root) does everything up to review: static export, brick download
+and conversion, lifecycle classification, live table inventory
+(`scripts/list_live_tables.py`) and changed-table selection, and prints the
+counts and lists to check. `FORCE_BRICKS` and `FORCE_TABLES` name files
+listing bricks and tables to redo after an in-place correction in CORAL. Then
+run the pipeline command above on the run directory it printed.
+
 ## Guardrails
 
 - Do not run the actual CORAL export until the user confirms the working disk.
@@ -130,9 +140,10 @@ schema references, and refreshes the installed skill. It records every stage
 in `reports/sync_pipeline_<run_id>.json`; `--resume` skips stages already marked
 passed. Use `--plan-only` for a local, no-write/no-network preflight.
 
-Obsolete Lakehouse table drops are disabled by default. Add
-`--apply-obsolete-drops` only after reviewing the generated obsolete-table
-list. Do not replace this stable command with a run-specific compound shell
+Obsolete Lakehouse table drops are off unless `--apply-obsolete-drops` is
+passed. The user's standing instruction for `enigma.coral` is to pass it on
+every sync, after looking at the generated obsolete-table list
+(`ingest/live_obsolete_tables.txt`); say what will be dropped before running. Do not replace this stable command with a run-specific compound shell
 command or require the user to source `.env` manually.
 
 1. **Preflight**

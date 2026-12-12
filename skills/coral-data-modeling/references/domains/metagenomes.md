@@ -1,10 +1,9 @@
 # Metagenome Assemblies, Bins and MAGs: Naming and Modelling Convention
 
-Status (2026-12-11): the object chain and names were agreed by John-Marc
-Chandonia with Lauren Lui and Alexey Kazakov (whiteboard, 2026-12-09) and
-refined with John-Marc on 2026-12-11. The EDR layout, manifest rows and helper
-scripts were worked out with John-Marc on 2026-12-11. Nothing has been renamed,
-moved or registered yet. Section 8 lists what is still open.
+Agreed by John-Marc Chandonia with Lauren Lui and Alexey Kazakov (2026-12-09)
+and refined with John-Marc on 2026-12-11. This file is the convention. What has
+been done so far, how existing data map onto it, and what is still open are in
+the repository at `docs/metagenome_modeling_status.md`.
 
 ## 1. Object chain
 
@@ -29,19 +28,17 @@ Location -> Sample -> Community -> Reads -> Reads        already modelled; uncha
   - **Refine Bin**: assumed to change the contigs (reassembly, circularising,
     trimming, removing contamination);
   - **Promote Bin**: the bin's contigs are taken unchanged.
-- **Not every bin is a MAG.** Promotion is a deliberate decision by someone
-  that a bin is good enough. Low-quality or short bins are never promoted and
-  are not called MAGs in ENIGMA, even though some outside conventions call
-  every bin a MAG. Where bins carry quality tags, high quality (HQ) means MAG
-  and medium quality (MQ) means not a MAG.
+- **Not every bin is a MAG.** Promotion is a deliberate decision by the person
+  responsible for the bin set that a bin is good enough. Low-quality or short
+  bins are never promoted and are not called MAGs in ENIGMA, even though some
+  outside conventions call every bin a MAG. An owner's quality tag is such a
+  decision: bins they marked high quality (HQ) are MAGs, bins marked medium
+  quality (MQ) are not. Where no decision is recorded, nothing is promoted
+  until the owner is asked.
 - In CORAL an assembly plus gene calls is a **genome**. A MAG with gene calls
   is a genome, versioned like isolate genomes.
 - Gene calls on a whole metagenome assembly are kept as files beside the
   assembly; they are not registered as a genome.
-- **`T_water` is excluded entirely.** It was a co-assembly of all water samples
-  that proved too contaminated. Its assemblies, bins and derived genomes are
-  not registered, moved or named.
-
 ## 2. Names
 
 | Object | Name | Example |
@@ -62,9 +59,10 @@ sample-like name, never a sequencing-library code (not `AA_WF_A-C-Q`, not
   name plus the fraction, `<sample>-F<pore>`. The fraction is part of the name
   whenever the assembly used one fraction only, including when only one
   fraction of that sample was ever sequenced.
-  - `F01` = 0.1 um filter, `F02` = 0.2 um filter, `F10` = 10 um filter.
-    (`F01` and `F02` are defined in the KBase narrative "ENIGMA metagenomic
-    sequence data from Arkin Lab".)
+  - The fraction code is the lab's filter code, the same one used in sample
+    names (`domains/enigma.md`): `F01` = 0.1 um, `F02` = 0.2 um, `F8` = 8 um,
+    `F10` = 10 um. There is no formula; a new filter size needs a code agreed
+    and added to that list.
 - **Fractions pooled in one assembly**: the sample name alone. `X-F02` pooled
   with `X-F10` is `X`.
 - **A sample with no fractions** (sediment): the sample name.
@@ -112,7 +110,7 @@ shotgun_metagenomics/<source>/assembliesAndAnnotations/     one folder per sourc
 enrichments/<campaign>/assembliesAndAnnotations/            one folder per campaign, many sources inside
 
   <source>.a1/
-    <source>.a1_contigs.fasta.gz
+    <source>.a1_contigs.fasta
     whole-assembly gene calls and per-contig coverage, where they exist (files only)
     <source>.a1.bset1/
       <source>.a1.bset1.bins.tsv               generated index: bin, contig
@@ -124,7 +122,8 @@ enrichments/<campaign>/assembliesAndAnnotations/            one folder per campa
   <source>.mag1.1/
     <source>.mag1_contigs.fasta
     gene calls (version 1), then the same script outputs
-  <source>.mag1.2/                             a later gene-call version of the same MAG
+  <source>.mag1.2/                             a later gene-call version of the same MAG:
+                                               gene calls only; the contigs file is in .mag1.1
 ```
 
 - Every bin has its own folder and contigs file, as raw bins are stored
@@ -151,9 +150,13 @@ Same six columns as now (ID, Date, Data Type, File Name, Method, Inputs).
 - ID is the source. Date is when the object was made, not when it was copied.
 - Method is the registration script that placed the file. Tools and settings
   belong in the CORAL protocol.
-- Inputs carry the provenance: every CORAL process in the chain can be
-  generated from a manifest row. Data from KBase is cited as
-  `KBase: <workspace>/<object>/<version>`, as for isolates.
+- Inputs carry the lineage (what each file was made from), so the inputs and
+  outputs of every CORAL process in the chain can be generated from the
+  manifest. Who did the step, when, and by what protocol are not in the
+  manifest; the registration script for a batch supplies them. All bins that
+  share an assembly and a bin-set name were made by one Binning process.
+  Data from KBase is cited as `KBase: <workspace>/<object>/<version>`, as for
+  isolates.
 
 ## 5. Helper scripts
 
@@ -213,35 +216,12 @@ are kept under `original/`.
   assembly; where the unfiltered one is held, it is derived from it.
 - "AnnotatedMetagenomeAssembly" objects are whole-assembly gene calls: files.
 
-## 8. Existing data under the convention
+## 8. Cases not yet decided
 
-| Today | Under the convention |
-| --- | --- |
-| Torben Nielsen's `FW106.contigs` (2019; 0.2 um fraction of FW106-06-09-14) | `FW106-06-09-14-F02.a1` |
-| His bin `FW106_bin_11` (MetaBAT2, contigs >= 2,500 bp) | `FW106-06-09-14-F02.a1.bset1.bin11` |
-| Lauren Lui's re-binning of the same contigs (>= 1,000 bp), `bin.11` | `FW106-06-09-14-F02.a1.bset2.bin11` |
-| `FW106-02`, `FW106-10`; `FW301-02`, `FW301-10` | `FW106-061015-F02.a1`, `FW106-061015-F10.a1`; `FW301-061015-F02.a1`, `FW301-061015-F10.a1` |
-| `AA_WF_D-U` (FW106 2017, Arkin-lab sample, 0.2 um) | `FW106-04-05-17-2-F02.a1`; Dylan Chivian's KBase assembly of the same reads `.a2` |
-| `AA_WF_A-C-Q`, `AA_WF_B-O` (FW106 2017, Fields-lab sample, 0.2 and 0.1 um) | `FW106-04-05-17-11-F02.a1`, `FW106-04-05-17-11-F01.a1` |
-| `AA_WF_G-H-W`, `AA_WF_E-F-T` (FW115-24 2017) | `FW115-24-04-05-17-2-F02.a1`, `FW115-24-04-05-17-11-F02.a1` |
-| `HL1M-N`, `HL1H` (EB271 sediment, June 2018 test run) | `EB271-02-03.a<n>`, `EB271-03-01.a<n>` |
-| Finished genome `FW602_bin_15_finished` (sequence matches the bin now called `FW602_bin_55`) | MAG `FW602-26-06-10-14-F02.mag1`, genome `.mag1.1` |
-| EnCom M6: NLDM, SGW and combined Flye assemblies; 41 anvi'o bins | `SSOM6SED-NLDM.a1`, `SSOM6SED-SGW.a1`, `SSOM6SED.a1` (made from the other two); `SSOM6SED.a1.bset1.bin1` ... `bin41`; no MAGs until someone promotes bins |
+Do not improvise these; raise them with the user when they first occur.
 
-The fraction of each single-fraction sample above is taken from CORAL's
-community names and must be confirmed per sample before anything is renamed.
-
-## 9. Open points
-
-1. Whether existing CORAL names are corrected in place, and where the old
-   names are recorded.
-2. The new "Promote Bin" process term.
-3. The 134 Arkin-lab metagenome read sets in CORAL have no producing process
-   and their 2017 water filters have no Community records; both are needed
-   before assemblies can be linked.
-4. Who decides promotion for each bin set (EnCom: the 41 bins; Torben's 623).
-5. A pore size that does not fit two digits unambiguously (a 1.0 um filter
-   would collide with `F10`).
-6. Scheduling `run_all.sh` for these areas on niya and the dipa-to-niya sync.
-7. Still to obtain: contigs of the three FW106 2017 co-assemblies; Lauren's
-   bin sets for the 2019 samples; whether GW271 was assembled.
+- A MAG made by merging several bins (several Bin inputs to one Refine Bin).
+- A MAG whose source bin is not held.
+- Refining an existing MAG again (a new MAG number, or a new version).
+- A co-assembly across samples that is not an enrichment campaign.
+- A filter size with no code yet.

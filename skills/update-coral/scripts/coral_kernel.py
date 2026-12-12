@@ -1,14 +1,27 @@
-"""Run code in a fresh kernel on the CORAL JupyterHub, then shut the kernel down."""
-import json, sys, uuid, urllib.request
+"""READ-ONLY probes: run a script in a throwaway kernel on the CORAL JupyterHub, print its output, shut the kernel down.
+
+usage: coral_kernel.py <script.py>
+
+Nothing run through this script is recorded in the record notebook, so it must never be used to change CORAL
+(no toolx upload/update calls, no AQL UPDATE/INSERT/REMOVE/REPLACE, no file writes). The script refuses code that
+contains those words. Changes go through run_import.py or run_long.py, which record what they do.
+In the probe script, import `DataProvider` and `toolx` before `coral.services`.
+"""
+import json, os, re, sys, uuid, urllib.request
 import websocket
-tok = [l.split("=", 1)[1].strip().strip('"').strip("'") for l in open("/scratch/jmc/BERDL-ENIGMA-CORAL/.env") if l.startswith("CORAL_JUPYTERHUB_TOKEN=")][0]
-H = {"Authorization": f"token {tok}", "Content-Type": "application/json"}
-B = "https://coral-enigma.lbl.gov/jupyterhub/user/jmc/api"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hubconf
+tok = hubconf.token()
+H = hubconf.headers()
+B = hubconf.API
 def req(method, path, body=None):
     r = urllib.request.Request(B + path, method=method, headers=H, data=json.dumps(body).encode() if body is not None else None)
     with urllib.request.urlopen(r, timeout=60) as resp:
         t = resp.read(); return json.loads(t) if t else None
 code = open(sys.argv[1]).read()
+_bad = re.findall(r"toolx\.(?:upload|update|delete|remove)\w*|\b(?:UPDATE|INSERT|REMOVE|REPLACE|UPSERT)\b|\.write\(|os\.remove|shutil\.", code)
+if _bad:
+    raise SystemExit(f"refusing to run: this looks like a change, not a probe ({sorted(set(_bad))}). Use run_import.py or run_long.py so it is recorded.")
 sess = req("POST", "/sessions", {"path": "claude_remote_probe.ipynb", "name": "claude_remote_probe.ipynb", "type": "notebook", "kernel": {"name": "python3"}})
 k = sess["kernel"]
 try:

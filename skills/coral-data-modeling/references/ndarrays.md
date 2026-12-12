@@ -1,10 +1,7 @@
-# CORAL Generic Ndarray Model
+# Designing a Brick
 
-## Minimal shape
-
-A CORAL generic ndarray normally contains `name`, `description`, `data_type`,
-`array_context`, `dim_context`, typed dimension variables, and measured array
-values. Dimensions must match the actual array shape.
+The JSON format, field by field, with an annotated example and the validator
+commands, is in `brick-format.md`. This file is about what to put in it.
 
 ## Value typing
 
@@ -90,6 +87,7 @@ than overloading `description` or `comment`.
 - Failing to mirror `object_ref` values.
 - Filling ID fields with unregistered source strings.
 - Reusing stale `.check` files.
+- Writing a fake value (`none`, `NA`, 0) where the value is missing.
 - Using BERDL/CDM aliases as CORAL static-import headers. Static TSVs require
   the typedef's literal `field_name`; these names may differ from generated
   database columns and from intuitive names.
@@ -100,45 +98,47 @@ than overloading `description` or `comment`.
 
 ## Validation
 
-Run `gov.lbl.enigma.app.CheckGeneric` after generation and overwrite `.check`
-files after any JSON or filename change. For heterogeneous arrays, separately
-verify that the exported shape begins with the number of measured variables.
-Independently validate static TSVs against the current typedef as described in
-`static-imports.md`.
+Run `scripts/check_generic.sh` on every brick after generation and after any
+change to the JSON or its file name (it overwrites the `.check` file). For a
+brick with `V` data variables and dimension sizes `D1...Dn`, also verify after
+loading that CORAL exports the shape `[V, D1, ..., Dn]`. Validate static TSVs
+against the current typedef as described in `static-objects.md`.
 
-## Design rules from reviews
+## Design rules
 
-These were set by the user while reviewing packages; apply them when choosing
-a brick's shape.
+Apply these when choosing a brick's shape and contents. Rules that are
+specific to ENIGMA field data are in `domains/enigma.md`.
 
-- **No Sample objects when nothing was collected.** Instrument-only data
-  (sondes, weather stations, borescope, probe profiles) hang off a Location
-  with port, depth and date-time; do not mint samples for them.
-- **Physical join keys.** Related bricks share Location, port, depth and
-  date-time. Never join on free text such as `description`. A source file name
-  may be kept as `comment; category = source file` for provenance only.
-- **Depths are below ground surface**, with both reference ends stated
-  (`top`, `bottom`). Keep a casing height in the brick only when CORAL has no
-  other record of it.
-- **Drop derivable columns** (a second depth reference, ratios of stored
-  values, selectivity indices, elevations derivable from another brick).
-- **Per-row metadata stays a dimension variable** (weather, samplers that vary
-  by field day); only true constants move to array context.
+- **Context is short.** Every context term and value becomes part of the
+  Lakehouse column name. Use a word or two (`comment; category = deployment`,
+  `measurement = concentration`). Explanations, caveats and provenance go in
+  brick-level comments or in the protocol of the producing process.
+- **Method lives in the protocol.** Put the full method in a Protocol attached
+  to the producing process. A variable's `method` context records only what
+  distinguishes two variables in the same brick; omit it when the protocol was
+  followed as stated. Take method details from the lab's own documentation for
+  that dataset, not from an earlier brick or an unrelated protocol.
+- **Physical join keys.** Related bricks share object links, ontology terms,
+  position and date-time. Never join on free text such as `description`. A
+  source file name may be kept as `comment; category = source file` for
+  provenance only.
+- **Drop derivable columns** (a second reference for the same depth, ratios of
+  stored values, indices computed from stored values).
+- **Per-row metadata stays a dimension variable**; only true constants move to
+  array context.
 - **Rows identified by a combination** get each part as its own dimension
-  variable (strain plus replicate series when a source lists an isolate twice).
+  variable (strain plus replicate series when a source lists an item twice).
 - **Treatments and conditions:** a plain condition dimension with a name, and
   dose or pH where the source states them, is preferred to minting Condition
-  records for a handful of treatments. Existing high-throughput growth bricks
-  link media to Condition records; follow the existing pattern within a family.
-- **Chemicals are terms.** Every compound is a `molecule from list` term
-  (ChEBI, or a COMO "molecules not in ChEBI" term), on every brick that
-  mentions it, so bricks join on it.
-- **Null means not available.** Below or above a measurable range: null value,
-  `below` or `above` flag, and the limit in its own variable when the source
-  prints one. Zero is not a substitute for "below detection".
-- **Derived values keep their source.** Do not recompute published values
-  (IC50s, statistics) from raw data; store what was published and link the raw
-  bricks through a process.
+  records for a handful of treatments. Follow the existing pattern within an
+  existing family of bricks.
+- **Chemicals are terms** on every brick that mentions them, so bricks join.
+- **Null means not available.** Use JSON `null`, never a fake term such as
+  `none`. Below or above a measurable range: null value, a `below` or `above`
+  flag, and the limit in its own variable when the source prints one. Zero is
+  not a substitute for "below detection".
+- **Derived values keep their source.** Do not recompute published values from
+  raw data; store what was published and link the raw bricks through a process.
 - **Dates:** a run date, an upload date and a publication date are different
   things. Store the one the source gives and say which it is.
 - **Timestamps** carry their UTC offset; state the clock's basis when the
@@ -147,7 +147,6 @@ a brick's shape.
   a header, shifted columns, a label that is not a group heading) are resolved
   on evidence and recorded in the brick's comments.
 - **One brick per plate or per instrument file** is acceptable for a family
-  that is already modelled that way; name the bricks systematically
-  (`<date>_<strain>_<source>_<id>`), with lower-case or title-case components.
+  already modelled that way; name the bricks systematically.
 - **Reuse an existing family's exporter** when adding more of the same kind of
-  data, so the new bricks have the same structure as the old.
+  data.

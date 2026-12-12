@@ -55,6 +55,61 @@ whose label is `Term name <CURIE>` with any qualifier
 `enigma.coral`. Lifecycle columns (`withdrawn_date`,
 `superceded_by_ddt_ndarray_id`) are present even when empty.
 
+### `sys_typedef` (static tables)
+
+`type_name`, `field_name`, `berdl_column_name`, `scalar_type`, `is_required`,
+`is_pk`, `is_upk`, `fk`, `constraint`, `comment`, `units_sys_oterm_id`,
+`units_sys_oterm_name`, `type_sys_oterm_id`, `type_sys_oterm_name`. One row per
+column of each `sdt_` table; `fk` is `table.column`.
+
+## Worked example
+
+Soil temperature at two depths, logged hourly at several sites.
+
+Data table `ddt_soil_temperature` (long form):
+
+| sdt_location_name | time_datetime | depth_centimeter | temperature_degree_celsius |
+| --- | --- | --- | --- |
+| SITE-A | 2027-06-01T00:00:00-06:00 | 5 | 11.2 |
+| SITE-A | 2027-06-01T00:00:00-06:00 | 20 | 9.8 |
+
+`sys_ddt_typedef` rows (abridged; real rows carry term identifiers and labels
+taken from the ontology release in use):
+
+| berdl_column_name | berdl_column_data_type | scalar_type | foreign_key | unit | dimension_number | dimension term | variable_number | variable term |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| sdt_location_name | dimension_variable | object_ref | sdt_location.sdt_location_name | | 1 | Location | 1 | Identifier |
+| time_datetime | dimension_variable | string | | | 2 | Time | 1 | DateTime |
+| depth_centimeter | dimension_variable | float | | centimeter | 3 | Depth | 1 | Depth |
+| temperature_degree_celsius | variable | float | | degree Celsius | | | 1 | Temperature |
+
+`ddt_ndarray` row: identifier and name `ddt_soil_temperature`; type term for
+the kind of data; shape `[sites, hours, 2]`; dimension types
+`["Location", "Time", "Depth"]` with their identifiers; dimension-variable
+types nested per dimension; variable types `["Temperature"]`; metadata such as
+`[["Instrument <BERVO:...>", "thermistor string"], ["Link <BERVO:...>", "doi:..."]]`.
+
+Had the logger been the same at every site, "instrument" would be a metadata
+pair as shown, not a column. Had each row carried a replicate number, it would
+be a fourth dimension column.
+
+## Checks before publishing
+
+- Every data column has exactly one `sys_ddt_typedef` row, and every row
+  names an existing column.
+- Every term identifier and label matches the `sys_oterm` snapshot shipped
+  with the package; every numeric column has a unit term.
+- Every combination of term and qualifiers is unique within a table.
+- The dimension columns together identify a row (no duplicate keys, or the
+  duplicates are counted and explained).
+- Every foreign-key value resolves to a row of its static table.
+- No column is constant on every row, entirely empty, or holds a sentinel.
+- Row counts and a sample of values match the source.
+- After loading: comments read back equal the generated ones.
+
+The BERVO and UO files used are those of the project's ontology checkout at
+the release it pins; record that release in the package.
+
 ## Describing a column
 
 - **One primary term** for the quantity, in `variable_oterm_id`, with its

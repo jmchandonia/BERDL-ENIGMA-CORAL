@@ -1,0 +1,50 @@
+# Metagenome Modelling: Status (as of 2026-12-11)
+
+The convention is `skills/coral-data-modeling/references/domains/metagenomes.md`
+(linked as `docs/metagenome_naming_convention.md`). This file is project state:
+what has been decided for specific data, how existing objects map onto the
+convention, and what is open. Nothing has been renamed, moved or registered yet.
+
+## Decisions about specific data
+
+- **`T_water` is excluded entirely.** It was a co-assembly of all water samples
+  that proved too contaminated. Its assemblies, bins and derived genomes
+  (CORAL has `T_water_bin_312_finished`) are not registered, moved or named.
+- KBase bins: Dylan Chivian's "HQ" bins are MAGs; "MQ" bins are not.
+- Whole-assembly gene calls (Torben Nielsen's Prodigal calls, KBase
+  AnnotatedMetagenomeAssembly objects) are kept as files only.
+- CheckM and GTDB-Tk are rerun on all bins as for genomes; originators'
+  results are kept.
+
+## Existing data under the convention
+
+| Today | Under the convention |
+| --- | --- |
+| Torben Nielsen's `FW106.contigs` (2019; 0.2 um fraction of FW106-06-09-14) | `FW106-06-09-14-F02.a1` |
+| His bin `FW106_bin_11` (MetaBAT2, contigs >= 2,500 bp) | `FW106-06-09-14-F02.a1.bset1.bin11` |
+| Lauren Lui's re-binning of the same contigs (>= 1,000 bp), `bin.11` | `FW106-06-09-14-F02.a1.bset2.bin11` |
+| `FW106-02`, `FW106-10`; `FW301-02`, `FW301-10` | `FW106-061015-F02.a1`, `FW106-061015-F10.a1`; `FW301-061015-F02.a1`, `FW301-061015-F10.a1` |
+| `AA_WF_D-U` (FW106 2017, Arkin-lab sample, 0.2 um) | `FW106-04-05-17-2-F02.a1`; Dylan Chivian's KBase assembly of the same reads `.a2` |
+| `AA_WF_A-C-Q`, `AA_WF_B-O` (FW106 2017, Fields-lab sample, 0.2 and 0.1 um) | `FW106-04-05-17-11-F02.a1`, `FW106-04-05-17-11-F01.a1` |
+| `AA_WF_G-H-W`, `AA_WF_E-F-T` (FW115-24 2017) | `FW115-24-04-05-17-2-F02.a1`, `FW115-24-04-05-17-11-F02.a1` |
+| `HL1M-N`, `HL1H` (EB271 sediment, June 2018 test run) | `EB271-02-03.a<n>`, `EB271-03-01.a<n>` |
+| Finished genome `FW602_bin_15_finished` (sequence matches the bin now called `FW602_bin_55`) | MAG `FW602-26-06-10-14-F02.mag1`, genome `.mag1.1` |
+| EnCom M6: NLDM, SGW and combined Flye assemblies; 41 anvi'o bins | `SSOM6SED-NLDM.a1`, `SSOM6SED-SGW.a1`, `SSOM6SED.a1` (made from the other two); `SSOM6SED.a1.bset1.bin1` ... `bin41`; no MAGs until someone promotes bins |
+
+The fraction of each single-fraction sample above is taken from CORAL's
+community names and must be confirmed per sample before anything is renamed.
+
+## Open points
+
+1. Whether existing CORAL names are corrected in place, and where the old
+   names are recorded.
+2. The new "Promote Bin" process term.
+3. The 134 Arkin-lab metagenome read sets in CORAL have no producing process
+   and their 2017 water filters have no Community records; both are needed
+   before assemblies can be linked.
+4. Who decides promotion for each bin set (EnCom: the 41 bins; Torben's 623).
+5. A pore size that does not fit two digits unambiguously (a 1.0 um filter
+   would collide with `F10`).
+6. Scheduling `run_all.sh` for these areas on niya and the dipa-to-niya sync.
+7. Still to obtain: contigs of the three FW106 2017 co-assemblies; Lauren's
+   bin sets for the 2019 samples; whether GW271 was assembled.

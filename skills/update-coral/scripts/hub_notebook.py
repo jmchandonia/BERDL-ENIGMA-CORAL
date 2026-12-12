@@ -1,9 +1,14 @@
-"""Append cells to the Claude record notebook on the CORAL hub (creates it if absent)."""
-import json, re, urllib.request, urllib.error
-NB = "upload_new_data_claude.ipynb"
-tok = [l.split("=", 1)[1].strip().strip('"').strip("'") for l in open("/scratch/jmc/BERDL-ENIGMA-CORAL/.env") if l.startswith("CORAL_JUPYTERHUB_TOKEN=")][0]
-H = {"Authorization": f"token {tok}", "Content-Type": "application/json"}
-B = "https://coral-enigma.lbl.gov/jupyterhub/user/jmc/api/contents/"
+"""Append cells to the record notebook on the CORAL hub (creates it if absent).
+
+The notebook is read, extended and written back whole, immediately. Do not have it open for editing in a browser
+while a run is recording, or one side's changes will be lost.
+"""
+import json, os, re, sys, urllib.request, urllib.error
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hubconf
+NB = hubconf.NOTEBOOK
+H = hubconf.headers()
+B = hubconf.API + "/contents/"
 
 def _req(method, body=None):
     r = urllib.request.Request(B + NB, method=method, headers=H, data=json.dumps(body).encode() if body is not None else None)

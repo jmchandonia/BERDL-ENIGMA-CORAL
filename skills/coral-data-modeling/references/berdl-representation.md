@@ -19,6 +19,42 @@ package is presented. The mechanics of producing the tables belong to the
 Withdrawn or superseded bricks stay in `ddt_ndarray` with their lifecycle
 fields but have no data table.
 
+## From an N-dimensional brick to a table
+
+A brick table is the brick in long form. These rules define the table a brick
+must become; a project without CORAL builds the same table directly.
+
+- **One row per cell**: one row for each combination of positions along all
+  dimensions. A brick of shape [209, 52, 3, 3] has up to 209 x 52 x 3 x 3 rows.
+  The shape itself is recorded in `ddt_ndarray`, not in the table.
+- **Every dimension variable is a column**, repeated on each row that shares
+  that position along its dimension.
+- **Every data variable is a column.** A brick with several data variables has
+  several value columns on the same rows.
+- **The dimension-variable columns together identify a row.** Model the
+  dimensions so that they do: if two positions along a dimension have identical
+  values for all of its variables, the rows cannot be told apart (add the
+  distinguishing variable, such as a replicate series).
+- **Missing values keep their row.** A cell with no value is a row whose value
+  column is null, so `value IS NULL` means "not measured" and the table keeps
+  the brick's shape. (CORAL's own export omits null cells; the converter writes
+  them back.)
+- **One exception: replicates that were never run.** When a brick has a
+  `replicate series` dimension and a combination of another dimension's
+  position with a replicate has no value in any cell, that replicate was not
+  performed and no row is written. Count tables carry rows only for replicates
+  that exist.
+- **Row order carries no meaning.** Anything that orders the data (time,
+  depth, replicate) must be a dimension variable.
+- **Column numbering** in `sys_ddt_typedef` follows the brick: the dimension
+  number, and the variable number within the dimension; data variables are
+  numbered separately.
+- **Types**: numbers become `DOUBLE` or `BIGINT`; text, links and term
+  identifiers `STRING`; a text variable whose values look boolean stays text.
+
+Check after a sync that the row count is the product of the dimension sizes
+(less any unperformed replicates) and that a sample of cells matches the brick.
+
 ## Which things are columns
 
 - **Columns come only from dimension variables and data variables.**
@@ -30,21 +66,33 @@ fields but have no data table.
   whole brick, are recorded on the producing process, and stay in
   `ddt_ndarray_metadata`. (They are columns only if a brick really has them as
   a dimension variable or variable.)
-- **Comments never become columns** or parts of column names.
+- **Array-level comments are not columns.** They stay in
+  `ddt_ndarray_metadata`. A `comment` (or `description`) used as a dimension
+  variable or data variable is a column like any other, so keep its category
+  to a word or two.
 
 ## Column names
 
-A brick column name is generated from the contexton, in this order: primary
-microtype, then each context microtype followed by its value, then the unit.
-For example `concentration` + `molecule from list` = dioxygen +
-`physiochemical state` = dissolved + milligram per liter gives
-`concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter`.
-Object links are named for the target table's key (`sdt_strain_name`).
+A brick column name is generated from the contexton: primary microtype, then
+each context microtype followed by its value, then the unit, lower case with
+underscores. A **dimension variable is prefixed with its dimension type**
+unless it is a link; a data variable has no prefix.
+
+| Contexton | Column |
+| --- | --- |
+| data variable `concentration`; `molecule from list` = dioxygen; `physiochemical state` = dissolved; milligram per liter | `concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter` |
+| dimension `molecule`, variable `molecular weight`, dalton | `molecule_molecular_weight_dalton` |
+| dimension `environmental sample location`, variable `depth`; top = ground surface; bottom = borescope; foot | `environmental_sample_location_depth_top_ground_surface_bottom_borescope_foot` |
+| link to a Sample | `sdt_sample_name` |
+| link to an ontology term, `molecule from list` | two columns: `molecule_from_list_sys_oterm_id`, `molecule_from_list_sys_oterm_name` |
+
+The dimension type is therefore part of every dimension column's name: choose
+a short, specific dimension type too.
 
 There is **no hard length limit**. The aim is the shortest name that still
 tells two columns of the same table apart and says what the value is. These
-rules were reviewed with the user on 2026-12-11; when either of us finds a
-case they do not cover, discuss it and then add the rule here. Whether
+rules were reviewed with the user on 2026-12-11. A case they do not cover is
+discussed with the user first and then added here. Whether
 a part belongs in the name is decided at modelling time, by what goes into the
 contexton:
 
@@ -84,9 +132,9 @@ rules do not apply to it.
 **Prefer**
 
 - a short, specific microtype name over a long generic one plus qualifiers,
-  including when proposing new terms (for example "GeoChip gene category");
-- the label that names the actual source over a vaguer one ("source OTU
-  label", not "lab label");
+  including when proposing new terms;
+- as a category value, the words that name the actual source over vaguer
+  ones (`category = source OTU label`, not `lab label`);
 - a name microtype that says what kind of name it is ("gene name", not
   "gene"), and a link microtype only when the value really is a foreign key
   (something called "probe ID" must resolve to an object);
@@ -107,7 +155,7 @@ confirmed when the sync runs, so say so when presenting them.
 - Join on object names, ontology term identifiers, and physical coordinates
   (location, port, depth, date-time). Never on free text.
 - Two bricks about the same things must use the same microtypes and the same
-  value sets for those things, so their columns join. Example: the IC50 brick
+  value sets for those things, so their columns join. Example: a brick of fitted IC50 values
   and the growth-curve bricks carry the same `molecule from list` terms.
 - A foreign key's declared target type must be right in CORAL. A wrong target
   is fixed with a corrected brick in CORAL, never by adjusting the importer.
@@ -178,7 +226,7 @@ Rules:
 Anything that would add, remove or rename a Lakehouse table or column, or
 change a comment or header in bulk, is written up first (what changes, how
 many tables, why, how to roll back) and needs the user's approval before the
-sync. Obsolete brick tables are dropped on every sync (standing instruction).
+sync. Tables of bricks that CORAL marks withdrawn or superseded are dropped at each sync: the sync lists them for review and the drop is applied with its explicit flag, which the user has asked to be used on every sync.
 
 ## Tables outside `enigma.coral`
 

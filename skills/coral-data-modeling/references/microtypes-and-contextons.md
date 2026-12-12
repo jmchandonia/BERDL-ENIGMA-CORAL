@@ -48,7 +48,7 @@ These are the recurring building blocks. Prefer them to inventing new ones.
 | `physiochemical state` | dissolved, total, in soil ... | `concentration`; state = dissolved |
 | `top` / `bottom` | the two reference ends of a depth or height | `depth`; top = ground surface; bottom = borescope |
 | `instrument`, `temperature`, `replicate series` | conditions of a measurement | specific conductivity; temperature = 20 degree Celsius |
-| `statistic` | on a *flag or limit* that belongs to a statistic | `above`; measurement = IC50; statistic = confidence interval bound; position = upper |
+| `statistic` | on a *flag or limit* that belongs to a statistic | `above`; measurement = half maximal inhibitory concentration; statistic = confidence interval bound; position = upper |
 | `above` / `below` | boolean flags for censored values, with `relative` saying relative to what | below; relative = detection limit |
 
 Order context from the most essential qualifier to the least. Context that is
@@ -63,26 +63,20 @@ each part is something a person would search for separately.
 Propose a new term (see `ontology-terms.md`) when:
 
 - the concept is a named quantity in its own right that people search for by
-  name (IC50; relative growth; flow rate; cation exchange capacity);
+  name (half maximal inhibitory concentration, known as IC50; relative growth;
+  flow rate; cation exchange capacity);
 - composition needs a term stretched beyond its definition (using a spatial
   "upper" for a statistical bound with nothing else to anchor it);
 - the same composition would recur in many bricks and a single term makes the
   Lakehouse column name shorter and clearer;
 - a value set is needed that no ontology offers (a soil behaviour class, a
-  GeoChip gene category, a compound absent from ChEBI).
+  functional gene category, a compound absent from ChEBI).
 
 Do not add a term for something that is only a combination of existing ones
 with no name of its own, and do not overload `comment` or `description` to
 carry structured meaning.
 
-Worked decisions (2026-12): "growth relative to control" could be composed as
-`ratio`; measurement = optical density; relative = control. The user chose a
-new term `relative growth` under "growth parameter" because it is a standard
-named quantity reused across papers. "Confidence interval bound" was added in
-preference to `IC50`; position = lower; confidence = 0.95, because the bound is
-a statistic and statistics are primary. The yes/no "growth inhibition" call got
-its own boolean term because the existing boolean `growth` means something
-else (an inhibited culture usually still grows).
+Worked decisions for ENIGMA are recorded in `domains/enigma.md`.
 
 ## Values
 

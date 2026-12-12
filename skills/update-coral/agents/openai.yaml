@@ -1,0 +1,3 @@
+display_name: Update CORAL
+short_description: Load an approved import package into the live CORAL instance and verify it.
+default_prompt: Load a reviewed and explicitly approved CORAL import package through the CORAL JupyterHub, recording every action, stopping at the first failure, and verifying the result. Never change CORAL without the user approving this specific change.
