@@ -3350,3 +3350,15 @@ are not wanted. Checked `AA-S-9-T` (reads on ipa, absent from the library mappin
 lists it as `ET163`, an isolate of Kelly Wetmore's that shared the lane, so it is not ENIGMA metagenome data;
 noted in the inventory (section 7c-2). Remaining candidates for Lauren, pending a check of the KBase narratives:
 contigs of the three FW106 2017 co-assemblies, and her bin sets for the 2019 samples other than FW106.
+
+## 2026-12-11 KBase checked for the metagenome items before asking Lauren Lui
+
+Listed sequence objects in all 284 KBase workspaces the user can reach (47,049 objects; scratchpad `mg2/`), and
+searched by name. Results: (1) no KBase assembly of the FW106 2017-04-05 Fields-lab reads (Lauren's `AA_WF_A-C-Q`,
+`AA_WF_B-O`); narrative 106666 assembled only the Arkin-lab 0.2 um reads (her `AA_WF_D-U` reads, a different
+assembly, as found before). (2) Lauren's FW115-24 assemblies `AA_WF_E-F-T` and `AA_WF_G-H-W` are in narrative
+54707 with 92 and 105 bins, so nothing is needed for them. (3) No KBase bin sets or whole assemblies for Torben
+Nielsen's DP16D, FW021, FW104, FW215, FW300, FW301, FW301-02, FW301-10, FW303, FW305, FW602, GW199, GW715, GW928;
+narrative 90581 (Tian et al. 2020) holds trimmed reads for eleven of those samples, 154 GenBank MAGs and 14
+strain-resolved genomes from `FW106-02`/`FW106-10` bins. Lauren's archive README lists only the six FW106
+assemblies, so there is no evidence she re-binned the others.
