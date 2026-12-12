@@ -16,7 +16,9 @@ Present a package so that the review is quick and nothing is hidden.
    corrections made, things that could not be determined.
 6. **What was left out** and why.
 7. **Open choices**, each with a recommendation.
-8. What loading would do, step by step, and the question.
+8. What loading would do, in a few lines (ontology terms to install, then
+   static records, bricks, processes: `packages.md`, "Load order and calls"),
+   and the question.
 
 ## For each brick structure
 

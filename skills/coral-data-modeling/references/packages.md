@@ -76,6 +76,39 @@ use `coral_build_lib.py`. To add more data to an existing family of bricks
 (for example the high-throughput growth plates), reuse that family's exporter
 so the new bricks have the same structure.
 
+## Load order and calls
+
+`import_to_coral.py` lists, in this order unless a dependency forces another:
+
+```python
+toolx.update_core('Protocol_<what>_<date>.tsv', 'Protocol')    # static records, in dependency order
+toolx.upload_brick('<brick>.json')                             # bricks
+toolx.upload_process('<Process type name>', 'process_<type>_<what>_<date>.tsv')   # processes
+```
+
+File names are bare: the loader reads them from the hub's import directory.
+`files_to_import.txt` is written in the same order (static, bricks,
+processes). A review states this order in two or three lines; the loading
+procedure itself is `update-coral`.
+
+## Library behaviour worth knowing
+
+- `Package(dir, ont)` replaces a directory left by a build that failed before
+  `finish()`; it refuses to overwrite a finished package.
+- `write_static` checks the header and required values against the typedef.
+  Name the file `<Type>_<what>_<date>.tsv`; the type is read from the name.
+- `coral_names("Strain")` returns the unique names of a static type in the
+  newest CORAL export, and `coral_names("ddt_ndarray")` the brick names. Use
+  them to fail the build on a link that does not resolve or a new name that
+  already exists. The export is as old as the last sync; say so in the README.
+- Settings (`CORAL_ONTOLOGIES`, `CORAL_TYPEDEF`, optional `CORAL_EXPORT`) are
+  read from the environment, else from the `.env` of the repository the skill
+  lives in. Nothing needs to be sourced.
+- A draft built outside the repository: import the library by its absolute
+  path (`sys.path.insert(0, "<repository>/skills/coral-data-modeling/scripts")`).
+- `stage_ontologies.sh` copies about 250 MB (ChEBI is needed by the
+  validator); it leaves out NCBI Taxonomy and GO unless `STAGE_ALL=1`.
+
 ## Environment
 
 - Python: any Python 3.10+ with `openpyxl` for spreadsheets. In this project:

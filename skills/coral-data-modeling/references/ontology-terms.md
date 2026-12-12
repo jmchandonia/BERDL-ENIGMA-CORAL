@@ -21,8 +21,15 @@ Every term written into a package is looked up, not remembered.
   dimension variable or a property (context); the lookup prints "usable as".
   A statistic or any variable in a multi-variable brick must be usable as a
   dimension variable.
-- **Check the units.** A numeric term lists its permitted units or a unit
-  class; the unit must be one of them or a child of the class.
+- **Check the units.** The lookup prints `units:` (units the term accepts)
+  and `unit class (children only):` (a class whose listed children are
+  accepted; the class itself is rejected). Unit names come from
+  `unit_standalone.obo`, the file the validator reads; `unit.obo` and `uo.obo`
+  can name the same identifier differently.
+- **List a small ontology** when a search word is a guess:
+  `find_term.py --list data_type_ontology` (brick data types),
+  `--list process_ontology` (process types), `--list enigma_specific_ontology`
+  (campaigns, labs, people).
 - **Value sets.** A term whose scalar type is an ontology term takes values
   from the branch named in its `ORef:` xref (`find_term.py --children`).
 - **Data type** of a brick: a term from the data type ontology
@@ -109,3 +116,58 @@ updates back into COMO and to move CORAL to the released COMO ontology in
 place of the internal `ME:` one. When adding a term to either vocabulary,
 check whether the other already has it, use the same name and definition, and
 note the counterpart, so the eventual merge is mechanical.
+
+## Writing the term into the files
+
+A proposal is a pair of edited copies (`.obo` and `.txt`) in an
+`ontology_update_<date>_<topic>/` directory beside the packages: `baseline/`
+(the installed files, to detect drift), `production/` (the files to install)
+and a README. Never edit the installed files.
+
+`.obo` stanza, placed before the first `[Typedef]`:
+
+```
+[Term]
+id: ME:0000529
+name: relative growth
+namespace: measure.ontology
+property_value: data_type "float" xsd:string
+property_value: is_microtype "true" xsd:boolean
+property_value: is_valid_data_variable "true" xsd:boolean
+property_value: is_valid_dimension "true" xsd:boolean
+property_value: is_valid_dimension_variable "true" xsd:boolean
+property_value: is_valid_property "true" xsd:boolean
+property_value: valid_units_parent "UO:0000190" xsd:string
+def: "Growth of a culture under a test condition, expressed relative to ..." []
+synonym: "growth relative to control" EXACT []
+is_a: ME:0000078 ! growth parameter
+```
+
+- `data_type`: `float`, `int`, `string`, `boolean`, `oterm_ref` or
+  `object_ref`.
+- Include only the `is_valid_...` lines that are true.
+- `valid_units` lists accepted units; `valid_units_parent` a class whose
+  children are accepted. Omit both for a term without units.
+- A value set: `xref: ORef:<CURIE of the branch>`. A link to a static object:
+  `xref: Ref:<type term>.<Type>.<field>`.
+
+`.txt` outline line, indented two spaces under its parent:
+
+```
+      *relative growth (float, ratio)
+        alias: growth relative to control
+```
+
+| Marker | Meaning |
+| --- | --- |
+| `*` before the name | usable as a dimension and a dimension variable |
+| `*-` | dimension variable only |
+| `+` before the name | microtype usable as a property (context) |
+| `-` before all other markers | hidden |
+| name ending in `:` | its own children are its value set |
+| `(type, unit)` | scalar type, then a unit or unit class by name; a class means "its children" |
+| `+` before a unit class | the class itself is accepted as well as its children |
+| `alias:` line below | synonym |
+
+After editing, confirm the new stanza with `find_term.py --ontologies
+<production directory>` and validate the bricks against a staged copy.

@@ -88,6 +88,7 @@ must be rechecked if the schema changes:
 | `Genome` | `name`, `strain`, `n_contigs`, `n_features`, `link` | `name`, `n_contigs`, `n_features`, `link` |
 | `Gene` | `gene_id`, `genome`, `aliases`, `contig_number`, `strand`, `start`, `stop`, `function` | `gene_id`, `genome`, `contig_number`, `strand`, `start`, `stop` |
 | `Condition` | `name` | `name` |
+| `Protocol` | `name`, `description`, `link` | `name` |
 | `TnSeq_Library` | `name`, `genome`, `primers_model`, `n_mapped_reads`, `n_barcodes`, `n_usable_barcodes`, `n_insertion_locations`, `hit_rate_essential`, `hit_rate_other` | `name`, `genome`, `primers_model` |
 
 The consequential distinctions are:

@@ -17,6 +17,8 @@
 #                       opencsv 4.3.2, commons-lang3 3.4 (default: those versions under ~/.m2/repository)
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ENVF="$(cd "$(dirname "$0")/../../.." && pwd)/.env"
+if [ -z "${CORAL_ONTOLOGIES:-}" ] && [ -f "$ENVF" ]; then CORAL_ONTOLOGIES="$(sed -n 's/^CORAL_ONTOLOGIES=//p' "$ENVF" | tr -d "\"'" | head -1)"; fi
 ONT="${CORAL_ONTOLOGIES:-/home/coral/prod/data_import/ontologies}"
 if [ "${1:-}" = "--ontologies" ]; then ONT="$2"; shift 2; fi
 [ $# -ge 1 ] || { sed -n 2,18p "$0"; exit 2; }

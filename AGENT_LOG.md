@@ -3309,3 +3309,26 @@ Fixed (commit 3f82ce9):
 Not verified: whether re-running `upload_brick` or `upload_process` duplicates (the skill tells the agent to
 assume so); `sync_prep.sh` from its new location. A cold-start trial of the modelling skill by a fresh agent was
 started on Kothari 2019 Tables S1-S3 (scratchpad only, nothing loaded).
+
+## 2026-12-11 cold-start trial of coral-data-modeling, and fixes from it
+
+A fresh agent, given only the skill, built a draft package from Kothari et al. 2019 (mSystems, Tables S1-S3:
+mercury resistance of isolates) in the scratchpad. Nothing was loaded or written to the repository. It produced
+three bricks that passed the validator on the second run and a list of 32 problems with the skill
+(scratchpad `skill_trial/SKILL_FEEDBACK.md`; the draft itself is not a reviewed package and is not kept).
+
+Fixed from that list:
+- `find_term.py`: separates accepted units from a unit class whose children are accepted (the one validator
+  failure in the trial); unit names from the file the validator reads; `--list <ontology>`; higher hit cap.
+- `coral_build_lib.py`: a failed build no longer blocks the rerun (finished packages stay protected);
+  `write_static` checks headers and required values against the typedef; `coral_names()` reads object and brick
+  names from the newest export; `files_to_import.txt` in load order; settings read from the repository `.env`.
+- `stage_ontologies.sh`: leaves out NCBI Taxonomy and GO (691 MB down to 250 MB), copies the `.txt` outlines.
+- References: term stanza template and outline marker table (read from `txt2ont3.pl`); load order and the static
+  `toolx.update_core` call; what to do with source names that are not in CORAL and with unresolvable source
+  defects (hold out, list, ask); Protocol headers; one copy of the multi-variable marker.
+
+Left for the user, because they are modelling rules: unit for a ratio to control; dose series and where a constant
+compound goes; raw versus published derived values; yes/no calls; non-ENIGMA organisms and controls; when the
+generic `Assay` process is right; data-type choice; campaign choice; lab versus person; year in a brick name;
+units for pure numbers; whether a normalised series keeps its control point.

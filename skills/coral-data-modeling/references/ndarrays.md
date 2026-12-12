@@ -24,25 +24,9 @@ scales when an appropriate UO term exists.
 ## Context and dimensions
 
 - Keep array-wide constants in `array_context`.
-- When `typed_values` contains more than one measured variable, mark the array
-  as heterogeneous with exactly one array-context scalar property:
-
-  ```json
-  {
-    "value_type": {
-      "term_name": "data variables type",
-      "oterm_ref": "ME:0000293",
-      "oterm_name": "data variables type"
-    },
-    "value": {
-      "scalar_type": "oterm_ref",
-      "oterm_ref": "<the ndarray data_type CURIE>"
-    }
-  }
-  ```
-
-  CORAL uses this marker to add the leading data-variable axis during CSV
-  export. Its value must match the top-level `data_type.oterm_ref`.
+- When `typed_values` contains more than one measured variable, the array
+  context carries the `data variables type` marker, exactly once
+  (`brick-format.md`, "Several data variables"; the builder library adds it).
 - For single-location time series, keep location at array level.
 - For shared depth, store depth once at array level. For mixed depths, describe
   the channel/screen distinction without inventing an ambiguous bare depth.
@@ -93,7 +77,7 @@ than overloading `description` or `comment`.
   database columns and from intuitive names.
 - Treating the auto-assigned primary-key `id` as a value that must be staged.
 - Omitting `data variables type <ME:0000293>` from a multi-variable ndarray.
-  `CheckGeneric` can still pass, but CORAL may export only the declared
+  The validator can still pass, but CORAL may export only the declared
   dimensions and collapse or lose values from the implicit variable axis.
 
 ## Validation

@@ -99,3 +99,20 @@ The mechanics are in the `update-coral` skill.
   component, a folder and a process, not an object type).
 - A campaign, lab or person term is added to the ontology when its data
   arrive, not in advance.
+
+## Names in the source that are not in CORAL
+
+Never create an object, or link to a near match, to make a row fit.
+
+1. Look for the same object under another name: case and separators
+   (`FW305_37` / `FW305-37`), the source's own identifier columns (accession
+   numbers, earlier names), and the isolate spreadsheet for strains.
+2. If it is still unmatched, **hold those rows out of the draft**, list them
+   in the README and the review with everything the source says about them,
+   and ask. State how many of the source's rows the draft therefore holds.
+3. Adding the object (a new Strain, Sample ...) is a separate decision for the
+   user, and usually belongs to the recipe for that object type.
+
+The same applies to a block of source data that is internally inconsistent
+and cannot be resolved on evidence: leave the block out, describe the defect
+with examples, and ask.

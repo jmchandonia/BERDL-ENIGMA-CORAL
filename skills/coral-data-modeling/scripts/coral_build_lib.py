@@ -24,6 +24,7 @@ ontology files, so it cannot be stale. See references/brick-format.md for what t
 """
 from __future__ import annotations
 
+import shutil
 import csv
 import glob
 import hashlib
@@ -33,7 +34,71 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DEFAULT_ONTOLOGIES = os.environ.get("CORAL_ONTOLOGIES", "/home/coral/prod/data_import/ontologies")
+REPO = Path(__file__).resolve().parents[3]
+
+
+def _setting(key: str, default: str = "") -> str:
+    """A setting from the environment, else from the .env file of the repository this skill lives in."""
+    if os.environ.get(key):
+        return os.environ[key]
+    env = REPO / ".env"
+    if env.exists():
+        for line in env.read_text().splitlines():
+            if line.startswith(key + "="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    return default
+
+
+DEFAULT_ONTOLOGIES = _setting("CORAL_ONTOLOGIES", "/home/coral/prod/data_import/ontologies")
+
+
+def typedef_fields(type_name: str) -> list[dict]:
+    """The typedef's field definitions for a static type (the file named by CORAL_TYPEDEF)."""
+    path = _setting("CORAL_TYPEDEF")
+    if not path:
+        raise RuntimeError("CORAL_TYPEDEF is not set (environment or repository .env)")
+    for group in json.load(open(path)).values():
+        for td in group if isinstance(group, list) else []:
+            if isinstance(td, dict) and td.get("name") == type_name:
+                return td["fields"]
+    raise KeyError(f"no static type {type_name!r} in {path}")
+
+
+def coral_export_dir() -> Path:
+    """The static TSV directory of the newest CORAL export (CORAL_EXPORT, else the latest sync run in the repository)."""
+    if _setting("CORAL_EXPORT"):
+        return Path(_setting("CORAL_EXPORT"))
+    runs = sorted((REPO / "sync-coral-to-berdl" / "exports").glob("sync-*/coral_export/static_tsv"))
+    if not runs:
+        raise RuntimeError("no CORAL export found; set CORAL_EXPORT to a directory of <Type>.tsv files")
+    return runs[-1]
+
+
+def coral_names(type_name: str, column: str | None = None) -> set[str]:
+    """Unique names of a static type in the newest CORAL export, to check links and new names against.
+
+    `type_name` as in the typedef (Strain, Sample, Protocol ...). The name column is found from the typedef (its
+    unique-key field); pass `column` to override. For bricks use type_name "ddt_ndarray", column "ddt_ndarray_name".
+    The export is only as current as the last sync: say so in the package README, and re-check before loading."""
+    csv.field_size_limit(1 << 30)
+    if type_name == "ddt_ndarray":
+        path = coral_export_dir().parents[1] / "berdl_upload" / "data" / "ddt_ndarray.tsv"
+        with path.open(newline="") as h:
+            return {row[column or "ddt_ndarray_name"] for row in csv.DictReader(h, delimiter="\t")}
+    path = coral_export_dir() / f"{type_name}.tsv"
+    if not path.exists():
+        hits = [p for p in coral_export_dir().glob("*.tsv") if p.stem.lower() == type_name.lower()]
+        if not hits:
+            raise FileNotFoundError(f"{path} (available: {sorted(p.stem for p in coral_export_dir().glob('*.tsv'))[:40]})")
+        path = hits[0]
+    with path.open(newline="") as h:
+        r = csv.DictReader(h, delimiter="\t")
+        if column is None:
+            upk = [f["name"] for f in typedef_fields(type_name) if f.get("UPK")]
+            column = next((c for c in r.fieldnames if upk and c.lower().endswith(upk[0].lower())), None)
+            if column is None:
+                raise KeyError(f"cannot find the name column of {type_name} in {r.fieldnames}; pass column=")
+        return {row[column] for row in r if row.get(column)}
 SKIP_FILES = {"generics_demo.obo", "chebi_stub_module.obo", "uo_stub_module.obo"}
 PREFERRED_PREFIXES = ("ME", "DA", "ENIGMA", "PROCESS", "UO")   # used to resolve a name that several ontologies share
 PROCESS_COLUMNS = ["process", "person", "campaign", "protocol", "date_start", "date_end", "input_objects", "output_objects"]
@@ -205,13 +270,19 @@ def validate(json_path: Path, ont: Ontology, check_dir: Path | None = None) -> t
 class Package:
     """An import package directory: json/, static/, process/, check/, reports/, README.md, files_to_import.txt, import_to_coral.py."""
 
+    MARK = ".unfinished_build"
+
     def __init__(self, directory: str | os.PathLike, ont: Ontology):
+        """A directory left by a build that did not reach finish() is replaced; a finished package is never overwritten."""
         self.dir = Path(directory)
         if self.dir.exists():
-            raise FileExistsError(f"refusing to overwrite {self.dir}")
+            if not (self.dir / self.MARK).exists():
+                raise FileExistsError(f"refusing to overwrite {self.dir}: it is a finished package. Use a new dated name, or remove it yourself.")
+            shutil.rmtree(self.dir)
         self.ont = ont
         for sub in ("json", "static", "process", "check", "reports"):
             (self.dir / sub).mkdir(parents=True)
+        (self.dir / self.MARK).write_text("build in progress or failed; removed by finish()\n")
         self.files: list[str] = []
 
     def write_brick(self, obj: dict) -> Path:
@@ -225,7 +296,22 @@ class Package:
         return path
 
     def write_static(self, filename: str, header: list[str], rows: list[dict]) -> Path:
-        """A static-object TSV. `header` must be the typedef field names for that type (see references/static-objects.md)."""
+        """A static-object TSV named <Type>_<what>_<date>.tsv. `header` must be typedef field names for that type.
+
+        Checked against the typedef: no undeclared column, every required field present and filled (the primary key
+        is omitted for additions, because CORAL assigns it)."""
+        fields = {f["name"]: f for f in typedef_fields(filename.split("_")[0])}
+        extra = [c for c in header if c not in fields]
+        if extra:
+            raise ValueError(f"{filename}: columns not in the typedef: {extra}; allowed: {sorted(fields)}")
+        need = [n for n, f in fields.items() if f.get("required") and not f.get("PK")]
+        missing = [n for n in need if n not in header]
+        if missing:
+            raise ValueError(f"{filename}: required fields missing: {missing}")
+        for i, r in enumerate(rows):
+            empty = [n for n in need if r.get(n) in (None, "")]
+            if empty:
+                raise ValueError(f"{filename} row {i + 1}: required values empty: {empty}")
         path = self.dir / "static" / filename
         with path.open("w", newline="") as h:
             w = csv.DictWriter(h, fieldnames=header, delimiter="\t", lineterminator="\n")
@@ -257,6 +343,9 @@ class Package:
 
     def finish(self, import_lines: list[str], readme: str, summary: dict | None = None) -> None:
         """Write files_to_import.txt, import_to_coral.py (one `toolx.` call per line, in load order), README.md, reports/build_summary.json."""
+        order = {"static": 0, "json": 1, "process": 2}
+        self.files.sort(key=lambda f: order[f.split("/")[0]])
+        (self.dir / self.MARK).unlink(missing_ok=True)
         (self.dir / "files_to_import.txt").write_text("\n".join(self.files) + "\n")
         (self.dir / "import_to_coral.py").write_text("\n".join(import_lines) + "\n")
         (self.dir / "README.md").write_text(readme.rstrip("\n") + "\n")

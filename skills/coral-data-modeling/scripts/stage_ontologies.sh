@@ -13,7 +13,11 @@ set -eu
 OUT="$1"; SRC="${CORAL_ONTOLOGIES:-/home/coral/prod/data_import/ontologies}"
 mkdir -p "$OUT"
 [ "$(cd "$OUT" && pwd -P)" != "$(cd "$SRC" && pwd -P)" ] || { echo "output directory is the installed ontology directory" >&2; exit 2; }
-for f in "$SRC"/*.obo; do cp -L --remove-destination "$f" "$OUT/"; done
-if [ $# -ge 2 ]; then for f in "$2"/*.obo; do [ -e "$f" ] && cp -L --remove-destination "$f" "$OUT/" && echo "overlaid $(basename "$f")"; done; fi
+# ncbitaxon and go (460 MB) are not read by the validator; set STAGE_ALL=1 to copy them too.
+for f in "$SRC"/*.obo "$SRC"/*.txt; do
+  case "$(basename "$f")" in ncbitaxon.obo|go.obo) [ "${STAGE_ALL:-0}" = 1 ] || continue;; esac
+  cp -L --remove-destination "$f" "$OUT/"
+done
+if [ $# -ge 2 ]; then for f in "$2"/*.obo "$2"/*.txt; do [ -e "$f" ] && cp -L --remove-destination "$f" "$OUT/" && echo "overlaid $(basename "$f")"; done; fi
 for f in "$OUT"/*; do [ -L "$f" ] && { echo "symlink left in staged directory: $f" >&2; exit 1; }; done
 echo "staged $(ls "$OUT"/*.obo | wc -l) ontology files in $OUT"
