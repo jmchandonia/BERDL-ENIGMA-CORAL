@@ -535,6 +535,9 @@ These MAGs are a different assembly and binning from Torben Nielsen's and Lauren
   copy under `shotgun_metagenomics/`. Not in the EDR: 24 undetermined-barcode files (31 GB); the raw files of test-run libraries
   HL1A-HL1F (six libraries absent from the mapping table, about 1 GB each) and trimmed copies of HL1G-HL1N; the two negative
   controls and two blanks; and `AA-S-9-T` (6.9 GB, not in the mapping table). No ENIGMA sample's reads are missing from the EDR.
+  `AA-S-9-T` is not a metagenome: Lauren Lui's sheet "Arkin Metagenomics Data Description and Locations" (row 156) lists it as
+  `ET163`, an isolate of Kelly Wetmore's from a separate project that shared the 2018-11-06 lane. `AA-S-9-O` (EB106-05-05) is
+  absent because its library failed. The HL1A-HL1F test-run libraries are not wanted (user, 2026-12-11).
 - **KBase does not hold Lauren's co-assemblies.** Dylan Chivian's narrative 106666 has one metaSPAdes assembly of the same reads as
   `AA_WF_D-U` (9,230 contigs >= 2,000 bp, 74.5 Mb, from trimmed reads). Only 185 of the 5,255 contigs in Lauren's D-U bins (1.0 of
   62.6 Mb) are identical to a KBase contig, and the longest contigs differ (1,120,275 vs 1,524,032 bp): a different assembly.

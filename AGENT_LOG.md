@@ -3340,3 +3340,13 @@ one, where modelling questions are discussed and acted on as they arise. `SKILL.
 meant to be used": stop at an uncovered choice, show options with an example from the data and a recommendation,
 ask early, record the answer in the references. The questions the trial agent had to guess at are listed there as
 ones to expect to raise, not as rules to be written in advance.
+
+## 2026-12-11 metagenome questions for Lauren Lui narrowed
+
+The user asked for the list of metagenome datasets still not found, then set two rules: do not ask a lab member
+anything answerable from KBase or other sources we can reach (check first, e.g. Dylan Chivian's narratives), and
+KBase-released metagenomes going into CORAL matters more than the old "finished" bin genomes. Test sequencing runs
+are not wanted. Checked `AA-S-9-T` (reads on ipa, absent from the library mapping table): Lauren's Drive sheet
+lists it as `ET163`, an isolate of Kelly Wetmore's that shared the lane, so it is not ENIGMA metagenome data;
+noted in the inventory (section 7c-2). Remaining candidates for Lauren, pending a check of the KBase narratives:
+contigs of the three FW106 2017 co-assemblies, and her bin sets for the 2019 samples other than FW106.
