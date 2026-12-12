@@ -3362,3 +3362,12 @@ Nielsen's DP16D, FW021, FW104, FW215, FW300, FW301, FW301-02, FW301-10, FW303, F
 narrative 90581 (Tian et al. 2020) holds trimmed reads for eleven of those samples, 154 GenBank MAGs and 14
 strain-resolved genomes from `FW106-02`/`FW106-10` bins. Lauren's archive README lists only the six FW106
 assemblies, so there is no evidence she re-binned the others.
+
+## 2026-12-11 provenance of FW106_bins.tgz
+
+The user asked where `metagenomics/from_lauren/FW106_bins.tgz` on ipa came from. Archive metadata: all files owned
+by `lmlui`, dated 2025-02-05; on ipa since 2025-02-06 11:17. Drive search found the context: the KBase CDM
+hackathon's FW106 pilot (sheet "EB/FW106 data"; doc "Goals for CDM Hackathons", whose 2025-02-07 notes list
+`shared/alexey_enigma_drop - 106 bins - GTDB output, .fna` as the environmental contig sets to load). So Lauren
+packaged the bins and they were delivered through Alexey Kazakov's drop directory for that pilot. Noted in the
+inventory. No email or Slack record was available to me.
