@@ -20,6 +20,43 @@ Three layers, three skills:
 Domain recipes (`update-enigma-isolates`, `update-fitprivate`) call the three
 layers in order for one data family.
 
+## How this skill is meant to be used
+
+Modelling is a conversation, not an automated pipeline. The references record
+what has been decided; they do not, and are not meant to, settle every case.
+The expected rhythm is:
+
+1. Read the source and the references, and decide what the rules do decide.
+2. When a choice is not covered, or two rules pull apart, **stop and discuss
+   it with the user before building on it**. Say what the question is, show
+   the options with a concrete example from the data at hand (the column name,
+   the brick shape, the term it would produce), and give a recommendation
+   with its reason. Check how existing bricks in CORAL handled the same thing
+   and say what you found.
+3. Ask early and in small batches. A design sketch with three questions is
+   better than a finished package built on three guesses. A draft may be built
+   to make the questions concrete, but mark every guess as a guess.
+4. Act on the answer, and record it: a decision that will apply again goes
+   into the relevant reference file (general rule) or `domains/<project>.md`
+   (project rule), in the same piece of work.
+5. Questions only the data's owner can answer (what a label means, which
+   samples, which method) go to the user as questions for that person; do not
+   answer them by inference.
+
+Questions that come up in most packages and have no standing answer; expect
+to raise them:
+
+- the unit and scale of a normalised or relative value;
+- how to lay out a dose or treatment series, and where a compound goes when
+  it is the same for the whole brick;
+- whether to store raw values, the published derived values, or both;
+- how to express a yes/no call;
+- what to do with things that are not objects in the database (reference
+  organisms, plasmids, control wells);
+- which process type and brick data type fit when none is exact;
+- which campaign, and whether to credit the lab or the person;
+- whether a new term is warranted or existing ones compose.
+
 ## What to read
 
 | When | Read |
@@ -92,8 +129,8 @@ header.
 - Keep source files (or a durable pointer to them) with the package.
 - Every ontology identifier and label is looked up in the current ontology
   files, never written from memory.
-- A rule in these references that does not cover a case is discussed with the
-  user and then added; do not extend it silently.
+- A case the references do not cover is discussed with the user and the
+  answer then recorded; do not extend a rule silently, and do not guess.
 
 ## Checks before review
 

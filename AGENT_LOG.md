@@ -3332,3 +3332,11 @@ Left for the user, because they are modelling rules: unit for a ratio to control
 compound goes; raw versus published derived values; yes/no calls; non-ENIGMA organisms and controls; when the
 generic `Assay` process is right; data-type choice; campaign choice; lab versus person; year in a brick name;
 units for pure numbers; whether a normalised series keeps its control point.
+
+## 2026-12-11 coral-data-modeling: interactive use stated
+
+The user said the skills need not yield a fully automated process; a new session should reach the level of this
+one, where modelling questions are discussed and acted on as they arise. `SKILL.md` gained "How this skill is
+meant to be used": stop at an uncovered choice, show options with an example from the data and a recommendation,
+ask early, record the answer in the references. The questions the trial agent had to guess at are listed there as
+ones to expect to raise, not as rules to be written in advance.
