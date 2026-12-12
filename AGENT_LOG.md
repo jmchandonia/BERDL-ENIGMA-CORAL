@@ -3272,3 +3272,40 @@ with the outcome.
   has four unexplained paired-end sets (`SSO_M6_C3/C5/C7/C10`).
 - Confirmed: the 134 Arkin-lab metagenome Reads in CORAL are neither the output nor the input of any process, and
   the 2017 water filters have no Community records.
+
+## 2026-12-11 skills reviewed critically and fixed
+
+The user asked for a critical review of `coral-data-modeling` and `update-coral` before checking them in. Two
+reviews: my own checks, and an independent read by an agent with no session context. Findings (accepted by the
+user, who said to fix them): the import runner missed loader failures and exited 0; no procedure for a load that
+stops halfway; an unrecorded write path (`coral_kernel.py`); two wrong statements about the Lakehouse (comments as
+columns; obsolete-table drops); no brick JSON specification; validator not runnable from the text; package layout
+undefined; no way to find or verify terms; environment unstated and paths hard-coded; ENIGMA specifics and project
+state mixed into general files; gaps and one contradiction in the metagenome convention.
+
+Fixed (commit 3f82ce9):
+- `coral-data-modeling/scripts/`: `check_generic.sh` + `CheckGenericDir.java` (CORAL's validator against any
+  ontology directory; tested on the Carlson IC50 brick against staged and installed ontologies),
+  `stage_ontologies.sh`, `find_term.py`, `coral_build_lib.py` (tested by building and validating a small
+  two-dimensional brick and its process file).
+- New references `brick-format.md` (annotated example from that test brick), `packages.md`, `domains/enigma.md`
+  (sample names, depths, campaign and people, taxon names, worked term decisions, data-family index; lifted out of
+  the general files). `berdl-representation.md`: brick-to-table rules, the dimension-type prefix in column names,
+  corrected statements on comment columns and obsolete tables. `ontology-terms.md`: finding and verifying terms.
+  `ndarrays.md`: dropped guardrails restored (short context, method in protocol, null not `none`, data-type
+  choice). `bervo-tabular.md`: worked example, `sys_typedef` columns, publishing checks.
+- Metagenome convention split: rules stay in the skill; status, the mapping of existing data and open points moved
+  to `docs/metagenome_modeling_status.md`. HQ/MQ wording reconciled with deliberate promotion; fraction codes are
+  the lab's filter codes (F01, F02, F8, F10); manifest lineage claim corrected; undecided cases listed.
+- `update-coral/scripts/`: shared `hubconf.py` (no hard-coded repository path); failure pattern covers the loaders'
+  printed errors (checked against 11 past logs, about 380 clean cells, no false stops); non-zero exit on stop;
+  `run_long.py` accepts multi-line code and reports timeouts; `coral_kernel.py` refuses code that looks like a
+  change. A read-only probe was run through the relocated script to confirm it works. SKILL.md gained
+  Environment, staging commands and "When a step stops".
+- `sync-coral-to-berdl`: `sync_prep.sh` and `list_live_tables.py` moved in from the scratchpad (previous run is now
+  an argument; syntax-checked, not yet run end to end); obsolete-drop wording matches the user's standing
+  instruction.
+
+Not verified: whether re-running `upload_brick` or `upload_process` duplicates (the skill tells the agent to
+assume so); `sync_prep.sh` from its new location. A cold-start trial of the modelling skill by a fresh agent was
+started on Kothari 2019 Tables S1-S3 (scratchpad only, nothing loaded).
