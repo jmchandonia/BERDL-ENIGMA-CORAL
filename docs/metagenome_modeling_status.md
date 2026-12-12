@@ -46,5 +46,12 @@ community names and must be confirmed per sample before anything is renamed.
 5. A pore size that does not fit two digits unambiguously (a 1.0 um filter
    would collide with `F10`).
 6. Scheduling `run_all.sh` for these areas on niya and the dipa-to-niya sync.
-7. Still to obtain: contigs of the three FW106 2017 co-assemblies; Lauren's
-   bin sets for the 2019 samples; whether GW271 was assembled.
+7. Still to obtain from Lauren Lui: the assembly contigs of the three FW106
+   2017-04-05 co-assemblies whose bins we hold (`AA_WF_A-C-Q`, `AA_WF_B-O`,
+   `AA_WF_D-U`). Checked 2026-12-11: no KBase workspace holds them. Nothing
+   else is requested: her other re-binnings are not needed unless she offers
+   them, GW271 and FW115-24 are taken from KBase (narratives 106152, 54707),
+   and test runs are not imported.
+8. Approach (user, 2026-12-11): import the data we hold, KBase-released
+   metagenomes first; ask a lab member only for data needed to import
+   something we already hold.
