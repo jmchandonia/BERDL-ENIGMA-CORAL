@@ -3549,3 +3549,15 @@ installed (old one kept as `manifest-261215-before-restructure.tsv`), a second r
 first attempt did nothing because niya's login shell (tcsh) broke the quoting of an inline command; the apply was
 then run from a script file. The hourly `run_all.sh` on niya does not reference this area. dipa and niya now have
 the same layout and manifest; dipa additionally has the read-count files and the batch 1 files being copied.
+
+## 2026-12-15 KBase metagenome batch (Dylan Chivian's 2022 narratives): inventory and draft names
+
+User decisions: import the DAS Tool bin sets only, with the HQ bins as MAGs; copy the trimmed reads to the EDR;
+work in parallel with the batch 1 copy. Pulled object lists, provenance and DAS Tool/HQ bin membership for the 15
+narratives (scratchpad `mg2/kb_inv.pkl`; scripts kept in `coral_import/metagenome_bins_batch2_kbase_draft/`).
+Pipeline recorded by KBase: import reads, merge libraries (some before and some after trimming), Trimmomatic,
+metaSPAdes (contigs >= 2,000 bp), MaxBin2 / MetaBAT2 / CONCOCT, DAS Tool, CheckM filter (completeness >= 90,
+contamination <= 5) giving the HQ sets, bins extracted as assemblies, RAST genomes. Result: 23 assemblies (3.7 Gb)
+on 18 sources, 752 DAS Tool bins, 295 HQ bins; every KBase raw library matches a read file already in the EDR; 37
+trimmed read sets were inputs to an assembly or a binner. Draft source and assembly names in
+`assemblies_draft.tsv` (assembly numbering still to be put in library-date order). Nothing downloaded.
