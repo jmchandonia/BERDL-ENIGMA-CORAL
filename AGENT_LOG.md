@@ -3441,3 +3441,15 @@ The user did not want a `<sample>-F02/` folder beside the existing `<sample>/` f
 (`<sample>/assembliesAndAnnotations/<source>.a<n>/`), the fraction stays in the assembly name only, and the
 manifest ID is the sample. Package rebuilt (14 sample folders, no new top-level folders); dry run against the EDR
 still shows no conflicts.
+
+## 2026-12-15 metagenome layout and the isolate-to-metagenome mapping
+
+The user asked how one folder per sample interacts with the isolate mapping, given that a filter fraction is a
+Sample in some campaigns (2024: `20240529-EFP01-F01`) and a Community of a Sample in others (`FW106-061015`).
+Read `genome_processing/local_apps/find_environmental/map_shotgun_reads_to_indices.py` and its job files: the
+mapping takes manifest rows of Data Type "Reads" per Sample ID and uses only the first complete R1/R2 pair, so for
+a sample with several libraries one library is mapped and the rest ignored (FW106-061015: the 0.2 um library only;
+FW106-04-05-17-11: one of five; EB106-02-01: one of four). The planned Assembly and Bin rows are ignored by it, and
+a `_clean.fastq.gz` Reads row does not change which pair is chosen. Convention clarified: a fraction that is itself
+a Sample is its own source, with no suffix added. Recommended to the user: keep one folder per sample, and make the
+mapping unit the source (fraction), pooling that source's libraries; no pipeline change made.

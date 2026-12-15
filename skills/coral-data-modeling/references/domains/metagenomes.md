@@ -63,6 +63,11 @@ sample-like name, never a sequencing-library code (not `AA_WF_A-C-Q`, not
     names (`domains/enigma.md`): `F01` = 0.1 um, `F02` = 0.2 um, `F8` = 8 um,
     `F10` = 10 um. There is no formula; a new filter size needs a code agreed
     and added to that list.
+- **A fraction that is itself a Sample** (the 2024 filter samples, whose
+  sample names already end in the filter code, such as `20240529-EFP01-F01`):
+  the sample name as it is. The fraction is never added twice. Whether a
+  fraction is a Sample or a Community of a Sample differs between campaigns;
+  the source name is the same either way.
 - **Fractions pooled in one assembly**: the sample name alone. `X-F02` pooled
   with `X-F10` is `X`.
 - **A sample with no fractions** (sediment): the sample name.
