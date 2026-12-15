@@ -3380,3 +3380,30 @@ reads as sequenced from both the 0.2 and 10 um filter communities. The user deci
 CORAL is wrong for these datasets; existing CORAL objects are deprecated or updated in place later, in one pass,
 after a significant amount of the data has been processed. Recorded in `docs/metagenome_modeling_status.md` (open
 point 1, with the two disagreements found so far).
+
+## 2026-12-15 daily email shortened
+
+- The 2026-12-15 combined email ran to about 3,500 lines because `sso_report.body_section` listed every ignored
+  source file (3,424 in Kris's raw-data archive) and `cm_report.body` listed all 31 updated tables. User asked for
+  only the most useful information.
+- `sso_report.body_section` rewritten: one line per table (rows, change since the last report, source file status
+  or the last gas reading per analyzer), a one-line source summary with counts (ignored files are counted, never
+  listed; files NOT INGESTED still listed as ACTION), held ids grouped by reason with up to six ids each.
+  `cm_report.body(..., compact=True)` (used by the combined email): one summary line, then only lagging tables
+  (latest reading more than 6 h behind the run's latest, or fewer than a quarter of the median rows), resumed and
+  still-silent counts, out-of-water lines; the full table list remains in the standalone cm email.
+  `combined_report.py` prints the KBase token expiry once, after the STATUS items. Today's email re-rendered with
+  the new code is 20 lines. Deployed to dipa; not yet committed.
+
+## 2026-12-15 metagenome bins: inventory of what can be imported now
+
+The user asked to start importing every bin set with complete data. Checked the ipa holdings bin by bin
+(scratchpad `mg2/inv_ipa.py`, output `inv_ipa.tsv`): for 15 of Torben Nielsen's assemblies (623 bins, MetaBAT2
+2.12.1, contigs >= 2,500 bp) and Lauren Lui's re-binning of FW106, FW106-02 and FW106-10 (66 bins, >= 1,500 bp,
+GTDB-Tk log dated 2019-04-03), every binned contig is in its assembly with the same length and no contig is in two
+bins. Raw reads for all 16 libraries are already in the EDR (`shotgun_metagenomics/`, from KBase 26837). Her three
+2017 co-assembly bin sets (87 bins) lack their assemblies; FW301 and FW303 have no bins; HL1M-N is a test run.
+CORAL already holds the 623 bins under old names. KBase narratives hold about 25 more assemblies, each with
+CONCOCT, MetaBAT2, MaxBin2 and DAS Tool bin sets and an HQ list. Nothing written to the EDR or CORAL; batch 1
+(the ipa sets) proposed to the user with open choices (filter fraction for the 2013-14 samples, whether cleaned
+reads are stored, scope of the KBase batch).
