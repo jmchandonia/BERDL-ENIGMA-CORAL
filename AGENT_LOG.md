@@ -3495,3 +3495,12 @@ process on the Location) and 22 Reads for the three wells with no producing or c
 from those reads to a sample is outside CORAL: the EDR file
 `raw_sequencing_archive_files/scripts/metadata_arkin_2018.tsv`, which assigns Fields-lab libraries to aliquot
 `-11` ("16S/18S RNA") and Arkin-lab libraries to aliquot `-2` ("MG, E, II").
+
+## 2026-12-15 2017 water aliquots: campaign records found
+
+The user confirmed the aliquot assignment (Fields-lab libraries from `-11`, Arkin-lab from `-2`) and pointed to
+the field test plan. Found on Drive the draft plan ("Sediment Nitrate Sulfate Campaign Phase I Field Test Plan",
+2016-11) and its measurement list ("2_2017_0112_ENIGMA_List of Measurements"): 5 L onto a 0.2 um filter with the
+flow-through captured on a 0.1 um filter for Zhou/Fields DNA; 2 L unfiltered for Arkin metagenomics, enrichments
+and interspecific interactions (the aliquot described "MG, E, II"). The numbered aliquot list itself was not found
+in those two documents. Recorded in `docs/metagenome_modeling_status.md`.

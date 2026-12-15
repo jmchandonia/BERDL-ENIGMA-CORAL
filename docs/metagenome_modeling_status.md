@@ -16,6 +16,20 @@ convention, and what is open. Nothing has been renamed, moved or registered yet.
 - CheckM and GTDB-Tk are rerun on all bins as for genomes; originators'
   results are kept.
 
+## 2017 water samples (FW106, FW115-24, GW271): what the campaign records show
+
+- CORAL has eleven Samples per well and date (aliquots, each from its own Sampling process), no Community, and
+  Reads with no producing process. The only reads-to-sample link is the EDR table
+  `raw_sequencing_archive_files/scripts/metadata_arkin_2018.tsv` (Fields-lab libraries on aliquot `-11`,
+  Arkin-lab libraries on aliquot `-2`); confirmed correct by the user 2026-12-15.
+- The campaign's measurement list (Drive sheet "2_2017_0112_ENIGMA_List of Measurements", linked from the draft
+  field test plan "Sediment Nitrate Sulfate Campaign Phase I Field Test Plan") explains the two aliquots:
+  item 12/13, DNA and RNA for 16S (Zhou, sharing with Fields): 5 L of groundwater "onto 0.2um filter, capture 0.2um
+  flowthrough onto 0.1um filter"; item 23, "Metagenomics, enrichments, interspecific interactions" (Arkin): 2 L
+  unfiltered. So the 0.1 um fraction is what passed the 0.2 um filter, filtered on site, and the Arkin-lab water
+  was shipped unfiltered and filtered at LBNL (matching "Onsite" and "LBNL" in Lauren Lui's README).
+- Needed in CORAL: a Community per aliquot and fraction, with the filter step and a sequencing process to the Reads.
+
 ## Existing data under the convention
 
 | Today | Under the convention |
