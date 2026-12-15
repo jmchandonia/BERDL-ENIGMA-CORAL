@@ -33,7 +33,8 @@ re-binning of three of them, brought under the naming convention
 
 ## Order of application (each step needs explicit approval)
 
-1. Copy files to the EDR on dipa and append the manifest rows.
+1. After the area restructure (`edr_changes/metagenome_restructure_*`): copy files to the EDR on dipa and append
+   the manifest rows.
 2. In CORAL: rename the records in `rename/rename_map.tsv` in place, replace the three protocol descriptions.
 3. Load `import_to_coral.py` (new protocol, Lauren Lui's bins, their processes).
 4. Sync to the Lakehouse.

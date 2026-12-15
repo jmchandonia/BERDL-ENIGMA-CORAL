@@ -3504,3 +3504,15 @@ the field test plan. Found on Drive the draft plan ("Sediment Nitrate Sulfate Ca
 flow-through captured on a 0.1 um filter for Zhou/Fields DNA; 2 L unfiltered for Arkin metagenomics, enrichments
 and interspecific interactions (the aliquot described "MG, E, II"). The numbered aliquot list itself was not found
 in those two documents. Recorded in `docs/metagenome_modeling_status.md`.
+
+## 2026-12-15 EDR metagenome layout settled; plans regenerated
+
+User decisions: every top-level folder is a CORAL Sample name; the 2024 filter-sample folders stay as they are
+(in CORAL `20240529-L8-SZ2` is a sibling imaging sample, not the parent of the `-F01`/`-F8` Samples, so regrouping
+was withdrawn); the 20 older water samples (15 with one fraction, 5 with two) are nested under source folders; no
+manifest columns are added. Regenerated `edr_changes/metagenome_restructure_20261215/`: 172 files move (76 read
+files, 76 count files, 20 coverage files), 76 manifest rows get a new File Name and nothing else changes. Wrote
+`tools/apply_edr_metagenome_restructure.py` (dry run by default; checks sources, destinations, manifest drift and
+single filesystem) and dry-ran it against the live area: all 172 moves possible, manifest as expected. Convention
+updated; batch 1 package rebuilt on the nested paths with cleaned reads named `_clean_paired.fastq.gz`. Nothing
+moved or copied.

@@ -92,14 +92,14 @@ def main():
     names, plan, manifest, rename = [], [], [], []
     for s in SETS:
         sample, frac, lib, kbobj = SETS[s]
-        a = asm(s); adir = f"{sample}/assembliesAndAnnotations/{a}"      # in the sample's folder, beside its reads
+        a = asm(s); sdir = f"{sample}/{source(s)}"; adir = f"{sdir}/assembliesAndAnnotations/{a}"   # sample folder / source folder
         # cleaned reads: stored with the sample's reads, as processed reads
         (clean, csize), = [(r, z) for r, z in files[(s, "assembly")] if re.search(r"_clean\.fastq(\.gz)?$", r)]
-        clean_dest = f"{sample}/reads/illumina/{lib}_clean.fastq.gz"
+        clean_dest = f"{sdir}/reads/illumina/{lib}_clean_paired.fastq.gz"     # "clean_paired": interleaved, as for isolates
         plan.append((f"{IPA}/assemblies/{s}/{clean}", clean_dest, "copy" if clean.endswith(".gz") else "gzip", csize))
-        raw = [f"{sample}/reads/illumina/{lib}_R{i}.fastq.gz" for i in (1, 2)]
+        raw = [f"{sdir}/reads/illumina/{lib}_R{i}.fastq.gz" for i in (1, 2)]
         manifest.append((sample, DATE_NIELSEN, "Reads", clean_dest, METHOD, ", ".join(raw)))
-        r_old = old_reads[f"{s}_clean.reads"]; r_new = f"{lib}_clean.fastq.gz"
+        r_old = old_reads[f"{s}_clean.reads"]; r_new = f"{lib}_clean_paired.fastq.gz"
         rename.append(("Reads", r_old["id"], r_old["name"], r_new, r_old["link"], EDR_URL + clean_dest, "read_count to be recounted from the stored file"))
         # assembly and the files kept beside it
         for rel, size in sorted(files[(s, "assembly")]):
@@ -215,7 +215,8 @@ re-binning of three of them, brought under the naming convention
 
 ## Order of application (each step needs explicit approval)
 
-1. Copy files to the EDR on dipa and append the manifest rows.
+1. After the area restructure (`edr_changes/metagenome_restructure_*`): copy files to the EDR on dipa and append
+   the manifest rows.
 2. In CORAL: rename the records in `rename/rename_map.tsv` in place, replace the three protocol descriptions.
 3. Load `import_to_coral.py` (new protocol, Lauren Lui's bins, their processes).
 4. Sync to the Lakehouse.

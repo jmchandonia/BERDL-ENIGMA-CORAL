@@ -105,18 +105,20 @@ library codes) and public accessions are kept as searchable attributes.
 
 ## 3. Files in the EDR
 
-The area has one folder per sample. Where the sample has filter fractions,
-each source (sample + fraction) has its own folder beneath it, holding that
-fraction's reads, assemblies and isolate-coverage file. A sample with no
-fractions (sediment) has no extra level.
+The area has one folder per CORAL Sample; every top-level folder name is a
+Sample name. Where one Sample was split into filter fractions that are not
+Samples themselves, each source (sample + fraction) has its own folder beneath
+it, holding that fraction's reads, assemblies and isolate-coverage file. A
+Sample that is its own source has no extra level: sediment, and a filter
+fraction that CORAL records as a Sample.
 
 ```
 shotgun_metagenomics/
-  <sample>/                               sample with no fractions
+  <sample>/                               a Sample that is its own source
     reads/<technology>/
     assembliesAndAnnotations/
     <sample>_isolate_genomes.cov
-  <sample>/                               sample with fractions
+  <sample>/                               a Sample split into fractions
     <source>/                             one per fraction sequenced, even when only one was
       reads/<technology>/
       assembliesAndAnnotations/
@@ -145,9 +147,10 @@ Inside every assembliesAndAnnotations/:
                                                gene calls only; the contigs file is in .mag1.1
 ```
 
-- The top level is always the sample as collected. Where a campaign made each
-  fraction its own Sample (the 2024 filter samples), the top level is the
-  parent sample and the fraction Samples are the source folders beneath it.
+- Where a campaign recorded each filter fraction as its own Sample (the 2024
+  filter samples, `20240529-L8-SZ2-F8`), that Sample is the top-level folder
+  and is its own source. It is not grouped under the same-day sample without
+  the suffix, which is a different Sample (a sibling aliquot), not a parent.
 - A water sample with one fraction sequenced is still nested
   (`FW106-06-09-14/FW106-06-09-14-F02/`), so a second fraction never forces a
   move.

@@ -1,44 +1,4 @@
 from	to	kind
-20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R1.fastq.gz	20240529-EFP01/20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R1.fastq.gz	reads
-20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R1_reads_count.txt	20240529-EFP01/20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R1_reads_count.txt	read count
-20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R2.fastq.gz	20240529-EFP01/20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R2.fastq.gz	reads
-20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R2_reads_count.txt	20240529-EFP01/20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R2_reads_count.txt	read count
-20240529-EFP01-F01/20240529-EFP01-F01_isolate_genomes.cov	20240529-EFP01/20240529-EFP01-F01/20240529-EFP01-F01_isolate_genomes.cov	coverage
-20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R1.fastq.gz	20240529-EFP01/20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R1.fastq.gz	reads
-20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R1_reads_count.txt	20240529-EFP01/20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R1_reads_count.txt	read count
-20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R2.fastq.gz	20240529-EFP01/20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R2.fastq.gz	reads
-20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R2_reads_count.txt	20240529-EFP01/20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R2_reads_count.txt	read count
-20240529-EFP01-F8/20240529-EFP01-F8_isolate_genomes.cov	20240529-EFP01/20240529-EFP01-F8/20240529-EFP01-F8_isolate_genomes.cov	coverage
-20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R1.fastq.gz	20240529-L8-SZ2/20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R1.fastq.gz	reads
-20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R1_reads_count.txt	20240529-L8-SZ2/20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R1_reads_count.txt	read count
-20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R2.fastq.gz	20240529-L8-SZ2/20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R2.fastq.gz	reads
-20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R2_reads_count.txt	20240529-L8-SZ2/20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R2_reads_count.txt	read count
-20240529-L8-SZ2-F01/20240529-L8-SZ2-F01_isolate_genomes.cov	20240529-L8-SZ2/20240529-L8-SZ2-F01/20240529-L8-SZ2-F01_isolate_genomes.cov	coverage
-20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R1.fastq.gz	20240529-L8-SZ2/20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R1.fastq.gz	reads
-20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R1_reads_count.txt	20240529-L8-SZ2/20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R1_reads_count.txt	read count
-20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R2.fastq.gz	20240529-L8-SZ2/20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R2.fastq.gz	reads
-20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R2_reads_count.txt	20240529-L8-SZ2/20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R2_reads_count.txt	read count
-20240529-L8-SZ2-F8/20240529-L8-SZ2-F8_isolate_genomes.cov	20240529-L8-SZ2/20240529-L8-SZ2-F8/20240529-L8-SZ2-F8_isolate_genomes.cov	coverage
-20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R1.fastq.gz	20240529-M5-SZ2/20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R1.fastq.gz	reads
-20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R1_reads_count.txt	20240529-M5-SZ2/20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R1_reads_count.txt	read count
-20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R2.fastq.gz	20240529-M5-SZ2/20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R2.fastq.gz	reads
-20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R2_reads_count.txt	20240529-M5-SZ2/20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R2_reads_count.txt	read count
-20240529-M5-SZ2-F01/20240529-M5-SZ2-F01_isolate_genomes.cov	20240529-M5-SZ2/20240529-M5-SZ2-F01/20240529-M5-SZ2-F01_isolate_genomes.cov	coverage
-20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R1.fastq.gz	20240529-M5-SZ2/20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R1.fastq.gz	reads
-20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R1_reads_count.txt	20240529-M5-SZ2/20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R1_reads_count.txt	read count
-20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R2.fastq.gz	20240529-M5-SZ2/20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R2.fastq.gz	reads
-20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R2_reads_count.txt	20240529-M5-SZ2/20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R2_reads_count.txt	read count
-20240529-M5-SZ2-F8/20240529-M5-SZ2-F8_isolate_genomes.cov	20240529-M5-SZ2/20240529-M5-SZ2-F8/20240529-M5-SZ2-F8_isolate_genomes.cov	coverage
-20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R1.fastq.gz	20240529-U2-SZ2/20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R1.fastq.gz	reads
-20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R1_reads_count.txt	20240529-U2-SZ2/20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R1_reads_count.txt	read count
-20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R2.fastq.gz	20240529-U2-SZ2/20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R2.fastq.gz	reads
-20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R2_reads_count.txt	20240529-U2-SZ2/20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R2_reads_count.txt	read count
-20240529-U2-SZ2-F01/20240529-U2-SZ2-F01_isolate_genomes.cov	20240529-U2-SZ2/20240529-U2-SZ2-F01/20240529-U2-SZ2-F01_isolate_genomes.cov	coverage
-20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R1.fastq.gz	20240529-U2-SZ2/20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R1.fastq.gz	reads
-20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R1_reads_count.txt	20240529-U2-SZ2/20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R1_reads_count.txt	read count
-20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R2.fastq.gz	20240529-U2-SZ2/20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R2.fastq.gz	reads
-20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R2_reads_count.txt	20240529-U2-SZ2/20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R2_reads_count.txt	read count
-20240529-U2-SZ2-F8/20240529-U2-SZ2-F8_isolate_genomes.cov	20240529-U2-SZ2/20240529-U2-SZ2-F8/20240529-U2-SZ2-F8_isolate_genomes.cov	coverage
 DP16D-06-17-14/reads/illumina/DP16D-06-17-14_R1.fastq.gz	DP16D-06-17-14/DP16D-06-17-14-F02/reads/illumina/DP16D-06-17-14_R1.fastq.gz	reads
 DP16D-06-17-14/reads/illumina/DP16D-06-17-14_R1_reads_count.txt	DP16D-06-17-14/DP16D-06-17-14-F02/reads/illumina/DP16D-06-17-14_R1_reads_count.txt	read count
 DP16D-06-17-14/reads/illumina/DP16D-06-17-14_R2.fastq.gz	DP16D-06-17-14/DP16D-06-17-14-F02/reads/illumina/DP16D-06-17-14_R2.fastq.gz	reads

@@ -5,7 +5,7 @@ it one folder per source (sample + filter fraction) where the sample has fractio
 Reads the live area read-only and writes, for review:
   sources.tsv        sample folder, source, fraction, libraries, which library the existing coverage file came from
   moves.tsv          every file: old path -> new path
-  manifest_new.tsv   the manifest with File Name (and, for the 2024 filter samples, Sample ID) rewritten
+  manifest_new.tsv   the manifest with File Name rewritten (no other column changes)
 usage: plan_edr_metagenome_restructure.py <shotgun_metagenomics dir> <output dir>
 """
 import csv, os, re, sys, collections
@@ -31,8 +31,10 @@ def main():
     folders = sorted(d for d in os.listdir(EDR) if os.path.isdir(f"{EDR}/{d}") and d not in SKIP)
     moves, sources, newpath = [], [], {}
     for d in folders:
+        # A folder whose name already ends in a filter code is a CORAL Sample in its own right (the 2024 filter
+        # samples): it is its own source and is left exactly as it is.
         m24 = re.fullmatch(r"(\d{8}-.+)-(F01|F8)", d)
-        sample = m24.group(1) if m24 else d
+        sample = d
         rdir = f"{d}/reads/illumina"
         files = sorted(os.listdir(f"{EDR}/{rdir}"))
         libs = sorted({re.sub(r"_R[12](\.fastq\.gz|_reads_count\.txt)$", "", f) for f in files})
@@ -48,7 +50,7 @@ def main():
             mapped = mm.group(1) if mm else ""
         for (fr, why), ls in sorted(by.items()):
             source = d if m24 else (f"{sample}-{fr}" if fr else sample)
-            base = f"{sample}/{source}" if fr else sample
+            base = f"{sample}/{source}" if (fr and not m24) else sample
             sources.append((sample, d, source, fr, why, len(ls), ", ".join(ls), mapped if mapped in ls else ""))
             for f in files:
                 lib = re.sub(r"_R[12](\.fastq\.gz|_reads_count\.txt)$", "", f)
@@ -69,7 +71,7 @@ def main():
     for r in rows[1:]:
         if r[3] in newpath and newpath[r[3]] != r[3]:
             r[3] = newpath[r[3]]; changed += 1
-        r[0] = r[3].split("/")[0]
+        assert r[0] == r[3].split("/")[0], r
     missing = [r[3] for r in rows[1:] if not os.path.exists(f"{EDR}/{[k for k, v in newpath.items() if v == r[3]][0] if r[3] in newpath.values() else r[3]}")]
     os.makedirs(OUT, exist_ok=True)
     def w(name, header, data):
@@ -85,7 +87,7 @@ def main():
     print(f"files to move: {dict(k)}; files staying put: {sum(1 for o, n in newpath.items() if o == n)} reads/count files")
     print(f"manifest rows rewritten: {changed} of {len(rows) - 1}; manifest files unaccounted for: {len(missing)}")
     print("samples with more than one source:", sorted({s[0] for s in sources if sum(1 for t in sources if t[0] == s[0]) > 1}))
-    print("coverage files not attributable to a source:", [d for d in folders if os.path.exists(f'{EDR}/{d}/{d}_isolate_genomes.cov') and not any(m[0] == f'{d}/{d}_isolate_genomes.cov' for m in moves) and any(s[1] == d and s[3] for s in sources)])
+    print("coverage files not attributable to a source:", [d for d in folders if os.path.exists(f'{EDR}/{d}/{d}_isolate_genomes.cov') and not any(m[0] == f'{d}/{d}_isolate_genomes.cov' for m in moves) and any(s[1] == d and s[3] and s[0] != s[2] for s in sources)])
 
 
 if __name__ == "__main__":
