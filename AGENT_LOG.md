@@ -3561,3 +3561,15 @@ contamination <= 5) giving the HQ sets, bins extracted as assemblies, RAST genom
 on 18 sources, 752 DAS Tool bins, 295 HQ bins; every KBase raw library matches a read file already in the EDR; 37
 trimmed read sets were inputs to an assembly or a binner. Draft source and assembly names in
 `assemblies_draft.tsv` (assembly numbering still to be put in library-date order). Nothing downloaded.
+
+## 2026-12-15 ontology: Promote Bin process term installed
+
+The user approved adding the term. Built `coral_import/ontology_update_20261215_promote_bin/` (baseline and
+production copies of `process_ontology.obo/.txt`): `PROCESS:0000055 Promote Bin`, under Assembly beside Refine Bin,
+hidden like it. Checked that neither host had drifted from the baseline; backed up both hosts' files as
+`*.pre_promote_bin_20261215`; installed on stout and coral-enigma (checksums agree); reloaded with
+`run_long.py "toolx.upload_ontologies()"` (recorded in the hub notebook); read-only probe shows the term with its
+parent and definition, 56 PROCESS terms (as in the file), ME terms unchanged at 521.
+Also checked for the KBase batch: all 295 HQ bins have exactly the contigs of the DAS Tool bin with the same
+number (so Promote Bin is the right process), and all 48 raw libraries in Dylan Chivian's narratives exist as
+CORAL Reads under the same names.
