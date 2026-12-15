@@ -3516,3 +3516,14 @@ files, 76 count files, 20 coverage files), 76 manifest rows get a new File Name 
 single filesystem) and dry-ran it against the live area: all 172 moves possible, manifest as expected. Convention
 updated; batch 1 package rebuilt on the nested paths with cleaned reads named `_clean_paired.fastq.gz`. Nothing
 moved or copied.
+
+## 2026-12-15 EDR metagenome restructure applied on dipa
+
+With the user's go-ahead, ran `apply_edr_metagenome_restructure.py --apply` in `/data/edr/shotgun_metagenomics` on
+dipa: 172 files renamed into source folders (20 water samples), the manifest replaced (old one kept as
+`manifest-261215-before-restructure.tsv`). Verified: a second run reports all 172 moves done; the installed
+manifest is byte-identical to the planned one; all 338 manifest files exist; 338 read files present; 2024 and
+sediment folders untouched. NOT done on niya. `/data/edr/copy.sh` shows the niya-to-dipa sync is
+`rsync -ave ssh ./ dipa.lbl.gov:/data/edr/` with no delete: if run before niya is restructured it would put the
+76 read files back at their old paths on dipa and overwrite dipa's manifest with niya's. The isolate mapping
+pipeline still groups by Sample ID and must not be run on this area until it is changed.
