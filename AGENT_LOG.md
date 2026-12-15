@@ -3453,3 +3453,12 @@ FW106-04-05-17-11: one of five; EB106-02-01: one of four). The planned Assembly 
 a `_clean.fastq.gz` Reads row does not change which pair is chosen. Convention clarified: a fraction that is itself
 a Sample is its own source, with no suffix added. Recommended to the user: keep one folder per sample, and make the
 mapping unit the source (fraction), pooling that source's libraries; no pipeline change made.
+
+## 2026-12-15 EDR metagenome layout: two proposals reviewed
+
+Proposed (A) one folder per sample with a manifest Source column and bins as siblings of the assembly, and (B) one
+folder per source. Reviewing them against the isolate scripts showed my claim that those scripts walk
+`assembliesAndAnnotations/*/` was wrong: they are manifest-driven (rows of Data Type Genome; folder from the third
+path component of File Name; file prefix = the manifest ID). Consequences recorded for the user: under A the bin
+files would need the sample as prefix or the scripts changed; under B the ID is the source and the isolate
+conventions carry over. No change made; decision pending.
