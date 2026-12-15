@@ -1,0 +1,213 @@
+from	to	kind
+20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R1.fastq.gz	20240529-EFP01/20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R1.fastq.gz	reads
+20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R1_reads_count.txt	20240529-EFP01/20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R1_reads_count.txt	read count
+20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R2.fastq.gz	20240529-EFP01/20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R2.fastq.gz	reads
+20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R2_reads_count.txt	20240529-EFP01/20240529-EFP01-F01/reads/illumina/20240529-EFP01-F01_R2_reads_count.txt	read count
+20240529-EFP01-F01/20240529-EFP01-F01_isolate_genomes.cov	20240529-EFP01/20240529-EFP01-F01/20240529-EFP01-F01_isolate_genomes.cov	coverage
+20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R1.fastq.gz	20240529-EFP01/20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R1.fastq.gz	reads
+20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R1_reads_count.txt	20240529-EFP01/20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R1_reads_count.txt	read count
+20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R2.fastq.gz	20240529-EFP01/20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R2.fastq.gz	reads
+20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R2_reads_count.txt	20240529-EFP01/20240529-EFP01-F8/reads/illumina/20240529-EFP01-F8_R2_reads_count.txt	read count
+20240529-EFP01-F8/20240529-EFP01-F8_isolate_genomes.cov	20240529-EFP01/20240529-EFP01-F8/20240529-EFP01-F8_isolate_genomes.cov	coverage
+20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R1.fastq.gz	20240529-L8-SZ2/20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R1.fastq.gz	reads
+20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R1_reads_count.txt	20240529-L8-SZ2/20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R1_reads_count.txt	read count
+20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R2.fastq.gz	20240529-L8-SZ2/20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R2.fastq.gz	reads
+20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R2_reads_count.txt	20240529-L8-SZ2/20240529-L8-SZ2-F01/reads/illumina/20240529-L8-SZ2-F01_R2_reads_count.txt	read count
+20240529-L8-SZ2-F01/20240529-L8-SZ2-F01_isolate_genomes.cov	20240529-L8-SZ2/20240529-L8-SZ2-F01/20240529-L8-SZ2-F01_isolate_genomes.cov	coverage
+20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R1.fastq.gz	20240529-L8-SZ2/20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R1.fastq.gz	reads
+20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R1_reads_count.txt	20240529-L8-SZ2/20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R1_reads_count.txt	read count
+20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R2.fastq.gz	20240529-L8-SZ2/20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R2.fastq.gz	reads
+20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R2_reads_count.txt	20240529-L8-SZ2/20240529-L8-SZ2-F8/reads/illumina/20240529-L8-SZ2-F8_R2_reads_count.txt	read count
+20240529-L8-SZ2-F8/20240529-L8-SZ2-F8_isolate_genomes.cov	20240529-L8-SZ2/20240529-L8-SZ2-F8/20240529-L8-SZ2-F8_isolate_genomes.cov	coverage
+20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R1.fastq.gz	20240529-M5-SZ2/20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R1.fastq.gz	reads
+20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R1_reads_count.txt	20240529-M5-SZ2/20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R1_reads_count.txt	read count
+20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R2.fastq.gz	20240529-M5-SZ2/20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R2.fastq.gz	reads
+20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R2_reads_count.txt	20240529-M5-SZ2/20240529-M5-SZ2-F01/reads/illumina/20240529-M5-SZ2-F01_R2_reads_count.txt	read count
+20240529-M5-SZ2-F01/20240529-M5-SZ2-F01_isolate_genomes.cov	20240529-M5-SZ2/20240529-M5-SZ2-F01/20240529-M5-SZ2-F01_isolate_genomes.cov	coverage
+20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R1.fastq.gz	20240529-M5-SZ2/20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R1.fastq.gz	reads
+20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R1_reads_count.txt	20240529-M5-SZ2/20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R1_reads_count.txt	read count
+20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R2.fastq.gz	20240529-M5-SZ2/20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R2.fastq.gz	reads
+20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R2_reads_count.txt	20240529-M5-SZ2/20240529-M5-SZ2-F8/reads/illumina/20240529-M5-SZ2-F8_R2_reads_count.txt	read count
+20240529-M5-SZ2-F8/20240529-M5-SZ2-F8_isolate_genomes.cov	20240529-M5-SZ2/20240529-M5-SZ2-F8/20240529-M5-SZ2-F8_isolate_genomes.cov	coverage
+20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R1.fastq.gz	20240529-U2-SZ2/20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R1.fastq.gz	reads
+20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R1_reads_count.txt	20240529-U2-SZ2/20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R1_reads_count.txt	read count
+20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R2.fastq.gz	20240529-U2-SZ2/20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R2.fastq.gz	reads
+20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R2_reads_count.txt	20240529-U2-SZ2/20240529-U2-SZ2-F01/reads/illumina/20240529-U2-SZ2-F01_R2_reads_count.txt	read count
+20240529-U2-SZ2-F01/20240529-U2-SZ2-F01_isolate_genomes.cov	20240529-U2-SZ2/20240529-U2-SZ2-F01/20240529-U2-SZ2-F01_isolate_genomes.cov	coverage
+20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R1.fastq.gz	20240529-U2-SZ2/20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R1.fastq.gz	reads
+20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R1_reads_count.txt	20240529-U2-SZ2/20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R1_reads_count.txt	read count
+20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R2.fastq.gz	20240529-U2-SZ2/20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R2.fastq.gz	reads
+20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R2_reads_count.txt	20240529-U2-SZ2/20240529-U2-SZ2-F8/reads/illumina/20240529-U2-SZ2-F8_R2_reads_count.txt	read count
+20240529-U2-SZ2-F8/20240529-U2-SZ2-F8_isolate_genomes.cov	20240529-U2-SZ2/20240529-U2-SZ2-F8/20240529-U2-SZ2-F8_isolate_genomes.cov	coverage
+DP16D-06-17-14/reads/illumina/DP16D-06-17-14_R1.fastq.gz	DP16D-06-17-14/DP16D-06-17-14-F02/reads/illumina/DP16D-06-17-14_R1.fastq.gz	reads
+DP16D-06-17-14/reads/illumina/DP16D-06-17-14_R1_reads_count.txt	DP16D-06-17-14/DP16D-06-17-14-F02/reads/illumina/DP16D-06-17-14_R1_reads_count.txt	read count
+DP16D-06-17-14/reads/illumina/DP16D-06-17-14_R2.fastq.gz	DP16D-06-17-14/DP16D-06-17-14-F02/reads/illumina/DP16D-06-17-14_R2.fastq.gz	reads
+DP16D-06-17-14/reads/illumina/DP16D-06-17-14_R2_reads_count.txt	DP16D-06-17-14/DP16D-06-17-14-F02/reads/illumina/DP16D-06-17-14_R2_reads_count.txt	read count
+DP16D-06-17-14/DP16D-06-17-14_isolate_genomes.cov	DP16D-06-17-14/DP16D-06-17-14-F02/DP16D-06-17-14-F02_isolate_genomes.cov	coverage
+FW021-06-16-14/reads/illumina/FW021-06-16-14_R1.fastq.gz	FW021-06-16-14/FW021-06-16-14-F02/reads/illumina/FW021-06-16-14_R1.fastq.gz	reads
+FW021-06-16-14/reads/illumina/FW021-06-16-14_R1_reads_count.txt	FW021-06-16-14/FW021-06-16-14-F02/reads/illumina/FW021-06-16-14_R1_reads_count.txt	read count
+FW021-06-16-14/reads/illumina/FW021-06-16-14_R2.fastq.gz	FW021-06-16-14/FW021-06-16-14-F02/reads/illumina/FW021-06-16-14_R2.fastq.gz	reads
+FW021-06-16-14/reads/illumina/FW021-06-16-14_R2_reads_count.txt	FW021-06-16-14/FW021-06-16-14-F02/reads/illumina/FW021-06-16-14_R2_reads_count.txt	read count
+FW021-06-16-14/FW021-06-16-14_isolate_genomes.cov	FW021-06-16-14/FW021-06-16-14-F02/FW021-06-16-14-F02_isolate_genomes.cov	coverage
+FW104-67-11-14-12/reads/illumina/FW104-67-11-14-12_R1.fastq.gz	FW104-67-11-14-12/FW104-67-11-14-12-F02/reads/illumina/FW104-67-11-14-12_R1.fastq.gz	reads
+FW104-67-11-14-12/reads/illumina/FW104-67-11-14-12_R1_reads_count.txt	FW104-67-11-14-12/FW104-67-11-14-12-F02/reads/illumina/FW104-67-11-14-12_R1_reads_count.txt	read count
+FW104-67-11-14-12/reads/illumina/FW104-67-11-14-12_R2.fastq.gz	FW104-67-11-14-12/FW104-67-11-14-12-F02/reads/illumina/FW104-67-11-14-12_R2.fastq.gz	reads
+FW104-67-11-14-12/reads/illumina/FW104-67-11-14-12_R2_reads_count.txt	FW104-67-11-14-12/FW104-67-11-14-12-F02/reads/illumina/FW104-67-11-14-12_R2_reads_count.txt	read count
+FW104-67-11-14-12/FW104-67-11-14-12_isolate_genomes.cov	FW104-67-11-14-12/FW104-67-11-14-12-F02/FW104-67-11-14-12-F02_isolate_genomes.cov	coverage
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F01-Rep1-Fields-DNA10_R1.fastq.gz	FW106-04-05-17-11/FW106-04-05-17-11-F01/reads/illumina/FW106-2017-04-05-F01-Rep1-Fields-DNA10_R1.fastq.gz	reads
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F01-Rep1-Fields-DNA10_R1_reads_count.txt	FW106-04-05-17-11/FW106-04-05-17-11-F01/reads/illumina/FW106-2017-04-05-F01-Rep1-Fields-DNA10_R1_reads_count.txt	read count
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F01-Rep1-Fields-DNA10_R2.fastq.gz	FW106-04-05-17-11/FW106-04-05-17-11-F01/reads/illumina/FW106-2017-04-05-F01-Rep1-Fields-DNA10_R2.fastq.gz	reads
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F01-Rep1-Fields-DNA10_R2_reads_count.txt	FW106-04-05-17-11/FW106-04-05-17-11-F01/reads/illumina/FW106-2017-04-05-F01-Rep1-Fields-DNA10_R2_reads_count.txt	read count
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F01-Rep2-Fields-DNA10_R1.fastq.gz	FW106-04-05-17-11/FW106-04-05-17-11-F01/reads/illumina/FW106-2017-04-05-F01-Rep2-Fields-DNA10_R1.fastq.gz	reads
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F01-Rep2-Fields-DNA10_R1_reads_count.txt	FW106-04-05-17-11/FW106-04-05-17-11-F01/reads/illumina/FW106-2017-04-05-F01-Rep2-Fields-DNA10_R1_reads_count.txt	read count
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F01-Rep2-Fields-DNA10_R2.fastq.gz	FW106-04-05-17-11/FW106-04-05-17-11-F01/reads/illumina/FW106-2017-04-05-F01-Rep2-Fields-DNA10_R2.fastq.gz	reads
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F01-Rep2-Fields-DNA10_R2_reads_count.txt	FW106-04-05-17-11/FW106-04-05-17-11-F01/reads/illumina/FW106-2017-04-05-F01-Rep2-Fields-DNA10_R2_reads_count.txt	read count
+FW106-04-05-17-11/FW106-04-05-17-11_isolate_genomes.cov	FW106-04-05-17-11/FW106-04-05-17-11-F01/FW106-04-05-17-11-F01_isolate_genomes.cov	coverage (from one library only; to be recomputed from all)
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Fields-DNA50_R1.fastq.gz	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Fields-DNA50_R1.fastq.gz	reads
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Fields-DNA50_R1_reads_count.txt	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Fields-DNA50_R1_reads_count.txt	read count
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Fields-DNA50_R2.fastq.gz	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Fields-DNA50_R2.fastq.gz	reads
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Fields-DNA50_R2_reads_count.txt	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Fields-DNA50_R2_reads_count.txt	read count
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Rep1-Fields-DNA10_R1.fastq.gz	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Rep1-Fields-DNA10_R1.fastq.gz	reads
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Rep1-Fields-DNA10_R1_reads_count.txt	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Rep1-Fields-DNA10_R1_reads_count.txt	read count
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Rep1-Fields-DNA10_R2.fastq.gz	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Rep1-Fields-DNA10_R2.fastq.gz	reads
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Rep1-Fields-DNA10_R2_reads_count.txt	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Rep1-Fields-DNA10_R2_reads_count.txt	read count
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Rep2-Fields-DNA10_R1.fastq.gz	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Rep2-Fields-DNA10_R1.fastq.gz	reads
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Rep2-Fields-DNA10_R1_reads_count.txt	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Rep2-Fields-DNA10_R1_reads_count.txt	read count
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Rep2-Fields-DNA10_R2.fastq.gz	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Rep2-Fields-DNA10_R2.fastq.gz	reads
+FW106-04-05-17-11/reads/illumina/FW106-2017-04-05-F02-Rep2-Fields-DNA10_R2_reads_count.txt	FW106-04-05-17-11/FW106-04-05-17-11-F02/reads/illumina/FW106-2017-04-05-F02-Rep2-Fields-DNA10_R2_reads_count.txt	read count
+FW106-04-05-17-2/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA10_R1.fastq.gz	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA10_R1.fastq.gz	reads
+FW106-04-05-17-2/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA10_R1_reads_count.txt	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA10_R1_reads_count.txt	read count
+FW106-04-05-17-2/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA10_R2.fastq.gz	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA10_R2.fastq.gz	reads
+FW106-04-05-17-2/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA10_R2_reads_count.txt	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA10_R2_reads_count.txt	read count
+FW106-04-05-17-2/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA50_R1.fastq.gz	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA50_R1.fastq.gz	reads
+FW106-04-05-17-2/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA50_R1_reads_count.txt	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA50_R1_reads_count.txt	read count
+FW106-04-05-17-2/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA50_R2.fastq.gz	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA50_R2.fastq.gz	reads
+FW106-04-05-17-2/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA50_R2_reads_count.txt	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA50_R2_reads_count.txt	read count
+FW106-04-05-17-2/FW106-04-05-17-2_isolate_genomes.cov	FW106-04-05-17-2/FW106-04-05-17-2-F02/FW106-04-05-17-2-F02_isolate_genomes.cov	coverage (from one library only; to be recomputed from all)
+FW106-06-09-14/reads/illumina/FW106-06-09-14_R1.fastq.gz	FW106-06-09-14/FW106-06-09-14-F02/reads/illumina/FW106-06-09-14_R1.fastq.gz	reads
+FW106-06-09-14/reads/illumina/FW106-06-09-14_R1_reads_count.txt	FW106-06-09-14/FW106-06-09-14-F02/reads/illumina/FW106-06-09-14_R1_reads_count.txt	read count
+FW106-06-09-14/reads/illumina/FW106-06-09-14_R2.fastq.gz	FW106-06-09-14/FW106-06-09-14-F02/reads/illumina/FW106-06-09-14_R2.fastq.gz	reads
+FW106-06-09-14/reads/illumina/FW106-06-09-14_R2_reads_count.txt	FW106-06-09-14/FW106-06-09-14-F02/reads/illumina/FW106-06-09-14_R2_reads_count.txt	read count
+FW106-06-09-14/FW106-06-09-14_isolate_genomes.cov	FW106-06-09-14/FW106-06-09-14-F02/FW106-06-09-14-F02_isolate_genomes.cov	coverage
+FW106-061015/reads/illumina/FW106-06-10-15-0.2-deep_R1.fastq.gz	FW106-061015/FW106-061015-F02/reads/illumina/FW106-06-10-15-0.2-deep_R1.fastq.gz	reads
+FW106-061015/reads/illumina/FW106-06-10-15-0.2-deep_R1_reads_count.txt	FW106-061015/FW106-061015-F02/reads/illumina/FW106-06-10-15-0.2-deep_R1_reads_count.txt	read count
+FW106-061015/reads/illumina/FW106-06-10-15-0.2-deep_R2.fastq.gz	FW106-061015/FW106-061015-F02/reads/illumina/FW106-06-10-15-0.2-deep_R2.fastq.gz	reads
+FW106-061015/reads/illumina/FW106-06-10-15-0.2-deep_R2_reads_count.txt	FW106-061015/FW106-061015-F02/reads/illumina/FW106-06-10-15-0.2-deep_R2_reads_count.txt	read count
+FW106-061015/FW106-061015_isolate_genomes.cov	FW106-061015/FW106-061015-F02/FW106-061015-F02_isolate_genomes.cov	coverage (from one library only; to be recomputed from all)
+FW106-061015/reads/illumina/FW106-06-10-15-10-deep_R1.fastq.gz	FW106-061015/FW106-061015-F10/reads/illumina/FW106-06-10-15-10-deep_R1.fastq.gz	reads
+FW106-061015/reads/illumina/FW106-06-10-15-10-deep_R1_reads_count.txt	FW106-061015/FW106-061015-F10/reads/illumina/FW106-06-10-15-10-deep_R1_reads_count.txt	read count
+FW106-061015/reads/illumina/FW106-06-10-15-10-deep_R2.fastq.gz	FW106-061015/FW106-061015-F10/reads/illumina/FW106-06-10-15-10-deep_R2.fastq.gz	reads
+FW106-061015/reads/illumina/FW106-06-10-15-10-deep_R2_reads_count.txt	FW106-061015/FW106-061015-F10/reads/illumina/FW106-06-10-15-10-deep_R2_reads_count.txt	read count
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F01-Fields-DNA10_R1.fastq.gz	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F01/reads/illumina/FW115-24-2017-04-05-F01-Fields-DNA10_R1.fastq.gz	reads
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F01-Fields-DNA10_R1_reads_count.txt	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F01/reads/illumina/FW115-24-2017-04-05-F01-Fields-DNA10_R1_reads_count.txt	read count
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F01-Fields-DNA10_R2.fastq.gz	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F01/reads/illumina/FW115-24-2017-04-05-F01-Fields-DNA10_R2.fastq.gz	reads
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F01-Fields-DNA10_R2_reads_count.txt	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F01/reads/illumina/FW115-24-2017-04-05-F01-Fields-DNA10_R2_reads_count.txt	read count
+FW115-24-04-05-17-11/FW115-24-04-05-17-11_isolate_genomes.cov	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F01/FW115-24-04-05-17-11-F01_isolate_genomes.cov	coverage (from one library only; to be recomputed from all)
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Fields-DNA50_R1.fastq.gz	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Fields-DNA50_R1.fastq.gz	reads
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Fields-DNA50_R1_reads_count.txt	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Fields-DNA50_R1_reads_count.txt	read count
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Fields-DNA50_R2.fastq.gz	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Fields-DNA50_R2.fastq.gz	reads
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Fields-DNA50_R2_reads_count.txt	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Fields-DNA50_R2_reads_count.txt	read count
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Rep1-Fields-DNA10_R1.fastq.gz	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1-Fields-DNA10_R1.fastq.gz	reads
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Rep1-Fields-DNA10_R1_reads_count.txt	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1-Fields-DNA10_R1_reads_count.txt	read count
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Rep1-Fields-DNA10_R2.fastq.gz	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1-Fields-DNA10_R2.fastq.gz	reads
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Rep1-Fields-DNA10_R2_reads_count.txt	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1-Fields-DNA10_R2_reads_count.txt	read count
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Rep2-Fields-DNA10_R1.fastq.gz	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep2-Fields-DNA10_R1.fastq.gz	reads
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Rep2-Fields-DNA10_R1_reads_count.txt	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep2-Fields-DNA10_R1_reads_count.txt	read count
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Rep2-Fields-DNA10_R2.fastq.gz	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep2-Fields-DNA10_R2.fastq.gz	reads
+FW115-24-04-05-17-11/reads/illumina/FW115-24-2017-04-05-F02-Rep2-Fields-DNA10_R2_reads_count.txt	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep2-Fields-DNA10_R2_reads_count.txt	read count
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Arkin-DNA50_R1.fastq.gz	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Arkin-DNA50_R1.fastq.gz	reads
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Arkin-DNA50_R1_reads_count.txt	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Arkin-DNA50_R1_reads_count.txt	read count
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Arkin-DNA50_R2.fastq.gz	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Arkin-DNA50_R2.fastq.gz	reads
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Arkin-DNA50_R2_reads_count.txt	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Arkin-DNA50_R2_reads_count.txt	read count
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Rep1A-Arkin-DNA10_R1.fastq.gz	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1A-Arkin-DNA10_R1.fastq.gz	reads
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Rep1A-Arkin-DNA10_R1_reads_count.txt	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1A-Arkin-DNA10_R1_reads_count.txt	read count
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Rep1A-Arkin-DNA10_R2.fastq.gz	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1A-Arkin-DNA10_R2.fastq.gz	reads
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Rep1A-Arkin-DNA10_R2_reads_count.txt	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1A-Arkin-DNA10_R2_reads_count.txt	read count
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Rep1B-Arkin-DNA10_R1.fastq.gz	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1B-Arkin-DNA10_R1.fastq.gz	reads
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Rep1B-Arkin-DNA10_R1_reads_count.txt	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1B-Arkin-DNA10_R1_reads_count.txt	read count
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Rep1B-Arkin-DNA10_R2.fastq.gz	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1B-Arkin-DNA10_R2.fastq.gz	reads
+FW115-24-04-05-17-2/reads/illumina/FW115-24-2017-04-05-F02-Rep1B-Arkin-DNA10_R2_reads_count.txt	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/reads/illumina/FW115-24-2017-04-05-F02-Rep1B-Arkin-DNA10_R2_reads_count.txt	read count
+FW115-24-04-05-17-2/FW115-24-04-05-17-2_isolate_genomes.cov	FW115-24-04-05-17-2/FW115-24-04-05-17-2-F02/FW115-24-04-05-17-2-F02_isolate_genomes.cov	coverage (from one library only; to be recomputed from all)
+FW215-06-09-14/reads/illumina/FW215-06-09-14_R1.fastq.gz	FW215-06-09-14/FW215-06-09-14-F02/reads/illumina/FW215-06-09-14_R1.fastq.gz	reads
+FW215-06-09-14/reads/illumina/FW215-06-09-14_R1_reads_count.txt	FW215-06-09-14/FW215-06-09-14-F02/reads/illumina/FW215-06-09-14_R1_reads_count.txt	read count
+FW215-06-09-14/reads/illumina/FW215-06-09-14_R2.fastq.gz	FW215-06-09-14/FW215-06-09-14-F02/reads/illumina/FW215-06-09-14_R2.fastq.gz	reads
+FW215-06-09-14/reads/illumina/FW215-06-09-14_R2_reads_count.txt	FW215-06-09-14/FW215-06-09-14-F02/reads/illumina/FW215-06-09-14_R2_reads_count.txt	read count
+FW215-06-09-14/FW215-06-09-14_isolate_genomes.cov	FW215-06-09-14/FW215-06-09-14-F02/FW215-06-09-14-F02_isolate_genomes.cov	coverage
+FW300-05-07-14-1/reads/illumina/FW300-05-07-14_R1.fastq.gz	FW300-05-07-14-1/FW300-05-07-14-1-F02/reads/illumina/FW300-05-07-14_R1.fastq.gz	reads
+FW300-05-07-14-1/reads/illumina/FW300-05-07-14_R1_reads_count.txt	FW300-05-07-14-1/FW300-05-07-14-1-F02/reads/illumina/FW300-05-07-14_R1_reads_count.txt	read count
+FW300-05-07-14-1/reads/illumina/FW300-05-07-14_R2.fastq.gz	FW300-05-07-14-1/FW300-05-07-14-1-F02/reads/illumina/FW300-05-07-14_R2.fastq.gz	reads
+FW300-05-07-14-1/reads/illumina/FW300-05-07-14_R2_reads_count.txt	FW300-05-07-14-1/FW300-05-07-14-1-F02/reads/illumina/FW300-05-07-14_R2_reads_count.txt	read count
+FW300-05-07-14-1/FW300-05-07-14-1_isolate_genomes.cov	FW300-05-07-14-1/FW300-05-07-14-1-F02/FW300-05-07-14-1-F02_isolate_genomes.cov	coverage
+FW301-05-07-14-1/reads/illumina/FW301-05-07-14_R1.fastq.gz	FW301-05-07-14-1/FW301-05-07-14-1-F02/reads/illumina/FW301-05-07-14_R1.fastq.gz	reads
+FW301-05-07-14-1/reads/illumina/FW301-05-07-14_R1_reads_count.txt	FW301-05-07-14-1/FW301-05-07-14-1-F02/reads/illumina/FW301-05-07-14_R1_reads_count.txt	read count
+FW301-05-07-14-1/reads/illumina/FW301-05-07-14_R2.fastq.gz	FW301-05-07-14-1/FW301-05-07-14-1-F02/reads/illumina/FW301-05-07-14_R2.fastq.gz	reads
+FW301-05-07-14-1/reads/illumina/FW301-05-07-14_R2_reads_count.txt	FW301-05-07-14-1/FW301-05-07-14-1-F02/reads/illumina/FW301-05-07-14_R2_reads_count.txt	read count
+FW301-05-07-14-1/FW301-05-07-14-1_isolate_genomes.cov	FW301-05-07-14-1/FW301-05-07-14-1-F02/FW301-05-07-14-1-F02_isolate_genomes.cov	coverage
+FW301-061015/reads/illumina/FW301-06-10-15-0.2-deep_R1.fastq.gz	FW301-061015/FW301-061015-F02/reads/illumina/FW301-06-10-15-0.2-deep_R1.fastq.gz	reads
+FW301-061015/reads/illumina/FW301-06-10-15-0.2-deep_R1_reads_count.txt	FW301-061015/FW301-061015-F02/reads/illumina/FW301-06-10-15-0.2-deep_R1_reads_count.txt	read count
+FW301-061015/reads/illumina/FW301-06-10-15-0.2-deep_R2.fastq.gz	FW301-061015/FW301-061015-F02/reads/illumina/FW301-06-10-15-0.2-deep_R2.fastq.gz	reads
+FW301-061015/reads/illumina/FW301-06-10-15-0.2-deep_R2_reads_count.txt	FW301-061015/FW301-061015-F02/reads/illumina/FW301-06-10-15-0.2-deep_R2_reads_count.txt	read count
+FW301-061015/FW301-061015_isolate_genomes.cov	FW301-061015/FW301-061015-F02/FW301-061015-F02_isolate_genomes.cov	coverage (from one library only; to be recomputed from all)
+FW301-061015/reads/illumina/FW301-06-10-15-10-deep_R1.fastq.gz	FW301-061015/FW301-061015-F10/reads/illumina/FW301-06-10-15-10-deep_R1.fastq.gz	reads
+FW301-061015/reads/illumina/FW301-06-10-15-10-deep_R1_reads_count.txt	FW301-061015/FW301-061015-F10/reads/illumina/FW301-06-10-15-10-deep_R1_reads_count.txt	read count
+FW301-061015/reads/illumina/FW301-06-10-15-10-deep_R2.fastq.gz	FW301-061015/FW301-061015-F10/reads/illumina/FW301-06-10-15-10-deep_R2.fastq.gz	reads
+FW301-061015/reads/illumina/FW301-06-10-15-10-deep_R2_reads_count.txt	FW301-061015/FW301-061015-F10/reads/illumina/FW301-06-10-15-10-deep_R2_reads_count.txt	read count
+FW305-05-07-14-1/reads/illumina/FW305-05-07-14_R1.fastq.gz	FW305-05-07-14-1/FW305-05-07-14-1-F02/reads/illumina/FW305-05-07-14_R1.fastq.gz	reads
+FW305-05-07-14-1/reads/illumina/FW305-05-07-14_R1_reads_count.txt	FW305-05-07-14-1/FW305-05-07-14-1-F02/reads/illumina/FW305-05-07-14_R1_reads_count.txt	read count
+FW305-05-07-14-1/reads/illumina/FW305-05-07-14_R2.fastq.gz	FW305-05-07-14-1/FW305-05-07-14-1-F02/reads/illumina/FW305-05-07-14_R2.fastq.gz	reads
+FW305-05-07-14-1/reads/illumina/FW305-05-07-14_R2_reads_count.txt	FW305-05-07-14-1/FW305-05-07-14-1-F02/reads/illumina/FW305-05-07-14_R2_reads_count.txt	read count
+FW305-05-07-14-1/FW305-05-07-14-1_isolate_genomes.cov	FW305-05-07-14-1/FW305-05-07-14-1-F02/FW305-05-07-14-1-F02_isolate_genomes.cov	coverage
+FW602-26-06-10-14/reads/illumina/FW602-26-06-10-14_R1.fastq.gz	FW602-26-06-10-14/FW602-26-06-10-14-F02/reads/illumina/FW602-26-06-10-14_R1.fastq.gz	reads
+FW602-26-06-10-14/reads/illumina/FW602-26-06-10-14_R1_reads_count.txt	FW602-26-06-10-14/FW602-26-06-10-14-F02/reads/illumina/FW602-26-06-10-14_R1_reads_count.txt	read count
+FW602-26-06-10-14/reads/illumina/FW602-26-06-10-14_R2.fastq.gz	FW602-26-06-10-14/FW602-26-06-10-14-F02/reads/illumina/FW602-26-06-10-14_R2.fastq.gz	reads
+FW602-26-06-10-14/reads/illumina/FW602-26-06-10-14_R2_reads_count.txt	FW602-26-06-10-14/FW602-26-06-10-14-F02/reads/illumina/FW602-26-06-10-14_R2_reads_count.txt	read count
+FW602-26-06-10-14/FW602-26-06-10-14_isolate_genomes.cov	FW602-26-06-10-14/FW602-26-06-10-14-F02/FW602-26-06-10-14-F02_isolate_genomes.cov	coverage
+GW199-42-1-28-13/reads/illumina/GW199-42-1-28-13_R1.fastq.gz	GW199-42-1-28-13/GW199-42-1-28-13-F02/reads/illumina/GW199-42-1-28-13_R1.fastq.gz	reads
+GW199-42-1-28-13/reads/illumina/GW199-42-1-28-13_R1_reads_count.txt	GW199-42-1-28-13/GW199-42-1-28-13-F02/reads/illumina/GW199-42-1-28-13_R1_reads_count.txt	read count
+GW199-42-1-28-13/reads/illumina/GW199-42-1-28-13_R2.fastq.gz	GW199-42-1-28-13/GW199-42-1-28-13-F02/reads/illumina/GW199-42-1-28-13_R2.fastq.gz	reads
+GW199-42-1-28-13/reads/illumina/GW199-42-1-28-13_R2_reads_count.txt	GW199-42-1-28-13/GW199-42-1-28-13-F02/reads/illumina/GW199-42-1-28-13_R2_reads_count.txt	read count
+GW199-42-1-28-13/GW199-42-1-28-13_isolate_genomes.cov	GW199-42-1-28-13/GW199-42-1-28-13-F02/GW199-42-1-28-13-F02_isolate_genomes.cov	coverage
+GW271-03-29-17-2/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA10_R1.fastq.gz	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA10_R1.fastq.gz	reads
+GW271-03-29-17-2/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA10_R1_reads_count.txt	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA10_R1_reads_count.txt	read count
+GW271-03-29-17-2/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA10_R2.fastq.gz	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA10_R2.fastq.gz	reads
+GW271-03-29-17-2/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA10_R2_reads_count.txt	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA10_R2_reads_count.txt	read count
+GW271-03-29-17-2/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA50_R1.fastq.gz	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA50_R1.fastq.gz	reads
+GW271-03-29-17-2/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA50_R1_reads_count.txt	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA50_R1_reads_count.txt	read count
+GW271-03-29-17-2/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA50_R2.fastq.gz	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA50_R2.fastq.gz	reads
+GW271-03-29-17-2/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA50_R2_reads_count.txt	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA50_R2_reads_count.txt	read count
+GW271-03-29-17-2/GW271-03-29-17-2_isolate_genomes.cov	GW271-03-29-17-2/GW271-03-29-17-2-F02/GW271-03-29-17-2-F02_isolate_genomes.cov	coverage (from one library only; to be recomputed from all)
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Fields-DNA50_R1.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Fields-DNA50_R1.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Fields-DNA50_R1_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Fields-DNA50_R1_reads_count.txt	read count
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Fields-DNA50_R2.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Fields-DNA50_R2.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Fields-DNA50_R2_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Fields-DNA50_R2_reads_count.txt	read count
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Rep1-Fields-DNA10_R1.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Rep1-Fields-DNA10_R1.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Rep1-Fields-DNA10_R1_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Rep1-Fields-DNA10_R1_reads_count.txt	read count
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Rep1-Fields-DNA10_R2.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Rep1-Fields-DNA10_R2.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Rep1-Fields-DNA10_R2_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Rep1-Fields-DNA10_R2_reads_count.txt	read count
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Rep2-Fields-DNA10_R1.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Rep2-Fields-DNA10_R1.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Rep2-Fields-DNA10_R1_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Rep2-Fields-DNA10_R1_reads_count.txt	read count
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Rep2-Fields-DNA10_R2.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Rep2-Fields-DNA10_R2.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Rep2-Fields-DNA10_R2_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Rep2-Fields-DNA10_R2_reads_count.txt	read count
+GW271-03-29-17-5/GW271-03-29-17-5_isolate_genomes.cov	GW271-03-29-17-5/GW271-03-29-17-5-F01/GW271-03-29-17-5-F01_isolate_genomes.cov	coverage (from one library only; to be recomputed from all)
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Fields-DNA50_R1.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Fields-DNA50_R1.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Fields-DNA50_R1_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Fields-DNA50_R1_reads_count.txt	read count
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Fields-DNA50_R2.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Fields-DNA50_R2.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Fields-DNA50_R2_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Fields-DNA50_R2_reads_count.txt	read count
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Rep1-Fields-DNA10_R1.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Rep1-Fields-DNA10_R1.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Rep1-Fields-DNA10_R1_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Rep1-Fields-DNA10_R1_reads_count.txt	read count
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Rep1-Fields-DNA10_R2.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Rep1-Fields-DNA10_R2.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Rep1-Fields-DNA10_R2_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Rep1-Fields-DNA10_R2_reads_count.txt	read count
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Rep2-Fields-DNA10_R1.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Rep2-Fields-DNA10_R1.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Rep2-Fields-DNA10_R1_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Rep2-Fields-DNA10_R1_reads_count.txt	read count
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Rep2-Fields-DNA10_R2.fastq.gz	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Rep2-Fields-DNA10_R2.fastq.gz	reads
+GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F02-Rep2-Fields-DNA10_R2_reads_count.txt	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Rep2-Fields-DNA10_R2_reads_count.txt	read count
+GW715-65-2-12-13/reads/illumina/GW715-65-2-12-13_R1.fastq.gz	GW715-65-2-12-13/GW715-65-2-12-13-F02/reads/illumina/GW715-65-2-12-13_R1.fastq.gz	reads
+GW715-65-2-12-13/reads/illumina/GW715-65-2-12-13_R1_reads_count.txt	GW715-65-2-12-13/GW715-65-2-12-13-F02/reads/illumina/GW715-65-2-12-13_R1_reads_count.txt	read count
+GW715-65-2-12-13/reads/illumina/GW715-65-2-12-13_R2.fastq.gz	GW715-65-2-12-13/GW715-65-2-12-13-F02/reads/illumina/GW715-65-2-12-13_R2.fastq.gz	reads
+GW715-65-2-12-13/reads/illumina/GW715-65-2-12-13_R2_reads_count.txt	GW715-65-2-12-13/GW715-65-2-12-13-F02/reads/illumina/GW715-65-2-12-13_R2_reads_count.txt	read count
+GW715-65-2-12-13/GW715-65-2-12-13_isolate_genomes.cov	GW715-65-2-12-13/GW715-65-2-12-13-F02/GW715-65-2-12-13-F02_isolate_genomes.cov	coverage
+GW928-54-2-11-13/reads/illumina/GW928-54-2-11-13_R1.fastq.gz	GW928-54-2-11-13/GW928-54-2-11-13-F02/reads/illumina/GW928-54-2-11-13_R1.fastq.gz	reads
+GW928-54-2-11-13/reads/illumina/GW928-54-2-11-13_R1_reads_count.txt	GW928-54-2-11-13/GW928-54-2-11-13-F02/reads/illumina/GW928-54-2-11-13_R1_reads_count.txt	read count
+GW928-54-2-11-13/reads/illumina/GW928-54-2-11-13_R2.fastq.gz	GW928-54-2-11-13/GW928-54-2-11-13-F02/reads/illumina/GW928-54-2-11-13_R2.fastq.gz	reads
+GW928-54-2-11-13/reads/illumina/GW928-54-2-11-13_R2_reads_count.txt	GW928-54-2-11-13/GW928-54-2-11-13-F02/reads/illumina/GW928-54-2-11-13_R2_reads_count.txt	read count
+GW928-54-2-11-13/GW928-54-2-11-13_isolate_genomes.cov	GW928-54-2-11-13/GW928-54-2-11-13-F02/GW928-54-2-11-13-F02_isolate_genomes.cov	coverage

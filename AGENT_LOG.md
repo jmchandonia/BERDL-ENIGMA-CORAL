@@ -3473,3 +3473,15 @@ its sample dimension to CORAL Samples by the EDR folder name and is built by the
 (`update_genome_bricks.sh`, clearinghouse repository). Five sample folders hold two fractions (FW106-061015,
 FW301-061015, FW106-04-05-17-11, GW271-03-29-17-5, FW115-24-04-05-17-11); 33 folders hold more than one library.
 Implications reported to the user; no files changed.
+
+## 2026-12-15 EDR metagenome restructure planned (dry run); communities checked
+
+User decisions: single-fraction water samples are nested under a source folder; the isolate coverage brick links to
+Communities. Checked CORAL: none of the 130 Communities on the EDR metagenome samples covers more than one filter
+size. Twelve Reads (the Tian 2020 libraries) are recorded as sequenced from both the 0.2 and 10 um communities,
+which the paper contradicts; the 2017 water samples have no fraction-level Community (theirs are per library and
+not attached to the sample); sediment has one Community named for the sample; the 2024 fractions each have one.
+Convention section 3 rewritten to the agreed layout. `tools/plan_edr_metagenome_restructure.py` (read-only) wrote
+`edr_changes/metagenome_restructure_20261215/`: 64 folders become 60 sample folders with 69 sources (36 without
+fraction, 20 F02, 7 F01, 4 F8, 2 F10); 212 files move (92 read files, 92 count files, 28 coverage files), 492
+stay; 92 of 338 manifest rows are rewritten. Nothing moved.

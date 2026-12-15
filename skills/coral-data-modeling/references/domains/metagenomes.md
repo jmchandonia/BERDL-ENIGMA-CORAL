@@ -105,15 +105,28 @@ library codes) and public accessions are kept as searchable attributes.
 
 ## 3. Files in the EDR
 
-Existing and unchanged: `shotgun_metagenomics/<sample>/reads/<technology>/`
-and `enrichments/<campaign>/reads/<technology>/`.
-
-New, in a folder named as for isolates, inside the folder that already holds
-the reads:
+The area has one folder per sample. Where the sample has filter fractions,
+each source (sample + fraction) has its own folder beneath it, holding that
+fraction's reads, assemblies and isolate-coverage file. A sample with no
+fractions (sediment) has no extra level.
 
 ```
-shotgun_metagenomics/<sample>/assembliesAndAnnotations/     in the sample's folder, beside its reads/
-enrichments/<campaign>/assembliesAndAnnotations/            one folder per campaign, many sources inside
+shotgun_metagenomics/
+  <sample>/                               sample with no fractions
+    reads/<technology>/
+    assembliesAndAnnotations/
+    <sample>_isolate_genomes.cov
+  <sample>/                               sample with fractions
+    <source>/                             one per fraction sequenced, even when only one was
+      reads/<technology>/
+      assembliesAndAnnotations/
+      <source>_isolate_genomes.cov
+    assembliesAndAnnotations/             only for an assembly that pools the sample's fractions
+  <pool name>/                            an assembly pooling several samples: its own folder, no reads
+    assembliesAndAnnotations/
+enrichments/<campaign>/assembliesAndAnnotations/     one folder per campaign, many sources inside
+
+Inside every assembliesAndAnnotations/:
 
   <source>.a1/
     <source>.a1_contigs.fasta
@@ -132,13 +145,16 @@ enrichments/<campaign>/assembliesAndAnnotations/            one folder per campa
                                                gene calls only; the contigs file is in .mag1.1
 ```
 
-- There is one folder per sample, not per source. The fraction is part of the
-  assembly's name, not of the folder: `FW106-06-09-14/assembliesAndAnnotations/
-  FW106-06-09-14-F02.a1/`. A sample sequenced in two fractions holds both
-  fractions' assemblies, and any assembly of the pooled fractions, in its one
-  folder (`FW106-061015/assembliesAndAnnotations/` holds `FW106-061015-F02.a1`
-  and `FW106-061015-F10.a1`). Where the EDR already has a reads folder per
-  fraction (the 2024 filter samples), that folder is used.
+- The top level is always the sample as collected. Where a campaign made each
+  fraction its own Sample (the 2024 filter samples), the top level is the
+  parent sample and the fraction Samples are the source folders beneath it.
+- A water sample with one fraction sequenced is still nested
+  (`FW106-06-09-14/FW106-06-09-14-F02/`), so a second fraction never forces a
+  move.
+- All raw libraries in one source folder are the same community and are pooled
+  by anything that maps or counts per source (isolate coverage in particular).
+- A Community in CORAL corresponds to one source and is named for it; results
+  per source (such as isolate coverage) link to that Community.
 - Every bin has its own folder and contigs file, as raw bins are stored
   everywhere else (one FASTA per bin from MetaBAT2, a folder per bin from
   anvi'o) and as the genome scripts expect. `bins.tsv` is a generated index
@@ -160,8 +176,9 @@ Same six columns as now (ID, Date, Data Type, File Name, Method, Inputs).
 | Bin | bin | the bin's contigs file | the assembly's contigs file |
 | Genome | MAG genome version | the gene-call file | the MAG's contigs file |
 
-- ID is the sample (the folder), as for its reads. Date is when the object was
-  made, not when it was copied.
+- ID is the sample (the top-level folder); the source is the second component
+  of File Name where there is one. Date is when the object was made, not when
+  it was copied.
 - Method is the registration script that placed the file. Tools and settings
   belong in the CORAL protocol.
 - Inputs carry the lineage (what each file was made from), so the inputs and
