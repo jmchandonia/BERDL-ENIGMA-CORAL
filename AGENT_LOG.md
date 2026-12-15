@@ -3584,3 +3584,16 @@ written from KBase's recorded parameters, 680 processes (44 Reads Processing, 23
 295 Promote Bin, 295 Genome Annotation), 1,409 manifest rows. Builder checks: every raw library is an existing
 CORAL Reads record; no new name exists in CORAL. Nothing downloaded; the KBase download and registration script
 is not written yet. The draft folder was replaced by this package.
+
+## 2026-12-15 batch 2: KBase download script written, tested, full download started (staging only)
+
+With the user's go-ahead. `tools/register_chivian_2022_kbase.py` fetches into a staging copy of the EDR layout
+(`/scratch/jmc/edr_staging_batch2`), with the KBase token read from the repository `.env`: reads from the blob
+store (size and MD5 checked), assembly FASTA (contig count checked), one FASTA per DAS Tool bin cut from the staged
+assembly (every contig in the assembly, none in two bins), each MAG's KBase-extracted assembly (must equal its
+bin's sequences), and for each RAST genome a GFF3, protein FASTA and gene FASTA written from the genome object
+(RAST genomes have no GenBank file in KBase, so the package now registers `<mag>_RAST.gff`). Tested on the
+smallest narrative (106662, without reads): assembly 58 contigs, one bin, MAG identical to its bin, 3,906 CDS;
+0 problems. Full download started in the background (log `/scratch/jmc/edr_staging_batch2.log`). Nothing written
+to the EDR for batch 2; the copy to dipa and the manifest rows wait for the staged files to be checked and for the
+user's OK.

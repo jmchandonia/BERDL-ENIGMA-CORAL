@@ -144,8 +144,8 @@ def main():
                 procs["Promote Bin"].append(dict(process="Promote Bin", person=PERSON, campaign=CAMPAIGN, protocol="chivian-2022-checkm-hq-promotion",
                                                  date_start=hqdate, date_end=hqdate, input_objects=[f"Bin: {bn}"], output_objects=[f"Assembly: {mn}"]))
                 if len(gen) == 1:
-                    g = gen[0]; gf = f"{mdir}/{mn}.gbff"; gref = f"{a['ws']}/{g[0]}/{g[4]}"
-                    plan.append((f"KBase: {gref}", "genome (GenBank file)", gf))
+                    g = gen[0]; gf = f"{mdir}/{mn}_RAST.gff"; gref = f"{a['ws']}/{g[0]}/{g[4]}"
+                    plan.append((f"KBase: {gref}", "genome (GFF, proteins and genes written from the KBase genome object)", gf))
                     manifest.append((sample, g[3], "Genome", gf, METHOD, f"{mf}; KBase: {gref}"))
                     names.append(("MAG genome", src, g[1], f"{mn}.1", g[5].get("Number contigs"), g[5].get("Number of CDS"), gref))
                     S["Genome"].append({"name": f"{mn}.1", "n_contigs": int(g[5]["Number contigs"]), "n_features": int(g[5].get("Number of CDS") or 0), "link": URL + gf})
