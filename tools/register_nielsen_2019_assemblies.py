@@ -12,7 +12,7 @@ supplies edr/plan.tsv (source on ipa -> destination), edr/manifest_rows.tsv and 
 Rules: a destination that exists is never overwritten (same size: skipped; different size: reported and left alone);
 files are written under a temporary name and renamed when complete; manifest rows are appended only when every file
 of the plan is in place, and only rows not already present; the manifest is copied to manifest-<yymmdd>.tsv first.
-Sources are pulled from ipa over ssh (rsync, or tar for members of Lauren Lui's archive).
+Sources are pulled from ipa over ssh (rsync per file; Lauren Lui's archive is fetched once to /tmp and read locally).
 """
 import csv, collections, gzip, os, shutil, subprocess, sys, time
 
@@ -27,17 +27,33 @@ def run(cmd, out=None):
             subprocess.run(cmd, check=True, stdout=h)
 
 
+SSH = ["ssh", "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/edr-reg-%r@%h-%p", "-o", "ControlPersist=600", "-o", "BatchMode=yes"]
+_archives = {}
+
+
+def archive(host_archive):
+    """Fetch an archive from the source host once, to a temporary file here, and open it."""
+    if host_archive not in _archives:
+        import tarfile, tempfile
+        host, path = host_archive.split(":", 1)
+        tmp = tempfile.NamedTemporaryFile(prefix="edr-reg-", suffix=".tgz", dir="/tmp", delete=False).name
+        run(SSH + [host, f"cat '{path}'"], out=tmp)
+        _archives[host_archive] = (tmp, tarfile.open(tmp))
+    return _archives[host_archive][1]
+
+
 def fetch(src, dest, action):
     tmp = dest + ".part"
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     if "::" in src:                                   # host:archive::member
-        host_archive, member = src.split("::"); host, archive = host_archive.split(":", 1)
-        run(["ssh", host, f"tar xzOf '{archive}' '{member}'"], out=tmp)
+        host_archive, member = src.split("::")
+        with archive(host_archive).extractfile(member) as i, open(tmp, "wb") as o:
+            shutil.copyfileobj(i, o)
     elif action == "gzip":
         host, path = src.split(":", 1)
-        run(["ssh", host, f"gzip -c '{path}'"], out=tmp)
+        run(SSH + [host, f"gzip -c '{path}'"], out=tmp)
     else:
-        run(["rsync", "-a", "--inplace", src, tmp])
+        run(["rsync", "-a", "--inplace", "-e", " ".join(SSH), src, tmp])
     os.chmod(tmp, 0o644)
     os.rename(tmp, dest)
 
@@ -63,9 +79,12 @@ def main():
         for r in todo[:5]: print("  would copy", r["source"], "->", r["destination_in_shotgun_metagenomics"])
         print("dry run; nothing written. Add --apply to copy."); return
     if conflict: sys.exit("resolve the conflicts first")
+    todo.sort(key=lambda r: int(r["bytes"]))           # small files first, so a problem shows up early
     for i, r in enumerate(todo, 1):
         fetch(r["source"], r["destination_in_shotgun_metagenomics"], r["action"])
-        if i % 500 == 0: print(f"  {i}/{len(todo)}", flush=True)
+        if i % 500 == 0 or int(r["bytes"]) > 5e9: print(f"  {i}/{len(todo)} {time.strftime('%H:%M:%S')} {r['destination_in_shotgun_metagenomics']}", flush=True)
+    for tmp, tf in _archives.values():
+        tf.close(); os.remove(tmp)
     # bins.tsv: the generated index of each bin set (bin, original label, contig, length)
     names = {(r["nielsen_set"], r["bin_set"], r["old_name"].replace(r["nielsen_set"] + "_bin_", "bin.")): r["new_name"]
              for r in csv.DictReader(open(f"{pkg}/names.tsv"), delimiter="\t") if r["object"] == "Bin"}

@@ -3527,3 +3527,13 @@ sediment folders untouched. NOT done on niya. `/data/edr/copy.sh` shows the niya
 `rsync -ave ssh ./ dipa.lbl.gov:/data/edr/` with no delete: if run before niya is restructured it would put the
 76 read files back at their old paths on dipa and overwrite dipa's manifest with niya's. The isolate mapping
 pipeline still groups by Sample ID and must not be run on this area until it is changed.
+
+## 2026-12-15 batch 1 copy to the EDR started on dipa
+
+With the user's go-ahead (over ssh, not NFS): installed `scripts/register_nielsen_2019_assemblies.py` and a copy of
+the package (`scripts/register_nielsen_2019_assemblies_package/`) in `/data/edr/shotgun_metagenomics` on dipa and
+started `--apply` there in the background (log `scripts/register_nielsen_2019_assemblies.log`). The script was
+first changed to fetch Lauren Lui's archive once and reuse one ssh connection, and tested in a scratch directory
+on dipa with four files (rsync file, bin file, two archive members): files, `bins.tsv` and manifest append all
+correct. 17,790 files, 350 GB, pulled from ipa; smallest files first; manifest rows are appended only when every
+file is in place.
