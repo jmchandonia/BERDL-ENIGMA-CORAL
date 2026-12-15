@@ -40,3 +40,12 @@ re-binning of three of them, brought under the naming convention
 4. Sync to the Lakehouse.
 
 The export used to find record ids was sync-20261125-134831; re-check ids and names against live CORAL before step 2.
+
+## Applied
+
+- 2026-12-15: `rename/02_rename.py` run on the CORAL hub (recorded in `upload_new_data_claude.ipynb`; output in
+  `rename/02_rename_run_20261215.log`): 16 Reads, 16 Assemblies and 623 Bins renamed in place, ids kept; links of the
+  reads and assemblies set to the EDR paths; name index and each bin's assembly name updated; 655 of 655 verified.
+  Records before the change: `coral-enigma:/home/coral/prod/data_import/data/metagenome_bins_batch1_records_before_20261215.json`.
+- Not yet applied: read counts of the 16 cleaned reads (to be recounted from the EDR files), the three protocol
+  descriptions, Lauren Lui's 66 bins and their processes (`import_to_coral.py`), the Lakehouse sync.

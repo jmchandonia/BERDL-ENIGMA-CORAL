@@ -1,0 +1,10 @@
+'started'
+   45 s '(True, None, 284)'
+[status ok; appended 2 cells; notebook has 544 cells]
+preflight problems: 0 []
+saved the records and index entries to /home/coral/prod/data_import/data/metagenome_bins_batch1_records_before_20261215.json
+renamed: {'Reads': 16, 'Assembly': 16, 'Bin': 623}
+records verified after the change: 655 of 655
+bins still naming an old assembly: 0
+
+

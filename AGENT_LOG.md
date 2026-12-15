@@ -3610,3 +3610,17 @@ found with the expected names and links, no new name taken, name index agrees, n
 assemblies; 32 process-input and 655 process-output links stay attached by id. A first preflight run lost its
 connection because of two slow whole-collection scans, which were removed; no kernel was left behind. Also fixed
 a hard-coded hub address left in `coral_kernel.py`. `02_rename.py` has NOT been run.
+
+## 2026-12-15 batch 1 CORAL rename applied
+
+The user approved renaming all 655 records without waiting for the EDR copy. Repeated the read-only preflight (0
+problems), staged `02_rename.py` on the hub as
+`data_import/data/metagenome_bins_batch1_02_rename_20261215.py` (checksum confirmed) and ran it with
+`run_long.py` (recorded in the hub notebook): records and index entries saved to
+`metagenome_bins_batch1_records_before_20261215.json` on the hub, then 16 Reads, 16 Assemblies and 623 Bins renamed
+in place with their links, name index entries and each bin's assembly name; the script verified 655 of 655 and no
+bin names an old assembly. Independent probe afterwards: sample records and index entries carry the new names, no
+old-style bin or cleaned-read names remain, collection counts unchanged (623 Bins, 3,427 Assemblies, 21,057 Reads),
+and a lookup through CORAL's data provider by a new bin name returns the same id. Still to do for batch 1 in CORAL:
+read counts of the cleaned reads, the three protocol descriptions, Lauren Lui's 66 bins, the sync. The new links
+point to EDR files that are still being copied.
