@@ -1,0 +1,23 @@
+
+=== [0] from coral.dataprovider import DataProvider
+from coral import toolx
+--- [0] done in 0 s
+
+=== [1] toolx.update_core('Protocol_metagenome_binning_20261215.tsv', 'Protocol')
+Doing Protocol: Protocol_metagenome_binning_20261215.tsv
+Can not create a collection for type Protocol
+size=1
+--- [1] done in 0 s
+
+=== [2] toolx.update_core('Bin_lui_2019_rebinning_20261215.tsv', 'Bin')
+Doing Bin: Bin_lui_2019_rebinning_20261215.tsv
+Can not create a collection for type Bin
+size=66
+.--- [2] done in 1 s
+
+=== [3] toolx.upload_process('Binning', 'process_binning_lui_2019_rebinning_20261215.tsv')
+Can not create a collection for type Process
+Doing Binning: /home/coral/prod/data_import/data/process_binning_lui_2019_rebinning_20261215.tsv
+--- [3] done in 0 s
+[appended 4 cells to upload_new_data_claude.ipynb; it now has 551 cells]
+[session deleted]

@@ -3624,3 +3624,15 @@ old-style bin or cleaned-read names remain, collection counts unchanged (623 Bin
 and a lookup through CORAL's data provider by a new bin name returns the same id. Still to do for batch 1 in CORAL:
 read counts of the cleaned reads, the three protocol descriptions, Lauren Lui's 66 bins, the sync. The new links
 point to EDR files that are still being copied.
+
+## 2026-12-15 batch 1 CORAL: protocol descriptions replaced, Lauren Lui's bins loaded
+
+With the user's go-ahead. (1) `rename/03_protocols.py` (guarded: writes only where the description is still the
+placeholder; previous records saved on the hub) run with `run_long.py`: `nielsen-2019-reads`, `-assembly`,
+`-binning` now describe what the logs show. (2) Staged the three import files (checksums confirmed) and ran
+`import_to_coral.py` with `run_import.py`: IMPORT OK. Probe afterwards: protocol `lui-2019-metabat2-binning`
+(Protocol0000080); 66 new bins, 15/22/29 on `FW106-06-09-14-F02.a1`, `FW106-061015-F02.a1`, `FW106-061015-F10.a1`
+(Bin0000624-0000689; Bins 623 -> 689) with 66 name-index entries; Binning processes Process0224177-0224179 by
+Lauren Lui, each with the right assembly as input. Remaining for batch 1: read counts of the cleaned reads, sync.
+Also answered: the metagenome area has `scripts/count_reads.pl` on dipa only (added 2026-12-03, run by hand); it
+is not on niya and nothing schedules it there.

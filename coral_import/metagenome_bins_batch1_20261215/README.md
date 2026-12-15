@@ -47,5 +47,10 @@ The export used to find record ids was sync-20261125-134831; re-check ids and na
   `rename/02_rename_run_20261215.log`): 16 Reads, 16 Assemblies and 623 Bins renamed in place, ids kept; links of the
   reads and assemblies set to the EDR paths; name index and each bin's assembly name updated; 655 of 655 verified.
   Records before the change: `coral-enigma:/home/coral/prod/data_import/data/metagenome_bins_batch1_records_before_20261215.json`.
-- Not yet applied: read counts of the 16 cleaned reads (to be recounted from the EDR files), the three protocol
-  descriptions, Lauren Lui's 66 bins and their processes (`import_to_coral.py`), the Lakehouse sync.
+- 2026-12-15: `rename/03_protocols.py` run on the hub: descriptions of `nielsen-2019-reads`, `nielsen-2019-assembly`
+  and `nielsen-2019-binning` replaced (previous records saved on the hub as
+  `metagenome_bins_batch1_protocols_before_20261215.json`).
+- 2026-12-15: `import_to_coral.py` loaded (log `reports/import_run_20261215.log`): protocol
+  `lui-2019-metabat2-binning` (Protocol0000080), 66 bins (Bin0000624 - Bin0000689; 15, 22 and 29 on the three
+  assemblies), Binning processes Process0224177 - Process0224179.
+- Not yet applied: read counts of the 16 cleaned reads (to be recounted from the EDR files), the Lakehouse sync.
