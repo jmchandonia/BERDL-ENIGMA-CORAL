@@ -3636,3 +3636,14 @@ placeholder; previous records saved on the hub) run with `run_long.py`: `nielsen
 Lauren Lui, each with the right assembly as input. Remaining for batch 1: read counts of the cleaned reads, sync.
 Also answered: the metagenome area has `scripts/count_reads.pl` on dipa only (added 2026-12-03, run by hand); it
 is not on niya and nothing schedules it there.
+
+## 2026-12-15 niya: read counting for the metagenome area, hourly
+
+At the user's request. Copied `count_reads.pl` (the dipa version, unchanged) to
+`niya:.../shotgun_metagenomics/scripts/` and added `run_all_mg.pl`, an hourly driver for the area's scripts (only
+`count_reads.pl` for now; output appended to `scripts/run_all_mg.log`); sources kept in `edr_changes/scripts/`.
+Confirmed niya's 338 read files match dipa's in path and size, then copied dipa's 338 `_reads_count.txt` files to
+niya (no overwrite) so nothing is recounted: dry run and first real run report "0 to count, 338 up to date".
+Added to jmc's crontab on niya: `30 * * * * (/bin/pgrep run_all_mg.pl || .../scripts/run_all_mg.pl)`, alongside the
+existing isolate job; the previous crontab is saved as `scripts/crontab_before_run_all_mg_20261215.txt`.
+`run_all_mg.pl` is not yet on dipa.
