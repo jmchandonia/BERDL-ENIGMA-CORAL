@@ -1,0 +1,11 @@
+# prerequisites: PROCESS:0000055 Promote Bin installed (done 2026-12-15); the files are in the EDR
+toolx.update_core('Protocol_chivian_2022_kbase_20261215.tsv', 'Protocol')
+toolx.update_core('Reads_chivian_2022_trimmed_20261215.tsv', 'Reads')
+toolx.update_core('Assembly_chivian_2022_kbase_20261215.tsv', 'Assembly')
+toolx.update_core('Bin_chivian_2022_das_tool_20261215.tsv', 'Bin')
+toolx.update_core('Genome_chivian_2022_mags_20261215.tsv', 'Genome')
+toolx.upload_process('Reads Processing', 'process_reads_processing_chivian_2022_20261215.tsv')
+toolx.upload_process('Metagenome Assembly', 'process_metagenome_assembly_chivian_2022_20261215.tsv')
+toolx.upload_process('Binning', 'process_binning_chivian_2022_20261215.tsv')
+toolx.upload_process('Promote Bin', 'process_promote_bin_chivian_2022_20261215.tsv')
+toolx.upload_process('Genome Annotation', 'process_genome_annotation_chivian_2022_20261215.tsv')

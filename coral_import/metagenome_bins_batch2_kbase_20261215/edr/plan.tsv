@@ -1,0 +1,681 @@
+from	what	destination_in_shotgun_metagenomics
+KBase: 106786/19/1	reads (interleaved fastq.gz)	EB106-02-01/reads/illumina/EB106-02-01-RA-2018-09-14_clean_paired.fastq.gz
+KBase: 106786/27/1	reads (interleaved fastq.gz)	EB106-02-01/reads/illumina/EB106-02-01-RA_RB_RC-2018-09-14_clean_paired.fastq.gz
+KBase: 106786/15/1	reads (interleaved fastq.gz)	EB106-02-01/reads/illumina/EB106-02-01-RB-2018-09-14_clean_paired.fastq.gz
+KBase: 106786/23/1	reads (interleaved fastq.gz)	EB106-02-01/reads/illumina/EB106-02-01-RC-2018-09-14_clean_paired.fastq.gz
+KBase: 106788/20/1	reads (interleaved fastq.gz)	EB106-02-02/reads/illumina/EB106-02-02-RA-2018-09-14_clean_paired.fastq.gz
+KBase: 106788/28/1	reads (interleaved fastq.gz)	EB106-02-02/reads/illumina/EB106-02-02-RA_RD_RJ-2018-09-14_clean_paired.fastq.gz
+KBase: 106788/16/1	reads (interleaved fastq.gz)	EB106-02-02/reads/illumina/EB106-02-02-RD-2018-09-14_clean_paired.fastq.gz
+KBase: 106788/24/1	reads (interleaved fastq.gz)	EB106-02-02/reads/illumina/EB106-02-02-RJ-2018-09-14_clean_paired.fastq.gz
+KBase: 106789/20/1	reads (interleaved fastq.gz)	EB106-02-03/reads/illumina/EB106-02-03-RC-2018-09-07_clean_paired.fastq.gz
+KBase: 106789/28/1	reads (interleaved fastq.gz)	EB106-02-03/reads/illumina/EB106-02-03-RC_RE_RF-2018-09_clean_paired.fastq.gz
+KBase: 106789/24/1	reads (interleaved fastq.gz)	EB106-02-03/reads/illumina/EB106-02-03-RE-2018-09-14_clean_paired.fastq.gz
+KBase: 106789/16/1	reads (interleaved fastq.gz)	EB106-02-03/reads/illumina/EB106-02-03-RF-2018-09-14_clean_paired.fastq.gz
+KBase: 106652/26/1	reads (interleaved fastq.gz)	EB106-03-01/reads/illumina/EB106-03-01-RC-2018-09-07_clean_paired.fastq.gz
+KBase: 106652/18/1	reads (interleaved fastq.gz)	EB106-03-01/reads/illumina/EB106-03-01-RG-2018-09-07_clean_paired.fastq.gz
+KBase: 106652/32/1	reads (interleaved fastq.gz)	EB106-03-01/reads/illumina/EB106-03-01-RH-2018-08-02_clean_paired.fastq.gz
+KBase: 106652/22/1	reads (interleaved fastq.gz)	EB106-03-01/reads/illumina/EB106-03-01-RH-2018-09-07_clean_paired.fastq.gz
+KBase: 106649/25/1	reads (interleaved fastq.gz)	EB106-03-02/reads/illumina/EB106-03-02-RC-2018-09-07_clean_paired.fastq.gz
+KBase: 106649/21/1	reads (interleaved fastq.gz)	EB106-03-02/reads/illumina/EB106-03-02-RI-2018-09-07_clean_paired.fastq.gz
+KBase: 106649/31/1	reads (interleaved fastq.gz)	EB106-03-02/reads/illumina/EB106-03-02-RJ-2018-08-02_clean_paired.fastq.gz
+KBase: 106649/17/1	reads (interleaved fastq.gz)	EB106-03-02/reads/illumina/EB106-03-02-RJ-2018-09-07_clean_paired.fastq.gz
+KBase: 106654/18/1	reads (interleaved fastq.gz)	EB106-03-03/reads/illumina/EB106-03-03-RA-2018-09-07_clean_paired.fastq.gz
+KBase: 106655/18/1	reads (interleaved fastq.gz)	EB106-03-04/reads/illumina/EB106-03-04-RA-2018-09-14_clean_paired.fastq.gz
+KBase: 106656/18/1	reads (interleaved fastq.gz)	EB106-03-05/reads/illumina/EB106-03-05-R1-2018-11-06_clean_paired.fastq.gz
+KBase: 106658/18/1	reads (interleaved fastq.gz)	EB106-04-01/reads/illumina/EB106-04-01-RA-2018-09-07_clean_paired.fastq.gz
+KBase: 106662/18/1	reads (interleaved fastq.gz)	EB106-04-04/reads/illumina/EB106-04-04-R1-2018-11-06_clean_paired.fastq.gz
+KBase: 106663/18/1	reads (interleaved fastq.gz)	EB106-05-04/reads/illumina/EB106-05-04-R1-2018-11-06_clean_paired.fastq.gz
+KBase: 106664/18/1	reads (interleaved fastq.gz)	EB106-05-06/reads/illumina/EB106-05-06-R1-2018-11-06_clean_paired.fastq.gz
+KBase: 106666/20/1	reads (interleaved fastq.gz)	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA10_clean_paired.fastq.gz
+KBase: 106666/32/1	reads (interleaved fastq.gz)	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA10_DNA50_clean_paired.fastq.gz
+KBase: 106666/11/1	reads (interleaved fastq.gz)	FW106-04-05-17-2/FW106-04-05-17-2-F02/reads/illumina/FW106-2017-04-05-F02-Arkin-DNA50_clean_paired.fastq.gz
+KBase: 106693/13/1	reads (interleaved fastq.gz)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Fields-DNA50_clean_paired.fastq.gz
+KBase: 106693/32/1	reads (interleaved fastq.gz)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-Fields-DNA50_F02-R12-Fields-DNA10_clean_paired.fastq.gz
+KBase: 106693/28/1	reads (interleaved fastq.gz)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-R1-Fields-DNA10_clean_paired.fastq.gz
+KBase: 106693/21/1	reads (interleaved fastq.gz)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/reads/illumina/FW115-24-2017-04-05-F02-R2-Fields-DNA10_clean_paired.fastq.gz
+KBase: 106152/14/1	reads (interleaved fastq.gz)	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-Fields-DNA50_clean_paired.fastq.gz
+KBase: 106152/38/1	reads (interleaved fastq.gz)	GW271-03-29-17-5/reads/illumina/GW271-2017-03-29-F01-Fields-DNA50_F01-R2-Fields-DNA10_F02-Fields-DNA50_clean_paired.fastq.gz
+KBase: 106152/23/1	reads (interleaved fastq.gz)	GW271-03-29-17-5/GW271-03-29-17-5-F01/reads/illumina/GW271-2017-03-29-F01-R2-Fields-DNA10_clean_paired.fastq.gz
+KBase: 106152/52/1	reads (interleaved fastq.gz)	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA10_clean_paired.fastq.gz
+KBase: 106152/60/1	reads (interleaved fastq.gz)	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA10_DNA50_clean_paired.fastq.gz
+KBase: 106152/22/1	reads (interleaved fastq.gz)	GW271-03-29-17-2/GW271-03-29-17-2-F02/reads/illumina/GW271-2017-03-29-F02-Arkin-DNA50_clean_paired.fastq.gz
+KBase: 106152/16/1	reads (interleaved fastq.gz)	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-Fields-DNA50_clean_paired.fastq.gz
+KBase: 106152/31/1	reads (interleaved fastq.gz)	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-R1-Fields-DNA10_clean_paired.fastq.gz
+KBase: 106152/56/1	reads (interleaved fastq.gz)	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-R1_R2-Fields-DNA10_clean_paired.fastq.gz
+KBase: 106152/30/1	reads (interleaved fastq.gz)	GW271-03-29-17-5/GW271-03-29-17-5-F02/reads/illumina/GW271-2017-03-29-F02-R2-Fields-DNA10_clean_paired.fastq.gz
+KBase: 106786/29/1	assembly FASTA	EB106-02-01/assembliesAndAnnotations/EB106-02-01.a1/EB106-02-01.a1_contigs.fasta
+KBase: 106786/37/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-02-01/assembliesAndAnnotations/EB106-02-01.a1/EB106-02-01.a1.bset1/
+KBase: 106786/42/1	MAG contigs	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag1.1/EB106-02-01.mag1_contigs.fasta
+KBase: 106786/56/2	genome (GenBank file)	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag1.1/EB106-02-01.mag1.gbff
+KBase: 106786/46/1	MAG contigs	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag2.1/EB106-02-01.mag2_contigs.fasta
+KBase: 106786/52/2	genome (GenBank file)	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag2.1/EB106-02-01.mag2.gbff
+KBase: 106786/41/1	MAG contigs	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag3.1/EB106-02-01.mag3_contigs.fasta
+KBase: 106786/55/2	genome (GenBank file)	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag3.1/EB106-02-01.mag3.gbff
+KBase: 106786/43/1	MAG contigs	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag4.1/EB106-02-01.mag4_contigs.fasta
+KBase: 106786/57/2	genome (GenBank file)	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag4.1/EB106-02-01.mag4.gbff
+KBase: 106786/48/1	MAG contigs	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag5.1/EB106-02-01.mag5_contigs.fasta
+KBase: 106786/54/2	genome (GenBank file)	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag5.1/EB106-02-01.mag5.gbff
+KBase: 106786/45/1	MAG contigs	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag6.1/EB106-02-01.mag6_contigs.fasta
+KBase: 106786/51/2	genome (GenBank file)	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag6.1/EB106-02-01.mag6.gbff
+KBase: 106786/44/1	MAG contigs	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag7.1/EB106-02-01.mag7_contigs.fasta
+KBase: 106786/58/2	genome (GenBank file)	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag7.1/EB106-02-01.mag7.gbff
+KBase: 106786/47/1	MAG contigs	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag8.1/EB106-02-01.mag8_contigs.fasta
+KBase: 106786/53/2	genome (GenBank file)	EB106-02-01/assembliesAndAnnotations/EB106-02-01.mag8.1/EB106-02-01.mag8.gbff
+KBase: 106788/30/1	assembly FASTA	EB106-02-02/assembliesAndAnnotations/EB106-02-02.a1/EB106-02-02.a1_contigs.fasta
+KBase: 106788/38/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.a1/EB106-02-02.a1.bset1/
+KBase: 106788/68/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag1.1/EB106-02-02.mag1_contigs.fasta
+KBase: 106788/78/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag1.1/EB106-02-02.mag1.gbff
+KBase: 106788/55/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag2.1/EB106-02-02.mag2_contigs.fasta
+KBase: 106788/95/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag2.1/EB106-02-02.mag2.gbff
+KBase: 106788/63/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag3.1/EB106-02-02.mag3_contigs.fasta
+KBase: 106788/87/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag3.1/EB106-02-02.mag3.gbff
+KBase: 106788/43/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag4.1/EB106-02-02.mag4_contigs.fasta
+KBase: 106788/81/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag4.1/EB106-02-02.mag4.gbff
+KBase: 106788/57/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag5.1/EB106-02-02.mag5_contigs.fasta
+KBase: 106788/93/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag5.1/EB106-02-02.mag5.gbff
+KBase: 106788/45/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag6.1/EB106-02-02.mag6_contigs.fasta
+KBase: 106788/77/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag6.1/EB106-02-02.mag6.gbff
+KBase: 106788/50/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag7.1/EB106-02-02.mag7_contigs.fasta
+KBase: 106788/99/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag7.1/EB106-02-02.mag7.gbff
+KBase: 106788/64/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag8.1/EB106-02-02.mag8_contigs.fasta
+KBase: 106788/85/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag8.1/EB106-02-02.mag8.gbff
+KBase: 106788/65/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag9.1/EB106-02-02.mag9_contigs.fasta
+KBase: 106788/84/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag9.1/EB106-02-02.mag9.gbff
+KBase: 106788/42/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag10.1/EB106-02-02.mag10_contigs.fasta
+KBase: 106788/86/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag10.1/EB106-02-02.mag10.gbff
+KBase: 106788/53/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag11.1/EB106-02-02.mag11_contigs.fasta
+KBase: 106788/98/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag11.1/EB106-02-02.mag11.gbff
+KBase: 106788/51/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag12.1/EB106-02-02.mag12_contigs.fasta
+KBase: 106788/100/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag12.1/EB106-02-02.mag12.gbff
+KBase: 106788/67/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag13.1/EB106-02-02.mag13_contigs.fasta
+KBase: 106788/80/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag13.1/EB106-02-02.mag13.gbff
+KBase: 106788/47/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag14.1/EB106-02-02.mag14_contigs.fasta
+KBase: 106788/74/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag14.1/EB106-02-02.mag14.gbff
+KBase: 106788/46/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag15.1/EB106-02-02.mag15_contigs.fasta
+KBase: 106788/79/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag15.1/EB106-02-02.mag15.gbff
+KBase: 106788/70/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag16.1/EB106-02-02.mag16_contigs.fasta
+KBase: 106788/101/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag16.1/EB106-02-02.mag16.gbff
+KBase: 106788/59/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag17.1/EB106-02-02.mag17_contigs.fasta
+KBase: 106788/91/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag17.1/EB106-02-02.mag17.gbff
+KBase: 106788/60/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag18.1/EB106-02-02.mag18_contigs.fasta
+KBase: 106788/90/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag18.1/EB106-02-02.mag18.gbff
+KBase: 106788/48/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag19.1/EB106-02-02.mag19_contigs.fasta
+KBase: 106788/75/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag19.1/EB106-02-02.mag19.gbff
+KBase: 106788/52/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag20.1/EB106-02-02.mag20_contigs.fasta
+KBase: 106788/97/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag20.1/EB106-02-02.mag20.gbff
+KBase: 106788/54/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag21.1/EB106-02-02.mag21_contigs.fasta
+KBase: 106788/96/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag21.1/EB106-02-02.mag21.gbff
+KBase: 106788/58/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag22.1/EB106-02-02.mag22_contigs.fasta
+KBase: 106788/92/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag22.1/EB106-02-02.mag22.gbff
+KBase: 106788/44/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag23.1/EB106-02-02.mag23_contigs.fasta
+KBase: 106788/83/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag23.1/EB106-02-02.mag23.gbff
+KBase: 106788/61/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag24.1/EB106-02-02.mag24_contigs.fasta
+KBase: 106788/89/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag24.1/EB106-02-02.mag24.gbff
+KBase: 106788/62/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag25.1/EB106-02-02.mag25_contigs.fasta
+KBase: 106788/88/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag25.1/EB106-02-02.mag25.gbff
+KBase: 106788/56/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag26.1/EB106-02-02.mag26_contigs.fasta
+KBase: 106788/94/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag26.1/EB106-02-02.mag26.gbff
+KBase: 106788/69/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag27.1/EB106-02-02.mag27_contigs.fasta
+KBase: 106788/76/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag27.1/EB106-02-02.mag27.gbff
+KBase: 106788/66/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag28.1/EB106-02-02.mag28_contigs.fasta
+KBase: 106788/82/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag28.1/EB106-02-02.mag28.gbff
+KBase: 106788/49/1	MAG contigs	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag29.1/EB106-02-02.mag29_contigs.fasta
+KBase: 106788/73/2	genome (GenBank file)	EB106-02-02/assembliesAndAnnotations/EB106-02-02.mag29.1/EB106-02-02.mag29.gbff
+KBase: 106789/30/1	assembly FASTA	EB106-02-03/assembliesAndAnnotations/EB106-02-03.a1/EB106-02-03.a1_contigs.fasta
+KBase: 106789/38/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.a1/EB106-02-03.a1.bset1/
+KBase: 106789/60/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag1.1/EB106-02-03.mag1_contigs.fasta
+KBase: 106789/118/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag1.1/EB106-02-03.mag1.gbff
+KBase: 106789/67/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag2.1/EB106-02-03.mag2_contigs.fasta
+KBase: 106789/127/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag2.1/EB106-02-03.mag2.gbff
+KBase: 106789/45/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag3.1/EB106-02-03.mag3_contigs.fasta
+KBase: 106789/124/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag3.1/EB106-02-03.mag3.gbff
+KBase: 106789/61/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag4.1/EB106-02-03.mag4_contigs.fasta
+KBase: 106789/120/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag4.1/EB106-02-03.mag4.gbff
+KBase: 106789/49/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag5.1/EB106-02-03.mag5_contigs.fasta
+KBase: 106789/128/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag5.1/EB106-02-03.mag5.gbff
+KBase: 106789/84/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag6.1/EB106-02-03.mag6_contigs.fasta
+KBase: 106789/111/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag6.1/EB106-02-03.mag6.gbff
+KBase: 106789/64/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag7.1/EB106-02-03.mag7_contigs.fasta
+KBase: 106789/112/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag7.1/EB106-02-03.mag7.gbff
+KBase: 106789/78/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag8.1/EB106-02-03.mag8_contigs.fasta
+KBase: 106789/105/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag8.1/EB106-02-03.mag8.gbff
+KBase: 106789/76/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag9.1/EB106-02-03.mag9_contigs.fasta
+KBase: 106789/92/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag9.1/EB106-02-03.mag9.gbff
+KBase: 106789/42/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag10.1/EB106-02-03.mag10_contigs.fasta
+KBase: 106789/116/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag10.1/EB106-02-03.mag10.gbff
+KBase: 106789/63/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag11.1/EB106-02-03.mag11_contigs.fasta
+KBase: 106789/110/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag11.1/EB106-02-03.mag11.gbff
+KBase: 106789/50/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag12.1/EB106-02-03.mag12_contigs.fasta
+KBase: 106789/88/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag12.1/EB106-02-03.mag12.gbff
+KBase: 106789/81/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag13.1/EB106-02-03.mag13_contigs.fasta
+KBase: 106789/115/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag13.1/EB106-02-03.mag13.gbff
+KBase: 106789/51/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag14.1/EB106-02-03.mag14_contigs.fasta
+KBase: 106789/98/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag14.1/EB106-02-03.mag14.gbff
+KBase: 106789/75/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag15.1/EB106-02-03.mag15_contigs.fasta
+KBase: 106789/91/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag15.1/EB106-02-03.mag15.gbff
+KBase: 106789/43/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag16.1/EB106-02-03.mag16_contigs.fasta
+KBase: 106789/114/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag16.1/EB106-02-03.mag16.gbff
+KBase: 106789/72/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag17.1/EB106-02-03.mag17_contigs.fasta
+KBase: 106789/99/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag17.1/EB106-02-03.mag17.gbff
+KBase: 106789/57/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag18.1/EB106-02-03.mag18_contigs.fasta
+KBase: 106789/101/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag18.1/EB106-02-03.mag18.gbff
+KBase: 106789/46/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag19.1/EB106-02-03.mag19_contigs.fasta
+KBase: 106789/123/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag19.1/EB106-02-03.mag19.gbff
+KBase: 106789/56/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag20.1/EB106-02-03.mag20_contigs.fasta
+KBase: 106789/102/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag20.1/EB106-02-03.mag20.gbff
+KBase: 106789/62/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag21.1/EB106-02-03.mag21_contigs.fasta
+KBase: 106789/108/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag21.1/EB106-02-03.mag21.gbff
+KBase: 106789/48/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag22.1/EB106-02-03.mag22_contigs.fasta
+KBase: 106789/130/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag22.1/EB106-02-03.mag22.gbff
+KBase: 106789/55/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag23.1/EB106-02-03.mag23_contigs.fasta
+KBase: 106789/103/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag23.1/EB106-02-03.mag23.gbff
+KBase: 106789/68/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag24.1/EB106-02-03.mag24_contigs.fasta
+KBase: 106789/129/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag24.1/EB106-02-03.mag24.gbff
+KBase: 106789/66/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag25.1/EB106-02-03.mag25_contigs.fasta
+KBase: 106789/126/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag25.1/EB106-02-03.mag25.gbff
+KBase: 106789/71/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag26.1/EB106-02-03.mag26_contigs.fasta
+KBase: 106789/97/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag26.1/EB106-02-03.mag26.gbff
+KBase: 106789/54/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag27.1/EB106-02-03.mag27_contigs.fasta
+KBase: 106789/93/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag27.1/EB106-02-03.mag27.gbff
+KBase: 106789/74/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag28.1/EB106-02-03.mag28_contigs.fasta
+KBase: 106789/90/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag28.1/EB106-02-03.mag28.gbff
+KBase: 106789/47/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag29.1/EB106-02-03.mag29_contigs.fasta
+KBase: 106789/122/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag29.1/EB106-02-03.mag29.gbff
+KBase: 106789/69/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag30.1/EB106-02-03.mag30_contigs.fasta
+KBase: 106789/131/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag30.1/EB106-02-03.mag30.gbff
+KBase: 106789/58/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag31.1/EB106-02-03.mag31_contigs.fasta
+KBase: 106789/100/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag31.1/EB106-02-03.mag31.gbff
+KBase: 106789/70/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag32.1/EB106-02-03.mag32_contigs.fasta
+KBase: 106789/95/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag32.1/EB106-02-03.mag32.gbff
+KBase: 106789/73/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag33.1/EB106-02-03.mag33_contigs.fasta
+KBase: 106789/89/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag33.1/EB106-02-03.mag33.gbff
+KBase: 106789/52/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag34.1/EB106-02-03.mag34_contigs.fasta
+KBase: 106789/96/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag34.1/EB106-02-03.mag34.gbff
+KBase: 106789/83/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag35.1/EB106-02-03.mag35_contigs.fasta
+KBase: 106789/119/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag35.1/EB106-02-03.mag35.gbff
+KBase: 106789/79/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag36.1/EB106-02-03.mag36_contigs.fasta
+KBase: 106789/106/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag36.1/EB106-02-03.mag36.gbff
+KBase: 106789/77/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag37.1/EB106-02-03.mag37_contigs.fasta
+KBase: 106789/104/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag37.1/EB106-02-03.mag37.gbff
+KBase: 106789/44/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag38.1/EB106-02-03.mag38_contigs.fasta
+KBase: 106789/125/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag38.1/EB106-02-03.mag38.gbff
+KBase: 106789/53/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag39.1/EB106-02-03.mag39_contigs.fasta
+KBase: 106789/94/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag39.1/EB106-02-03.mag39.gbff
+KBase: 106789/65/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag40.1/EB106-02-03.mag40_contigs.fasta
+KBase: 106789/113/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag40.1/EB106-02-03.mag40.gbff
+KBase: 106789/80/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag41.1/EB106-02-03.mag41_contigs.fasta
+KBase: 106789/117/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag41.1/EB106-02-03.mag41.gbff
+KBase: 106789/85/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag42.1/EB106-02-03.mag42_contigs.fasta
+KBase: 106789/109/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag42.1/EB106-02-03.mag42.gbff
+KBase: 106789/59/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag43.1/EB106-02-03.mag43_contigs.fasta
+KBase: 106789/107/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag43.1/EB106-02-03.mag43.gbff
+KBase: 106789/82/1	MAG contigs	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag44.1/EB106-02-03.mag44_contigs.fasta
+KBase: 106789/121/2	genome (GenBank file)	EB106-02-03/assembliesAndAnnotations/EB106-02-03.mag44.1/EB106-02-03.mag44.gbff
+KBase: 106652/36/1	assembly FASTA	EB106-03-01/assembliesAndAnnotations/EB106-03-01.a1/EB106-03-01.a1_contigs.fasta
+KBase: 106652/52/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.a1/EB106-03-01.a1.bset1/
+KBase: 106652/61/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag1.1/EB106-03-01.mag1_contigs.fasta
+KBase: 106652/81/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag1.1/EB106-03-01.mag1.gbff
+KBase: 106652/64/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag2.1/EB106-03-01.mag2_contigs.fasta
+KBase: 106652/80/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag2.1/EB106-03-01.mag2.gbff
+KBase: 106652/57/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag3.1/EB106-03-01.mag3_contigs.fasta
+KBase: 106652/77/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag3.1/EB106-03-01.mag3.gbff
+KBase: 106652/58/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag4.1/EB106-03-01.mag4_contigs.fasta
+KBase: 106652/85/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag4.1/EB106-03-01.mag4.gbff
+KBase: 106652/60/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag5.1/EB106-03-01.mag5_contigs.fasta
+KBase: 106652/84/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag5.1/EB106-03-01.mag5.gbff
+KBase: 106652/63/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag6.1/EB106-03-01.mag6_contigs.fasta
+KBase: 106652/79/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag6.1/EB106-03-01.mag6.gbff
+KBase: 106652/56/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag7.1/EB106-03-01.mag7_contigs.fasta
+KBase: 106652/76/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag7.1/EB106-03-01.mag7.gbff
+KBase: 106652/62/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag8.1/EB106-03-01.mag8_contigs.fasta
+KBase: 106652/82/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag8.1/EB106-03-01.mag8.gbff
+KBase: 106652/59/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag9.1/EB106-03-01.mag9_contigs.fasta
+KBase: 106652/86/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag9.1/EB106-03-01.mag9.gbff
+KBase: 106652/65/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag10.1/EB106-03-01.mag10_contigs.fasta
+KBase: 106652/78/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag10.1/EB106-03-01.mag10.gbff
+KBase: 106652/44/1	assembly FASTA	EB106-03-01/assembliesAndAnnotations/EB106-03-01.a2/EB106-03-01.a2_contigs.fasta
+KBase: 106652/139/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.a2/EB106-03-01.a2.bset1/
+KBase: 106652/165/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag11.1/EB106-03-01.mag11_contigs.fasta
+KBase: 106652/191/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag11.1/EB106-03-01.mag11.gbff
+KBase: 106652/158/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag12.1/EB106-03-01.mag12_contigs.fasta
+KBase: 106652/183/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag12.1/EB106-03-01.mag12.gbff
+KBase: 106652/145/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag13.1/EB106-03-01.mag13_contigs.fasta
+KBase: 106652/177/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag13.1/EB106-03-01.mag13.gbff
+KBase: 106652/147/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag14.1/EB106-03-01.mag14_contigs.fasta
+KBase: 106652/182/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag14.1/EB106-03-01.mag14.gbff
+KBase: 106652/151/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag15.1/EB106-03-01.mag15_contigs.fasta
+KBase: 106652/184/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag15.1/EB106-03-01.mag15.gbff
+KBase: 106652/157/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag16.1/EB106-03-01.mag16_contigs.fasta
+KBase: 106652/180/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag16.1/EB106-03-01.mag16.gbff
+KBase: 106652/166/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag17.1/EB106-03-01.mag17_contigs.fasta
+KBase: 106652/175/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag17.1/EB106-03-01.mag17.gbff
+KBase: 106652/168/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag18.1/EB106-03-01.mag18_contigs.fasta
+KBase: 106652/178/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag18.1/EB106-03-01.mag18.gbff
+KBase: 106652/154/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag19.1/EB106-03-01.mag19_contigs.fasta
+KBase: 106652/190/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag19.1/EB106-03-01.mag19.gbff
+KBase: 106652/163/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag20.1/EB106-03-01.mag20_contigs.fasta
+KBase: 106652/187/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag20.1/EB106-03-01.mag20.gbff
+KBase: 106652/152/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag21.1/EB106-03-01.mag21_contigs.fasta
+KBase: 106652/186/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag21.1/EB106-03-01.mag21.gbff
+KBase: 106652/160/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag22.1/EB106-03-01.mag22_contigs.fasta
+KBase: 106652/192/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag22.1/EB106-03-01.mag22.gbff
+KBase: 106652/162/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag23.1/EB106-03-01.mag23_contigs.fasta
+KBase: 106652/185/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag23.1/EB106-03-01.mag23.gbff
+KBase: 106652/153/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag24.1/EB106-03-01.mag24_contigs.fasta
+KBase: 106652/188/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag24.1/EB106-03-01.mag24.gbff
+KBase: 106652/159/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag25.1/EB106-03-01.mag25_contigs.fasta
+KBase: 106652/173/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag25.1/EB106-03-01.mag25.gbff
+KBase: 106652/146/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag26.1/EB106-03-01.mag26_contigs.fasta
+KBase: 106652/179/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag26.1/EB106-03-01.mag26.gbff
+KBase: 106652/169/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag27.1/EB106-03-01.mag27_contigs.fasta
+KBase: 106652/181/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag27.1/EB106-03-01.mag27.gbff
+KBase: 106652/161/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag28.1/EB106-03-01.mag28_contigs.fasta
+KBase: 106652/193/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag28.1/EB106-03-01.mag28.gbff
+KBase: 106652/148/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag29.1/EB106-03-01.mag29_contigs.fasta
+KBase: 106652/172/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag29.1/EB106-03-01.mag29.gbff
+KBase: 106652/167/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag30.1/EB106-03-01.mag30_contigs.fasta
+KBase: 106652/176/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag30.1/EB106-03-01.mag30.gbff
+KBase: 106652/164/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag31.1/EB106-03-01.mag31_contigs.fasta
+KBase: 106652/189/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag31.1/EB106-03-01.mag31.gbff
+KBase: 106652/149/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag32.1/EB106-03-01.mag32_contigs.fasta
+KBase: 106652/174/3	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag32.1/EB106-03-01.mag32.gbff
+KBase: 106652/38/1	assembly FASTA	EB106-03-01/assembliesAndAnnotations/EB106-03-01.a3/EB106-03-01.a3_contigs.fasta
+KBase: 106652/72/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.a3/EB106-03-01.a3.bset1/
+KBase: 106652/106/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag33.1/EB106-03-01.mag33_contigs.fasta
+KBase: 106652/120/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag33.1/EB106-03-01.mag33.gbff
+KBase: 106652/103/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag34.1/EB106-03-01.mag34_contigs.fasta
+KBase: 106652/117/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag34.1/EB106-03-01.mag34.gbff
+KBase: 106652/91/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag35.1/EB106-03-01.mag35_contigs.fasta
+KBase: 106652/127/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag35.1/EB106-03-01.mag35.gbff
+KBase: 106652/96/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag36.1/EB106-03-01.mag36_contigs.fasta
+KBase: 106652/131/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag36.1/EB106-03-01.mag36.gbff
+KBase: 106652/98/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag37.1/EB106-03-01.mag37_contigs.fasta
+KBase: 106652/129/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag37.1/EB106-03-01.mag37.gbff
+KBase: 106652/107/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag38.1/EB106-03-01.mag38_contigs.fasta
+KBase: 106652/121/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag38.1/EB106-03-01.mag38.gbff
+KBase: 106652/100/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag39.1/EB106-03-01.mag39_contigs.fasta
+KBase: 106652/118/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag39.1/EB106-03-01.mag39.gbff
+KBase: 106652/97/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag40.1/EB106-03-01.mag40_contigs.fasta
+KBase: 106652/130/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag40.1/EB106-03-01.mag40.gbff
+KBase: 106652/104/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag41.1/EB106-03-01.mag41_contigs.fasta
+KBase: 106652/122/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag41.1/EB106-03-01.mag41.gbff
+KBase: 106652/105/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag42.1/EB106-03-01.mag42_contigs.fasta
+KBase: 106652/123/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag42.1/EB106-03-01.mag42.gbff
+KBase: 106652/102/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag43.1/EB106-03-01.mag43_contigs.fasta
+KBase: 106652/116/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag43.1/EB106-03-01.mag43.gbff
+KBase: 106652/108/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag44.1/EB106-03-01.mag44_contigs.fasta
+KBase: 106652/126/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag44.1/EB106-03-01.mag44.gbff
+KBase: 106652/93/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag45.1/EB106-03-01.mag45_contigs.fasta
+KBase: 106652/124/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag45.1/EB106-03-01.mag45.gbff
+KBase: 106652/94/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag46.1/EB106-03-01.mag46_contigs.fasta
+KBase: 106652/133/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag46.1/EB106-03-01.mag46.gbff
+KBase: 106652/101/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag47.1/EB106-03-01.mag47_contigs.fasta
+KBase: 106652/119/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag47.1/EB106-03-01.mag47.gbff
+KBase: 106652/95/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag48.1/EB106-03-01.mag48_contigs.fasta
+KBase: 106652/132/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag48.1/EB106-03-01.mag48.gbff
+KBase: 106652/99/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag49.1/EB106-03-01.mag49_contigs.fasta
+KBase: 106652/128/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag49.1/EB106-03-01.mag49.gbff
+KBase: 106652/92/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag50.1/EB106-03-01.mag50_contigs.fasta
+KBase: 106652/125/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag50.1/EB106-03-01.mag50.gbff
+KBase: 106652/202/1	assembly FASTA	EB106-03-01/assembliesAndAnnotations/EB106-03-01.a4/EB106-03-01.a4_contigs.fasta
+KBase: 106652/210/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.a4/EB106-03-01.a4.bset1/
+KBase: 106652/217/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag51.1/EB106-03-01.mag51_contigs.fasta
+KBase: 106652/236/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag51.1/EB106-03-01.mag51.gbff
+KBase: 106652/219/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag52.1/EB106-03-01.mag52_contigs.fasta
+KBase: 106652/238/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag52.1/EB106-03-01.mag52.gbff
+KBase: 106652/220/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag53.1/EB106-03-01.mag53_contigs.fasta
+KBase: 106652/239/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag53.1/EB106-03-01.mag53.gbff
+KBase: 106652/225/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag54.1/EB106-03-01.mag54_contigs.fasta
+KBase: 106652/234/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag54.1/EB106-03-01.mag54.gbff
+KBase: 106652/226/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag55.1/EB106-03-01.mag55_contigs.fasta
+KBase: 106652/233/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag55.1/EB106-03-01.mag55.gbff
+KBase: 106652/222/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag56.1/EB106-03-01.mag56_contigs.fasta
+KBase: 106652/229/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag56.1/EB106-03-01.mag56.gbff
+KBase: 106652/221/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag57.1/EB106-03-01.mag57_contigs.fasta
+KBase: 106652/230/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag57.1/EB106-03-01.mag57.gbff
+KBase: 106652/223/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag58.1/EB106-03-01.mag58_contigs.fasta
+KBase: 106652/232/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag58.1/EB106-03-01.mag58.gbff
+KBase: 106652/218/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag59.1/EB106-03-01.mag59_contigs.fasta
+KBase: 106652/237/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag59.1/EB106-03-01.mag59.gbff
+KBase: 106652/216/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag60.1/EB106-03-01.mag60_contigs.fasta
+KBase: 106652/235/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag60.1/EB106-03-01.mag60.gbff
+KBase: 106652/224/1	MAG contigs	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag61.1/EB106-03-01.mag61_contigs.fasta
+KBase: 106652/231/2	genome (GenBank file)	EB106-03-01/assembliesAndAnnotations/EB106-03-01.mag61.1/EB106-03-01.mag61.gbff
+KBase: 106649/37/1	assembly FASTA	EB106-03-02/assembliesAndAnnotations/EB106-03-02.a1/EB106-03-02.a1_contigs.fasta
+KBase: 106649/53/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.a1/EB106-03-02.a1.bset1/
+KBase: 106649/58/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag1.1/EB106-03-02.mag1_contigs.fasta
+KBase: 106649/81/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag1.1/EB106-03-02.mag1.gbff
+KBase: 106649/57/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag2.1/EB106-03-02.mag2_contigs.fasta
+KBase: 106649/82/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag2.1/EB106-03-02.mag2.gbff
+KBase: 106649/47/1	assembly FASTA	EB106-03-02/assembliesAndAnnotations/EB106-03-02.a2/EB106-03-02.a2_contigs.fasta
+KBase: 106649/96/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.a2/EB106-03-02.a2.bset1/
+KBase: 106649/107/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag3.1/EB106-03-02.mag3_contigs.fasta
+KBase: 106649/116/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag3.1/EB106-03-02.mag3.gbff
+KBase: 106649/106/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag4.1/EB106-03-02.mag4_contigs.fasta
+KBase: 106649/115/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag4.1/EB106-03-02.mag4.gbff
+KBase: 106649/105/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag5.1/EB106-03-02.mag5_contigs.fasta
+KBase: 106649/114/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag5.1/EB106-03-02.mag5.gbff
+KBase: 106649/104/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag6.1/EB106-03-02.mag6_contigs.fasta
+KBase: 106649/113/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag6.1/EB106-03-02.mag6.gbff
+KBase: 106649/49/1	assembly FASTA	EB106-03-02/assembliesAndAnnotations/EB106-03-02.a3/EB106-03-02.a3_contigs.fasta
+KBase: 106649/121/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.a3/EB106-03-02.a3.bset1/
+KBase: 106649/130/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag7.1/EB106-03-02.mag7_contigs.fasta
+KBase: 106649/136/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag7.1/EB106-03-02.mag7.gbff
+KBase: 106649/129/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag8.1/EB106-03-02.mag8_contigs.fasta
+KBase: 106649/134/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag8.1/EB106-03-02.mag8.gbff
+KBase: 106649/131/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag9.1/EB106-03-02.mag9_contigs.fasta
+KBase: 106649/137/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag9.1/EB106-03-02.mag9.gbff
+KBase: 106649/128/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag10.1/EB106-03-02.mag10_contigs.fasta
+KBase: 106649/135/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag10.1/EB106-03-02.mag10.gbff
+KBase: 106649/35/1	assembly FASTA	EB106-03-02/assembliesAndAnnotations/EB106-03-02.a4/EB106-03-02.a4_contigs.fasta
+KBase: 106649/63/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.a4/EB106-03-02.a4.bset1/
+KBase: 106649/68/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag11.1/EB106-03-02.mag11_contigs.fasta
+KBase: 106649/89/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag11.1/EB106-03-02.mag11.gbff
+KBase: 106649/67/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag12.1/EB106-03-02.mag12_contigs.fasta
+KBase: 106649/88/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag12.1/EB106-03-02.mag12.gbff
+KBase: 106649/70/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag13.1/EB106-03-02.mag13_contigs.fasta
+KBase: 106649/87/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag13.1/EB106-03-02.mag13.gbff
+KBase: 106649/69/1	MAG contigs	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag14.1/EB106-03-02.mag14_contigs.fasta
+KBase: 106649/86/2	genome (GenBank file)	EB106-03-02/assembliesAndAnnotations/EB106-03-02.mag14.1/EB106-03-02.mag14.gbff
+KBase: 106654/22/1	assembly FASTA	EB106-03-03/assembliesAndAnnotations/EB106-03-03.a1/EB106-03-03.a1_contigs.fasta
+KBase: 106654/30/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.a1/EB106-03-03.a1.bset1/
+KBase: 106654/37/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag1.1/EB106-03-03.mag1_contigs.fasta
+KBase: 106654/57/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag1.1/EB106-03-03.mag1.gbff
+KBase: 106654/43/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag2.1/EB106-03-03.mag2_contigs.fasta
+KBase: 106654/64/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag2.1/EB106-03-03.mag2.gbff
+KBase: 106654/34/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag3.1/EB106-03-03.mag3_contigs.fasta
+KBase: 106654/60/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag3.1/EB106-03-03.mag3.gbff
+KBase: 106654/39/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag4.1/EB106-03-03.mag4_contigs.fasta
+KBase: 106654/54/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag4.1/EB106-03-03.mag4.gbff
+KBase: 106654/48/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag5.1/EB106-03-03.mag5_contigs.fasta
+KBase: 106654/56/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag5.1/EB106-03-03.mag5.gbff
+KBase: 106654/46/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag6.1/EB106-03-03.mag6_contigs.fasta
+KBase: 106654/59/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag6.1/EB106-03-03.mag6.gbff
+KBase: 106654/47/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag7.1/EB106-03-03.mag7_contigs.fasta
+KBase: 106654/58/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag7.1/EB106-03-03.mag7.gbff
+KBase: 106654/45/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag8.1/EB106-03-03.mag8_contigs.fasta
+KBase: 106654/61/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag8.1/EB106-03-03.mag8.gbff
+KBase: 106654/44/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag9.1/EB106-03-03.mag9_contigs.fasta
+KBase: 106654/63/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag9.1/EB106-03-03.mag9.gbff
+KBase: 106654/42/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag10.1/EB106-03-03.mag10_contigs.fasta
+KBase: 106654/66/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag10.1/EB106-03-03.mag10.gbff
+KBase: 106654/33/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag11.1/EB106-03-03.mag11_contigs.fasta
+KBase: 106654/65/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag11.1/EB106-03-03.mag11.gbff
+KBase: 106654/41/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag12.1/EB106-03-03.mag12_contigs.fasta
+KBase: 106654/67/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag12.1/EB106-03-03.mag12.gbff
+KBase: 106654/40/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag13.1/EB106-03-03.mag13_contigs.fasta
+KBase: 106654/52/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag13.1/EB106-03-03.mag13.gbff
+KBase: 106654/38/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag14.1/EB106-03-03.mag14_contigs.fasta
+KBase: 106654/53/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag14.1/EB106-03-03.mag14.gbff
+KBase: 106654/49/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag15.1/EB106-03-03.mag15_contigs.fasta
+KBase: 106654/55/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag15.1/EB106-03-03.mag15.gbff
+KBase: 106654/35/1	MAG contigs	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag16.1/EB106-03-03.mag16_contigs.fasta
+KBase: 106654/62/2	genome (GenBank file)	EB106-03-03/assembliesAndAnnotations/EB106-03-03.mag16.1/EB106-03-03.mag16.gbff
+KBase: 106655/22/1	assembly FASTA	EB106-03-04/assembliesAndAnnotations/EB106-03-04.a1/EB106-03-04.a1_contigs.fasta
+KBase: 106655/30/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-04/assembliesAndAnnotations/EB106-03-04.a1/EB106-03-04.a1.bset1/
+KBase: 106655/34/1	MAG contigs	EB106-03-04/assembliesAndAnnotations/EB106-03-04.mag1.1/EB106-03-04.mag1_contigs.fasta
+KBase: 106655/41/2	genome (GenBank file)	EB106-03-04/assembliesAndAnnotations/EB106-03-04.mag1.1/EB106-03-04.mag1.gbff
+KBase: 106655/36/1	MAG contigs	EB106-03-04/assembliesAndAnnotations/EB106-03-04.mag2.1/EB106-03-04.mag2_contigs.fasta
+KBase: 106655/44/2	genome (GenBank file)	EB106-03-04/assembliesAndAnnotations/EB106-03-04.mag2.1/EB106-03-04.mag2.gbff
+KBase: 106655/33/1	MAG contigs	EB106-03-04/assembliesAndAnnotations/EB106-03-04.mag3.1/EB106-03-04.mag3_contigs.fasta
+KBase: 106655/42/2	genome (GenBank file)	EB106-03-04/assembliesAndAnnotations/EB106-03-04.mag3.1/EB106-03-04.mag3.gbff
+KBase: 106655/35/1	MAG contigs	EB106-03-04/assembliesAndAnnotations/EB106-03-04.mag4.1/EB106-03-04.mag4_contigs.fasta
+KBase: 106655/45/2	genome (GenBank file)	EB106-03-04/assembliesAndAnnotations/EB106-03-04.mag4.1/EB106-03-04.mag4.gbff
+KBase: 106655/37/1	MAG contigs	EB106-03-04/assembliesAndAnnotations/EB106-03-04.mag5.1/EB106-03-04.mag5_contigs.fasta
+KBase: 106655/43/2	genome (GenBank file)	EB106-03-04/assembliesAndAnnotations/EB106-03-04.mag5.1/EB106-03-04.mag5.gbff
+KBase: 106656/22/1	assembly FASTA	EB106-03-05/assembliesAndAnnotations/EB106-03-05.a1/EB106-03-05.a1_contigs.fasta
+KBase: 106656/30/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-03-05/assembliesAndAnnotations/EB106-03-05.a1/EB106-03-05.a1.bset1/
+KBase: 106656/35/1	MAG contigs	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag1.1/EB106-03-05.mag1_contigs.fasta
+KBase: 106656/47/2	genome (GenBank file)	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag1.1/EB106-03-05.mag1.gbff
+KBase: 106656/37/1	MAG contigs	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag2.1/EB106-03-05.mag2_contigs.fasta
+KBase: 106656/49/2	genome (GenBank file)	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag2.1/EB106-03-05.mag2.gbff
+KBase: 106656/34/1	MAG contigs	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag3.1/EB106-03-05.mag3_contigs.fasta
+KBase: 106656/46/2	genome (GenBank file)	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag3.1/EB106-03-05.mag3.gbff
+KBase: 106656/41/1	MAG contigs	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag4.1/EB106-03-05.mag4_contigs.fasta
+KBase: 106656/45/2	genome (GenBank file)	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag4.1/EB106-03-05.mag4.gbff
+KBase: 106656/40/1	MAG contigs	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag5.1/EB106-03-05.mag5_contigs.fasta
+KBase: 106656/44/2	genome (GenBank file)	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag5.1/EB106-03-05.mag5.gbff
+KBase: 106656/39/1	MAG contigs	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag6.1/EB106-03-05.mag6_contigs.fasta
+KBase: 106656/51/2	genome (GenBank file)	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag6.1/EB106-03-05.mag6.gbff
+KBase: 106656/36/1	MAG contigs	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag7.1/EB106-03-05.mag7_contigs.fasta
+KBase: 106656/48/2	genome (GenBank file)	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag7.1/EB106-03-05.mag7.gbff
+KBase: 106656/38/1	MAG contigs	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag8.1/EB106-03-05.mag8_contigs.fasta
+KBase: 106656/50/2	genome (GenBank file)	EB106-03-05/assembliesAndAnnotations/EB106-03-05.mag8.1/EB106-03-05.mag8.gbff
+KBase: 106658/22/1	assembly FASTA	EB106-04-01/assembliesAndAnnotations/EB106-04-01.a1/EB106-04-01.a1_contigs.fasta
+KBase: 106658/30/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-04-01/assembliesAndAnnotations/EB106-04-01.a1/EB106-04-01.a1.bset1/
+KBase: 106658/34/1	MAG contigs	EB106-04-01/assembliesAndAnnotations/EB106-04-01.mag1.1/EB106-04-01.mag1_contigs.fasta
+KBase: 106658/38/2	genome (GenBank file)	EB106-04-01/assembliesAndAnnotations/EB106-04-01.mag1.1/EB106-04-01.mag1.gbff
+KBase: 106658/35/1	MAG contigs	EB106-04-01/assembliesAndAnnotations/EB106-04-01.mag2.1/EB106-04-01.mag2_contigs.fasta
+KBase: 106658/39/2	genome (GenBank file)	EB106-04-01/assembliesAndAnnotations/EB106-04-01.mag2.1/EB106-04-01.mag2.gbff
+KBase: 106662/22/1	assembly FASTA	EB106-04-04/assembliesAndAnnotations/EB106-04-04.a1/EB106-04-04.a1_contigs.fasta
+KBase: 106662/30/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-04-04/assembliesAndAnnotations/EB106-04-04.a1/EB106-04-04.a1.bset1/
+KBase: 106662/36/1	MAG contigs	EB106-04-04/assembliesAndAnnotations/EB106-04-04.mag1.1/EB106-04-04.mag1_contigs.fasta
+KBase: 106662/38/2	genome (GenBank file)	EB106-04-04/assembliesAndAnnotations/EB106-04-04.mag1.1/EB106-04-04.mag1.gbff
+KBase: 106663/22/1	assembly FASTA	EB106-05-04/assembliesAndAnnotations/EB106-05-04.a1/EB106-05-04.a1_contigs.fasta
+KBase: 106663/30/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-05-04/assembliesAndAnnotations/EB106-05-04.a1/EB106-05-04.a1.bset1/
+KBase: 106663/35/1	MAG contigs	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag1.1/EB106-05-04.mag1_contigs.fasta
+KBase: 106663/43/2	genome (GenBank file)	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag1.1/EB106-05-04.mag1.gbff
+KBase: 106663/38/1	MAG contigs	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag2.1/EB106-05-04.mag2_contigs.fasta
+KBase: 106663/46/2	genome (GenBank file)	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag2.1/EB106-05-04.mag2.gbff
+KBase: 106663/39/1	MAG contigs	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag3.1/EB106-05-04.mag3_contigs.fasta
+KBase: 106663/47/2	genome (GenBank file)	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag3.1/EB106-05-04.mag3.gbff
+KBase: 106663/34/1	MAG contigs	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag4.1/EB106-05-04.mag4_contigs.fasta
+KBase: 106663/42/2	genome (GenBank file)	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag4.1/EB106-05-04.mag4.gbff
+KBase: 106663/36/1	MAG contigs	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag5.1/EB106-05-04.mag5_contigs.fasta
+KBase: 106663/44/2	genome (GenBank file)	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag5.1/EB106-05-04.mag5.gbff
+KBase: 106663/37/1	MAG contigs	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag6.1/EB106-05-04.mag6_contigs.fasta
+KBase: 106663/45/2	genome (GenBank file)	EB106-05-04/assembliesAndAnnotations/EB106-05-04.mag6.1/EB106-05-04.mag6.gbff
+KBase: 106664/22/1	assembly FASTA	EB106-05-06/assembliesAndAnnotations/EB106-05-06.a1/EB106-05-06.a1_contigs.fasta
+KBase: 106664/30/1	bin membership (one FASTA per bin, cut from the assembly)	EB106-05-06/assembliesAndAnnotations/EB106-05-06.a1/EB106-05-06.a1.bset1/
+KBase: 106664/36/1	MAG contigs	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag1.1/EB106-05-06.mag1_contigs.fasta
+KBase: 106664/44/3	genome (GenBank file)	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag1.1/EB106-05-06.mag1.gbff
+KBase: 106664/39/1	MAG contigs	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag2.1/EB106-05-06.mag2_contigs.fasta
+KBase: 106664/49/3	genome (GenBank file)	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag2.1/EB106-05-06.mag2.gbff
+KBase: 106664/40/1	MAG contigs	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag3.1/EB106-05-06.mag3_contigs.fasta
+KBase: 106664/46/3	genome (GenBank file)	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag3.1/EB106-05-06.mag3.gbff
+KBase: 106664/35/1	MAG contigs	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag4.1/EB106-05-06.mag4_contigs.fasta
+KBase: 106664/45/3	genome (GenBank file)	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag4.1/EB106-05-06.mag4.gbff
+KBase: 106664/38/1	MAG contigs	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag5.1/EB106-05-06.mag5_contigs.fasta
+KBase: 106664/47/3	genome (GenBank file)	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag5.1/EB106-05-06.mag5.gbff
+KBase: 106664/37/1	MAG contigs	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag6.1/EB106-05-06.mag6_contigs.fasta
+KBase: 106664/48/3	genome (GenBank file)	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag6.1/EB106-05-06.mag6.gbff
+KBase: 106664/34/1	MAG contigs	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag7.1/EB106-05-06.mag7_contigs.fasta
+KBase: 106664/43/3	genome (GenBank file)	EB106-05-06/assembliesAndAnnotations/EB106-05-06.mag7.1/EB106-05-06.mag7.gbff
+KBase: 106666/36/1	assembly FASTA	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.a1/FW106-04-05-17-2-F02.a1_contigs.fasta
+KBase: 106666/44/1	bin membership (one FASTA per bin, cut from the assembly)	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.a1/FW106-04-05-17-2-F02.a1.bset1/
+KBase: 106666/48/1	MAG contigs	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag1.1/FW106-04-05-17-2-F02.mag1_contigs.fasta
+KBase: 106666/60/2	genome (GenBank file)	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag1.1/FW106-04-05-17-2-F02.mag1.gbff
+KBase: 106666/49/1	MAG contigs	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag2.1/FW106-04-05-17-2-F02.mag2_contigs.fasta
+KBase: 106666/59/2	genome (GenBank file)	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag2.1/FW106-04-05-17-2-F02.mag2.gbff
+KBase: 106666/53/1	MAG contigs	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag3.1/FW106-04-05-17-2-F02.mag3_contigs.fasta
+KBase: 106666/61/2	genome (GenBank file)	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag3.1/FW106-04-05-17-2-F02.mag3.gbff
+KBase: 106666/50/1	MAG contigs	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag4.1/FW106-04-05-17-2-F02.mag4_contigs.fasta
+KBase: 106666/58/2	genome (GenBank file)	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag4.1/FW106-04-05-17-2-F02.mag4.gbff
+KBase: 106666/51/1	MAG contigs	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag5.1/FW106-04-05-17-2-F02.mag5_contigs.fasta
+KBase: 106666/57/2	genome (GenBank file)	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag5.1/FW106-04-05-17-2-F02.mag5.gbff
+KBase: 106666/52/1	MAG contigs	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag6.1/FW106-04-05-17-2-F02.mag6_contigs.fasta
+KBase: 106666/56/2	genome (GenBank file)	FW106-04-05-17-2/FW106-04-05-17-2-F02/assembliesAndAnnotations/FW106-04-05-17-2-F02.mag6.1/FW106-04-05-17-2-F02.mag6.gbff
+KBase: 106693/36/1	assembly FASTA	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.a1/FW115-24-04-05-17-11-F02.a1_contigs.fasta
+KBase: 106693/44/1	bin membership (one FASTA per bin, cut from the assembly)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.a1/FW115-24-04-05-17-11-F02.a1.bset1/
+KBase: 106693/53/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag1.1/FW115-24-04-05-17-11-F02.mag1_contigs.fasta
+KBase: 106693/80/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag1.1/FW115-24-04-05-17-11-F02.mag1.gbff
+KBase: 106693/69/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag2.1/FW115-24-04-05-17-11-F02.mag2_contigs.fasta
+KBase: 106693/93/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag2.1/FW115-24-04-05-17-11-F02.mag2.gbff
+KBase: 106693/55/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag3.1/FW115-24-04-05-17-11-F02.mag3_contigs.fasta
+KBase: 106693/88/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag3.1/FW115-24-04-05-17-11-F02.mag3.gbff
+KBase: 106693/63/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag4.1/FW115-24-04-05-17-11-F02.mag4_contigs.fasta
+KBase: 106693/75/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag4.1/FW115-24-04-05-17-11-F02.mag4.gbff
+KBase: 106693/59/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag5.1/FW115-24-04-05-17-11-F02.mag5_contigs.fasta
+KBase: 106693/95/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag5.1/FW115-24-04-05-17-11-F02.mag5.gbff
+KBase: 106693/61/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag6.1/FW115-24-04-05-17-11-F02.mag6_contigs.fasta
+KBase: 106693/83/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag6.1/FW115-24-04-05-17-11-F02.mag6.gbff
+KBase: 106693/48/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag7.1/FW115-24-04-05-17-11-F02.mag7_contigs.fasta
+KBase: 106693/94/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag7.1/FW115-24-04-05-17-11-F02.mag7.gbff
+KBase: 106693/51/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag8.1/FW115-24-04-05-17-11-F02.mag8_contigs.fasta
+KBase: 106693/84/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag8.1/FW115-24-04-05-17-11-F02.mag8.gbff
+KBase: 106693/56/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag9.1/FW115-24-04-05-17-11-F02.mag9_contigs.fasta
+KBase: 106693/87/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag9.1/FW115-24-04-05-17-11-F02.mag9.gbff
+KBase: 106693/57/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag10.1/FW115-24-04-05-17-11-F02.mag10_contigs.fasta
+KBase: 106693/86/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag10.1/FW115-24-04-05-17-11-F02.mag10.gbff
+KBase: 106693/66/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag11.1/FW115-24-04-05-17-11-F02.mag11_contigs.fasta
+KBase: 106693/89/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag11.1/FW115-24-04-05-17-11-F02.mag11.gbff
+KBase: 106693/60/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag12.1/FW115-24-04-05-17-11-F02.mag12_contigs.fasta
+KBase: 106693/82/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag12.1/FW115-24-04-05-17-11-F02.mag12.gbff
+KBase: 106693/62/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag13.1/FW115-24-04-05-17-11-F02.mag13_contigs.fasta
+KBase: 106693/73/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag13.1/FW115-24-04-05-17-11-F02.mag13.gbff
+KBase: 106693/52/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag14.1/FW115-24-04-05-17-11-F02.mag14_contigs.fasta
+KBase: 106693/81/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag14.1/FW115-24-04-05-17-11-F02.mag14.gbff
+KBase: 106693/68/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag15.1/FW115-24-04-05-17-11-F02.mag15_contigs.fasta
+KBase: 106693/91/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag15.1/FW115-24-04-05-17-11-F02.mag15.gbff
+KBase: 106693/49/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag16.1/FW115-24-04-05-17-11-F02.mag16_contigs.fasta
+KBase: 106693/92/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag16.1/FW115-24-04-05-17-11-F02.mag16.gbff
+KBase: 106693/64/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag17.1/FW115-24-04-05-17-11-F02.mag17_contigs.fasta
+KBase: 106693/76/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag17.1/FW115-24-04-05-17-11-F02.mag17.gbff
+KBase: 106693/54/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag18.1/FW115-24-04-05-17-11-F02.mag18_contigs.fasta
+KBase: 106693/78/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag18.1/FW115-24-04-05-17-11-F02.mag18.gbff
+KBase: 106693/58/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag19.1/FW115-24-04-05-17-11-F02.mag19_contigs.fasta
+KBase: 106693/85/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag19.1/FW115-24-04-05-17-11-F02.mag19.gbff
+KBase: 106693/70/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag20.1/FW115-24-04-05-17-11-F02.mag20_contigs.fasta
+KBase: 106693/79/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag20.1/FW115-24-04-05-17-11-F02.mag20.gbff
+KBase: 106693/50/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag21.1/FW115-24-04-05-17-11-F02.mag21_contigs.fasta
+KBase: 106693/74/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag21.1/FW115-24-04-05-17-11-F02.mag21.gbff
+KBase: 106693/67/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag22.1/FW115-24-04-05-17-11-F02.mag22_contigs.fasta
+KBase: 106693/90/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag22.1/FW115-24-04-05-17-11-F02.mag22.gbff
+KBase: 106693/65/1	MAG contigs	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag23.1/FW115-24-04-05-17-11-F02.mag23_contigs.fasta
+KBase: 106693/77/3	genome (GenBank file)	FW115-24-04-05-17-11/FW115-24-04-05-17-11-F02/assembliesAndAnnotations/FW115-24-04-05-17-11-F02.mag23.1/FW115-24-04-05-17-11-F02.mag23.gbff
+KBase: 106152/90/1	assembly FASTA	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.a1/GW271-03-29-17-2-F02.a1_contigs.fasta
+KBase: 106152/105/1	bin membership (one FASTA per bin, cut from the assembly)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.a1/GW271-03-29-17-2-F02.a1.bset1/
+KBase: 106152/163/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag1.1/GW271-03-29-17-2-F02.mag1_contigs.fasta
+KBase: 106152/264/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag1.1/GW271-03-29-17-2-F02.mag1.gbff
+KBase: 106152/149/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag2.1/GW271-03-29-17-2-F02.mag2_contigs.fasta
+KBase: 106152/224/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag2.1/GW271-03-29-17-2-F02.mag2.gbff
+KBase: 106152/178/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag3.1/GW271-03-29-17-2-F02.mag3_contigs.fasta
+KBase: 106152/230/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag3.1/GW271-03-29-17-2-F02.mag3.gbff
+KBase: 106152/198/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag4.1/GW271-03-29-17-2-F02.mag4_contigs.fasta
+KBase: 106152/223/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag4.1/GW271-03-29-17-2-F02.mag4.gbff
+KBase: 106152/157/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag5.1/GW271-03-29-17-2-F02.mag5_contigs.fasta
+KBase: 106152/228/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag5.1/GW271-03-29-17-2-F02.mag5.gbff
+KBase: 106152/169/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag6.1/GW271-03-29-17-2-F02.mag6_contigs.fasta
+KBase: 106152/251/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag6.1/GW271-03-29-17-2-F02.mag6.gbff
+KBase: 106152/173/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag7.1/GW271-03-29-17-2-F02.mag7_contigs.fasta
+KBase: 106152/239/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag7.1/GW271-03-29-17-2-F02.mag7.gbff
+KBase: 106152/151/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag8.1/GW271-03-29-17-2-F02.mag8_contigs.fasta
+KBase: 106152/241/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag8.1/GW271-03-29-17-2-F02.mag8.gbff
+KBase: 106152/196/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag9.1/GW271-03-29-17-2-F02.mag9_contigs.fasta
+KBase: 106152/219/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag9.1/GW271-03-29-17-2-F02.mag9.gbff
+KBase: 106152/148/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag10.1/GW271-03-29-17-2-F02.mag10_contigs.fasta
+KBase: 106152/257/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag10.1/GW271-03-29-17-2-F02.mag10.gbff
+KBase: 106152/192/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag11.1/GW271-03-29-17-2-F02.mag11_contigs.fasta
+KBase: 106152/215/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag11.1/GW271-03-29-17-2-F02.mag11.gbff
+KBase: 106152/167/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag12.1/GW271-03-29-17-2-F02.mag12_contigs.fasta
+KBase: 106152/255/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag12.1/GW271-03-29-17-2-F02.mag12.gbff
+KBase: 106152/161/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag13.1/GW271-03-29-17-2-F02.mag13_contigs.fasta
+KBase: 106152/268/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag13.1/GW271-03-29-17-2-F02.mag13.gbff
+KBase: 106152/159/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag14.1/GW271-03-29-17-2-F02.mag14_contigs.fasta
+KBase: 106152/225/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag14.1/GW271-03-29-17-2-F02.mag14.gbff
+KBase: 106152/171/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag15.1/GW271-03-29-17-2-F02.mag15_contigs.fasta
+KBase: 106152/244/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag15.1/GW271-03-29-17-2-F02.mag15.gbff
+KBase: 106152/155/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag16.1/GW271-03-29-17-2-F02.mag16_contigs.fasta
+KBase: 106152/234/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag16.1/GW271-03-29-17-2-F02.mag16.gbff
+KBase: 106152/144/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag17.1/GW271-03-29-17-2-F02.mag17_contigs.fasta
+KBase: 106152/267/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag17.1/GW271-03-29-17-2-F02.mag17.gbff
+KBase: 106152/183/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag18.1/GW271-03-29-17-2-F02.mag18_contigs.fasta
+KBase: 106152/276/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag18.1/GW271-03-29-17-2-F02.mag18.gbff
+KBase: 106152/175/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag19.1/GW271-03-29-17-2-F02.mag19_contigs.fasta
+KBase: 106152/235/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag19.1/GW271-03-29-17-2-F02.mag19.gbff
+KBase: 106152/195/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag20.1/GW271-03-29-17-2-F02.mag20_contigs.fasta
+KBase: 106152/217/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag20.1/GW271-03-29-17-2-F02.mag20.gbff
+KBase: 106152/188/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag21.1/GW271-03-29-17-2-F02.mag21_contigs.fasta
+KBase: 106152/261/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag21.1/GW271-03-29-17-2-F02.mag21.gbff
+KBase: 106152/146/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag22.1/GW271-03-29-17-2-F02.mag22_contigs.fasta
+KBase: 106152/253/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag22.1/GW271-03-29-17-2-F02.mag22.gbff
+KBase: 106152/180/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag23.1/GW271-03-29-17-2-F02.mag23_contigs.fasta
+KBase: 106152/277/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag23.1/GW271-03-29-17-2-F02.mag23.gbff
+KBase: 106152/200/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag24.1/GW271-03-29-17-2-F02.mag24_contigs.fasta
+KBase: 106152/248/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag24.1/GW271-03-29-17-2-F02.mag24.gbff
+KBase: 106152/165/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag25.1/GW271-03-29-17-2-F02.mag25_contigs.fasta
+KBase: 106152/259/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag25.1/GW271-03-29-17-2-F02.mag25.gbff
+KBase: 106152/187/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag26.1/GW271-03-29-17-2-F02.mag26_contigs.fasta
+KBase: 106152/263/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag26.1/GW271-03-29-17-2-F02.mag26.gbff
+KBase: 106152/153/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag27.1/GW271-03-29-17-2-F02.mag27_contigs.fasta
+KBase: 106152/237/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag27.1/GW271-03-29-17-2-F02.mag27.gbff
+KBase: 106152/177/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag28.1/GW271-03-29-17-2-F02.mag28_contigs.fasta
+KBase: 106152/232/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag28.1/GW271-03-29-17-2-F02.mag28.gbff
+KBase: 106152/190/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag29.1/GW271-03-29-17-2-F02.mag29_contigs.fasta
+KBase: 106152/213/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag29.1/GW271-03-29-17-2-F02.mag29.gbff
+KBase: 106152/184/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag30.1/GW271-03-29-17-2-F02.mag30_contigs.fasta
+KBase: 106152/271/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag30.1/GW271-03-29-17-2-F02.mag30.gbff
+KBase: 106152/204/1	MAG contigs	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag31.1/GW271-03-29-17-2-F02.mag31_contigs.fasta
+KBase: 106152/247/2	genome (GenBank file)	GW271-03-29-17-2/GW271-03-29-17-2-F02/assembliesAndAnnotations/GW271-03-29-17-2-F02.mag31.1/GW271-03-29-17-2-F02.mag31.gbff
+KBase: 106152/44/1	assembly FASTA	GW271-03-29-17-5/assembliesAndAnnotations/GW271-03-29-17-5.a1/GW271-03-29-17-5.a1_contigs.fasta
+KBase: 106152/71/1	bin membership (one FASTA per bin, cut from the assembly)	GW271-03-29-17-5/assembliesAndAnnotations/GW271-03-29-17-5.a1/GW271-03-29-17-5.a1.bset1/
+KBase: 106152/131/1	MAG contigs	GW271-03-29-17-5/assembliesAndAnnotations/GW271-03-29-17-5.mag1.1/GW271-03-29-17-5.mag1_contigs.fasta
+KBase: 106152/207/2	genome (GenBank file)	GW271-03-29-17-5/assembliesAndAnnotations/GW271-03-29-17-5.mag1.1/GW271-03-29-17-5.mag1.gbff
+KBase: 106152/132/1	MAG contigs	GW271-03-29-17-5/assembliesAndAnnotations/GW271-03-29-17-5.mag2.1/GW271-03-29-17-5.mag2_contigs.fasta
+KBase: 106152/208/2	genome (GenBank file)	GW271-03-29-17-5/assembliesAndAnnotations/GW271-03-29-17-5.mag2.1/GW271-03-29-17-5.mag2.gbff
+KBase: 106152/88/1	assembly FASTA	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.a1/GW271-03-29-17-5-F02.a1_contigs.fasta
+KBase: 106152/104/1	bin membership (one FASTA per bin, cut from the assembly)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.a1/GW271-03-29-17-5-F02.a1.bset1/
+KBase: 106152/142/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag1.1/GW271-03-29-17-5-F02.mag1_contigs.fasta
+KBase: 106152/250/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag1.1/GW271-03-29-17-5-F02.mag1.gbff
+KBase: 106152/156/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag2.1/GW271-03-29-17-5-F02.mag2_contigs.fasta
+KBase: 106152/222/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag2.1/GW271-03-29-17-5-F02.mag2.gbff
+KBase: 106152/185/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag3.1/GW271-03-29-17-5-F02.mag3_contigs.fasta
+KBase: 106152/260/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag3.1/GW271-03-29-17-5-F02.mag3.gbff
+KBase: 106152/181/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag4.1/GW271-03-29-17-5-F02.mag4_contigs.fasta
+KBase: 106152/272/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag4.1/GW271-03-29-17-5-F02.mag4.gbff
+KBase: 106152/154/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag5.1/GW271-03-29-17-5-F02.mag5_contigs.fasta
+KBase: 106152/227/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag5.1/GW271-03-29-17-5-F02.mag5.gbff
+KBase: 106152/197/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag6.1/GW271-03-29-17-5-F02.mag6_contigs.fasta
+KBase: 106152/218/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag6.1/GW271-03-29-17-5-F02.mag6.gbff
+KBase: 106152/160/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag7.1/GW271-03-29-17-5-F02.mag7_contigs.fasta
+KBase: 106152/270/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag7.1/GW271-03-29-17-5-F02.mag7.gbff
+KBase: 106152/152/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag8.1/GW271-03-29-17-5-F02.mag8_contigs.fasta
+KBase: 106152/231/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag8.1/GW271-03-29-17-5-F02.mag8.gbff
+KBase: 106152/168/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag9.1/GW271-03-29-17-5-F02.mag9_contigs.fasta
+KBase: 106152/245/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag9.1/GW271-03-29-17-5-F02.mag9.gbff
+KBase: 106152/189/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag10.1/GW271-03-29-17-5-F02.mag10_contigs.fasta
+KBase: 106152/246/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag10.1/GW271-03-29-17-5-F02.mag10.gbff
+KBase: 106152/201/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag11.1/GW271-03-29-17-5-F02.mag11_contigs.fasta
+KBase: 106152/242/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag11.1/GW271-03-29-17-5-F02.mag11.gbff
+KBase: 106152/170/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag12.1/GW271-03-29-17-5-F02.mag12_contigs.fasta
+KBase: 106152/240/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag12.1/GW271-03-29-17-5-F02.mag12.gbff
+KBase: 106152/193/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag13.1/GW271-03-29-17-5-F02.mag13_contigs.fasta
+KBase: 106152/214/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag13.1/GW271-03-29-17-5-F02.mag13.gbff
+KBase: 106152/164/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag14.1/GW271-03-29-17-5-F02.mag14_contigs.fasta
+KBase: 106152/258/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag14.1/GW271-03-29-17-5-F02.mag14.gbff
+KBase: 106152/147/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag15.1/GW271-03-29-17-5-F02.mag15_contigs.fasta
+KBase: 106152/249/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag15.1/GW271-03-29-17-5-F02.mag15.gbff
+KBase: 106152/179/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag16.1/GW271-03-29-17-5-F02.mag16_contigs.fasta
+KBase: 106152/226/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag16.1/GW271-03-29-17-5-F02.mag16.gbff
+KBase: 106152/141/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag17.1/GW271-03-29-17-5-F02.mag17_contigs.fasta
+KBase: 106152/254/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag17.1/GW271-03-29-17-5-F02.mag17.gbff
+KBase: 106152/162/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag18.1/GW271-03-29-17-5-F02.mag18_contigs.fasta
+KBase: 106152/265/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag18.1/GW271-03-29-17-5-F02.mag18.gbff
+KBase: 106152/174/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag19.1/GW271-03-29-17-5-F02.mag19_contigs.fasta
+KBase: 106152/233/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag19.1/GW271-03-29-17-5-F02.mag19.gbff
+KBase: 106152/191/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag20.1/GW271-03-29-17-5-F02.mag20_contigs.fasta
+KBase: 106152/212/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag20.1/GW271-03-29-17-5-F02.mag20.gbff
+KBase: 106152/172/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag21.1/GW271-03-29-17-5-F02.mag21_contigs.fasta
+KBase: 106152/238/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag21.1/GW271-03-29-17-5-F02.mag21.gbff
+KBase: 106152/143/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag22.1/GW271-03-29-17-5-F02.mag22_contigs.fasta
+KBase: 106152/262/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag22.1/GW271-03-29-17-5-F02.mag22.gbff
+KBase: 106152/158/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag23.1/GW271-03-29-17-5-F02.mag23_contigs.fasta
+KBase: 106152/221/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag23.1/GW271-03-29-17-5-F02.mag23.gbff
+KBase: 106152/176/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag24.1/GW271-03-29-17-5-F02.mag24_contigs.fasta
+KBase: 106152/229/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag24.1/GW271-03-29-17-5-F02.mag24.gbff
+KBase: 106152/182/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag25.1/GW271-03-29-17-5-F02.mag25_contigs.fasta
+KBase: 106152/266/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag25.1/GW271-03-29-17-5-F02.mag25.gbff
+KBase: 106152/145/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag26.1/GW271-03-29-17-5-F02.mag26_contigs.fasta
+KBase: 106152/243/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag26.1/GW271-03-29-17-5-F02.mag26.gbff
+KBase: 106152/199/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag27.1/GW271-03-29-17-5-F02.mag27_contigs.fasta
+KBase: 106152/220/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag27.1/GW271-03-29-17-5-F02.mag27.gbff
+KBase: 106152/150/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag28.1/GW271-03-29-17-5-F02.mag28_contigs.fasta
+KBase: 106152/236/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag28.1/GW271-03-29-17-5-F02.mag28.gbff
+KBase: 106152/140/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag29.1/GW271-03-29-17-5-F02.mag29_contigs.fasta
+KBase: 106152/269/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag29.1/GW271-03-29-17-5-F02.mag29.gbff
+KBase: 106152/194/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag30.1/GW271-03-29-17-5-F02.mag30_contigs.fasta
+KBase: 106152/216/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag30.1/GW271-03-29-17-5-F02.mag30.gbff
+KBase: 106152/186/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag31.1/GW271-03-29-17-5-F02.mag31_contigs.fasta
+KBase: 106152/256/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag31.1/GW271-03-29-17-5-F02.mag31.gbff
+KBase: 106152/166/1	MAG contigs	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag32.1/GW271-03-29-17-5-F02.mag32_contigs.fasta
+KBase: 106152/252/2	genome (GenBank file)	GW271-03-29-17-5/GW271-03-29-17-5-F02/assembliesAndAnnotations/GW271-03-29-17-5-F02.mag32.1/GW271-03-29-17-5-F02.mag32.gbff

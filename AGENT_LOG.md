@@ -3573,3 +3573,14 @@ parent and definition, 56 PROCESS terms (as in the file), ME terms unchanged at 
 Also checked for the KBase batch: all 295 HQ bins have exactly the contigs of the DAS Tool bin with the same
 number (so Promote Bin is the right process), and all 48 raw libraries in Dylan Chivian's narratives exist as
 CORAL Reads under the same names.
+
+## 2026-12-15 metagenome bins batch 2 (KBase, Dylan Chivian 2022): package built for review
+
+User decisions: paired trimmed read sets only; assemblies numbered by library date then name. Built
+`coral_import/metagenome_bins_batch2_kbase_20261215/` with `tools/build_metagenome_bins_batch2_kbase.py` from the
+KBase inventory (kept gzipped under `source/`): 44 trimmed read sets, 23 assemblies on 17 sources, 23 DAS Tool bin
+sets with 752 bins, 295 MAGs (each HQ bin asserted identical to its DAS Tool bin), 295 RAST genomes, 6 protocols
+written from KBase's recorded parameters, 680 processes (44 Reads Processing, 23 Metagenome Assembly, 23 Binning,
+295 Promote Bin, 295 Genome Annotation), 1,409 manifest rows. Builder checks: every raw library is an existing
+CORAL Reads record; no new name exists in CORAL. Nothing downloaded; the KBase download and registration script
+is not written yet. The draft folder was replaced by this package.
