@@ -1,0 +1,10 @@
+{
+ "bins_renamed": 623,
+ "bins_new": 66,
+ "ontologies": "/home/coral/prod/data_import/ontologies",
+ "hashes": {
+  "static/Protocol_metagenome_binning_20261215.tsv": "8fcb363f1cca8dda32cd5624d06158fb1738355f5715cbf3d2396999cc81d018",
+  "static/Bin_lui_2019_rebinning_20261215.tsv": "98cf426208ca94b913cc3da5490a6bace631e563cc539d974eb6ed7563196383",
+  "process/process_binning_lui_2019_rebinning_20261215.tsv": "4aeed18cc488cc6700ebdf245d5ba9ce7af3298772277a090635fae5a970eb51"
+ }
+}

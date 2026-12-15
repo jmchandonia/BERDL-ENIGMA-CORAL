@@ -3419,3 +3419,17 @@ pipeline is an undocumented placeholder protocol in CORAL. (3) In CORAL the old 
 Assemblies and 623 Bins, linked only by 16 Reads Processing, 16 Metagenome Assembly, 15 Binning and 1 Refine Bin
 process; processes hold object ids, not names; no brick refers to them and no benchmark uses their names.
 Recommended renaming in place over withdrawing; awaiting the user's decision.
+
+## 2026-12-15 metagenome bins batch 1: package built for review
+
+User decisions: filter fraction confirmed from Tian 2020 (0.2 um); cleaned reads are stored; FW301 registered as an
+assembly without bins; old CORAL records are renamed in place (ids kept), not withdrawn.
+Built `coral_import/metagenome_bins_batch1_20261215/` with `tools/build_metagenome_bins_batch1.py` from listings
+exported from ipa (kept under `source/`): 16 assemblies, 18 bin sets, 689 bins (623 Torben Nielsen, 66 Lauren Lui);
+`names.tsv`; EDR plan (17,790 files, 350 GB, of which 313 GB cleaned reads) and 721 manifest rows; in-place rename
+map for 655 CORAL records (16 Reads, 16 Assemblies, 623 Bins); three protocol descriptions to replace; new records
+for Lauren Lui's 66 bins with three Binning processes and one protocol. The builder asserts that each of the 623
+existing CORAL bins has exactly the contigs of the file it is renamed from and that assembly contig counts match.
+Left out of the copy: BAMs, BWA indexes, per-position coverage (32 GB) and Prodigal's candidate-start list (23 GB).
+`tools/register_nielsen_2019_assemblies.py` (to run on dipa; dry run by default) was run in dry-run mode against
+the live EDR: nothing in place, no conflicts. Nothing written to the EDR or CORAL.
