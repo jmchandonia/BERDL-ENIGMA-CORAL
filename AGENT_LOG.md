@@ -3485,3 +3485,13 @@ Convention section 3 rewritten to the agreed layout. `tools/plan_edr_metagenome_
 `edr_changes/metagenome_restructure_20261215/`: 64 folders become 60 sample folders with 69 sources (36 without
 fraction, 20 F02, 7 F01, 4 F8, 2 F10); 212 files move (92 read files, 92 count files, 28 coverage files), 492
 stay; 92 of 338 manifest rows are rewritten. Nothing moved.
+
+## 2026-12-15 correction: 2017 water samples have no Communities in CORAL
+
+Traced the FW106 2017-04-05 records for the user. Correction to the previous entry: CORAL has no Community at all
+for the 2017 water samples (FW106, FW115-24, GW271); what I took for per-library communities were read file names.
+CORAL holds eleven Samples per well and date (aliquots `-17`, `-17-2` ... `-17-11`, each from its own Sampling
+process on the Location) and 22 Reads for the three wells with no producing or consuming process. The only link
+from those reads to a sample is outside CORAL: the EDR file
+`raw_sequencing_archive_files/scripts/metadata_arkin_2018.tsv`, which assigns Fields-lab libraries to aliquot
+`-11` ("16S/18S RNA") and Arkin-lab libraries to aliquot `-2` ("MG, E, II").
