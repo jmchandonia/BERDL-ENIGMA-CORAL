@@ -3537,3 +3537,15 @@ first changed to fetch Lauren Lui's archive once and reuse one ssh connection, a
 on dipa with four files (rsync file, bin file, two archive members): files, `bins.tsv` and manifest append all
 correct. 17,790 files, 350 GB, pulled from ipa; smallest files first; manifest rows are appended only when every
 file is in place.
+
+## 2026-12-15 EDR metagenome restructure applied on niya
+
+At the user's request, while the batch 1 copy runs on dipa. niya (`niya.qb3.berkeley.edu`, master copy at
+`/auto/sahara/namib/home/gtl/enigma-data-repository/shotgun_metagenomics`) had the old layout and the same manifest
+dipa had before (md5 eb45ee6f...); it has no read-count files, so the planner was run there against its own area:
+96 moves (76 read files, 20 coverage files), identical to dipa's plan minus the count files, and the same new
+manifest (md5 342acc3b...). Applied with `apply_edr_metagenome_restructure.py --apply`: 96 files moved, manifest
+installed (old one kept as `manifest-261215-before-restructure.tsv`), a second run reports everything done. A
+first attempt did nothing because niya's login shell (tcsh) broke the quoting of an inline command; the apply was
+then run from a script file. The hourly `run_all.sh` on niya does not reference this area. dipa and niya now have
+the same layout and manifest; dipa additionally has the read-count files and the batch 1 files being copied.
