@@ -3407,3 +3407,15 @@ CORAL already holds the 623 bins under old names. KBase narratives hold about 25
 CONCOCT, MetaBAT2, MaxBin2 and DAS Tool bin sets and an HQ list. Nothing written to the EDR or CORAL; batch 1
 (the ipa sets) proposed to the user with open choices (filter fraction for the 2013-14 samples, whether cleaned
 reads are stored, scope of the KBase batch).
+
+## 2026-12-15 metagenome batch 1: fraction, cleaned reads, and how to handle the old CORAL records
+
+Checked for the user: (1) Tian et al. 2020 (Microbiome, PMC7137472) methods say the 12 wells chosen for shotgun
+sequencing were filtered (6-10 L) "with 0.2-um filters from May to August 2014"; the 12 non-"deep" Zhou-lab
+libraries are those 12, so `-F02` stands. Four of their sample names carry 2012-13 dates (FW104, GW199, GW715,
+GW928), which does not match the paper's stated period. (2) Torben Nielsen's cleaned reads are the input to his
+SPAdes assemblies and to the read mapping whose coverage both his and Lauren Lui's binning used; the cleaning
+pipeline is an undocumented placeholder protocol in CORAL. (3) In CORAL the old records are 16 cleaned Reads, 16
+Assemblies and 623 Bins, linked only by 16 Reads Processing, 16 Metagenome Assembly, 15 Binning and 1 Refine Bin
+process; processes hold object ids, not names; no brick refers to them and no benchmark uses their names.
+Recommended renaming in place over withdrawing; awaiting the user's decision.
