@@ -3462,3 +3462,14 @@ folder per source. Reviewing them against the isolate scripts showed my claim th
 path component of File Name; file prefix = the manifest ID). Consequences recorded for the user: under A the bin
 files would need the sample as prefix or the scripts changed; under B the ID is the source and the isolate
 conventions carry over. No change made; decision pending.
+
+## 2026-12-15 EDR metagenome layout: sample folder with source folders; coverage brick checked
+
+User direction: one folder per sample, a folder per source beneath it only where the sample has fractions (no
+doubled names for sediment), bin sets nested under assemblies, a pool-specific folder for pooled assemblies, the
+2024 filter samples regrouped under their parent sample, genome scripts forked for this area. Checked the coverage
+brick: `isolate_environment_map_261030.hndarray` (Brick0002156, 61 samples x 1,346 genomes, three variables) links
+its sample dimension to CORAL Samples by the EDR folder name and is built by the isolate update
+(`update_genome_bricks.sh`, clearinghouse repository). Five sample folders hold two fractions (FW106-061015,
+FW301-061015, FW106-04-05-17-11, GW271-03-29-17-5, FW115-24-04-05-17-11); 33 folders hold more than one library.
+Implications reported to the user; no files changed.
