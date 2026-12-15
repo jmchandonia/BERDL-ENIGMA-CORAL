@@ -3433,3 +3433,11 @@ existing CORAL bins has exactly the contigs of the file it is renamed from and t
 Left out of the copy: BAMs, BWA indexes, per-position coverage (32 GB) and Prodigal's candidate-start list (23 GB).
 `tools/register_nielsen_2019_assemblies.py` (to run on dipa; dry run by default) was run in dry-run mode against
 the live EDR: nothing in place, no conflicts. Nothing written to the EDR or CORAL.
+
+## 2026-12-15 metagenome EDR layout: one folder per sample
+
+The user did not want a `<sample>-F02/` folder beside the existing `<sample>/` folder. Changed the convention
+(`domains/metagenomes.md`, sections 3 and 4) and the batch 1 builder: assemblies go in the sample's existing folder
+(`<sample>/assembliesAndAnnotations/<source>.a<n>/`), the fraction stays in the assembly name only, and the
+manifest ID is the sample. Package rebuilt (14 sample folders, no new top-level folders); dry run against the EDR
+still shows no conflicts.

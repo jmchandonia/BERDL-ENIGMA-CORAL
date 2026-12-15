@@ -92,7 +92,7 @@ def main():
     names, plan, manifest, rename = [], [], [], []
     for s in SETS:
         sample, frac, lib, kbobj = SETS[s]
-        a = asm(s); adir = f"{source(s)}/assembliesAndAnnotations/{a}"
+        a = asm(s); adir = f"{sample}/assembliesAndAnnotations/{a}"      # in the sample's folder, beside its reads
         # cleaned reads: stored with the sample's reads, as processed reads
         (clean, csize), = [(r, z) for r, z in files[(s, "assembly")] if re.search(r"_clean\.fastq(\.gz)?$", r)]
         clean_dest = f"{sample}/reads/illumina/{lib}_clean.fastq.gz"
@@ -107,7 +107,7 @@ def main():
             if not ASSEMBLY_KEEP.search(rel): raise SystemExit(f"unclassified file {s}/{rel}")
             dest = f"{adir}/{a}_contigs.fasta" if rel == f"{s}_contigs.fasta" else f"{adir}/{rel.replace(s + '_', a + '_', 1)}"
             plan.append((f"{IPA}/assemblies/{s}/{rel}", dest, "copy", size))
-        manifest.append((source(s), DATE_NIELSEN, "Assembly", f"{adir}/{a}_contigs.fasta", METHOD, clean_dest))
+        manifest.append((sample, DATE_NIELSEN, "Assembly", f"{adir}/{a}_contigs.fasta", METHOD, clean_dest))
         o = old_asm[f"{s}.contigs"]
         assert int(o["n_contigs"]) == ncontigs[s], (s, o["n_contigs"], ncontigs[s])
         rename.append(("Assembly", o["id"], o["name"], a, o["link"], EDR_URL + f"{adir}/{a}_contigs.fasta", ""))
@@ -125,7 +125,7 @@ def main():
                     plan.append((_src(s, b, rel), f"{bdir}/original/{rel}", "copy", size))
             for label, contigs in sorted(bins[(s, b)].items(), key=lambda kv: int(kv[0].split(".")[1])):
                 n = binname(s, b, label); k = int(label.split(".")[1])
-                manifest.append((source(s), DATE_NIELSEN if who == "nielsen" else DATE_LUI, "Bin", f"{bdir}/{n}/{n}_contigs.fasta", METHOD, f"{adir}/{a}_contigs.fasta"))
+                manifest.append((sample, DATE_NIELSEN if who == "nielsen" else DATE_LUI, "Bin", f"{bdir}/{n}/{n}_contigs.fasta", METHOD, f"{adir}/{a}_contigs.fasta"))
                 oid = ""
                 if who == "nielsen":
                     ob = old_bin[f"{s}_bin_{k}"]; oid = ob["id"]

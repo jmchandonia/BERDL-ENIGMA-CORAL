@@ -1,6 +1,6 @@
 type	id	old_name	new_name	old_link	new_link	note
 Reads	Reads0002580	DP16D_clean.reads	DP16D-06-17-14_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/DP16D/DP16D_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/DP16D-06-17-14/reads/illumina/DP16D-06-17-14_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000770	DP16D.contigs	DP16D-06-17-14-F02.a1	/h/jmc/data/enigma/metagenomics/DP16D/DP16D_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/DP16D-06-17-14-F02/assembliesAndAnnotations/DP16D-06-17-14-F02.a1/DP16D-06-17-14-F02.a1_contigs.fasta	
+Assembly	Assembly0000770	DP16D.contigs	DP16D-06-17-14-F02.a1	/h/jmc/data/enigma/metagenomics/DP16D/DP16D_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/DP16D-06-17-14/assembliesAndAnnotations/DP16D-06-17-14-F02.a1/DP16D-06-17-14-F02.a1_contigs.fasta	
 Bin	Bin0000422	DP16D_bin_1	DP16D-06-17-14-F02.a1.bset1.bin1			
 Bin	Bin0000438	DP16D_bin_2	DP16D-06-17-14-F02.a1.bset1.bin2			
 Bin	Bin0000449	DP16D_bin_3	DP16D-06-17-14-F02.a1.bset1.bin3			
@@ -78,7 +78,7 @@ Bin	Bin0000492	DP16D_bin_74	DP16D-06-17-14-F02.a1.bset1.bin74
 Bin	Bin0000493	DP16D_bin_75	DP16D-06-17-14-F02.a1.bset1.bin75			
 Bin	Bin0000494	DP16D_bin_76	DP16D-06-17-14-F02.a1.bset1.bin76			
 Reads	Reads0002581	FW021_clean.reads	FW021-06-16-14_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW021/FW021_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW021-06-16-14/reads/illumina/FW021-06-16-14_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000771	FW021.contigs	FW021-06-16-14-F02.a1	/h/jmc/data/enigma/metagenomics/FW021/FW021_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW021-06-16-14-F02/assembliesAndAnnotations/FW021-06-16-14-F02.a1/FW021-06-16-14-F02.a1_contigs.fasta	
+Assembly	Assembly0000771	FW021.contigs	FW021-06-16-14-F02.a1	/h/jmc/data/enigma/metagenomics/FW021/FW021_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW021-06-16-14/assembliesAndAnnotations/FW021-06-16-14-F02.a1/FW021-06-16-14-F02.a1_contigs.fasta	
 Bin	Bin0000497	FW021_bin_1	FW021-06-16-14-F02.a1.bset1.bin1			
 Bin	Bin0000508	FW021_bin_2	FW021-06-16-14-F02.a1.bset1.bin2			
 Bin	Bin0000519	FW021_bin_3	FW021-06-16-14-F02.a1.bset1.bin3			
@@ -134,7 +134,7 @@ Bin	Bin0000544	FW021_bin_52	FW021-06-16-14-F02.a1.bset1.bin52
 Bin	Bin0000545	FW021_bin_53	FW021-06-16-14-F02.a1.bset1.bin53			
 Bin	Bin0000546	FW021_bin_54	FW021-06-16-14-F02.a1.bset1.bin54			
 Reads	Reads0002582	FW104_clean.reads	FW104-67-11-14-12_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW104/FW104_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW104-67-11-14-12/reads/illumina/FW104-67-11-14-12_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000772	FW104.contigs	FW104-67-11-14-12-F02.a1	/h/jmc/data/enigma/metagenomics/FW104/FW104_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW104-67-11-14-12-F02/assembliesAndAnnotations/FW104-67-11-14-12-F02.a1/FW104-67-11-14-12-F02.a1_contigs.fasta	
+Assembly	Assembly0000772	FW104.contigs	FW104-67-11-14-12-F02.a1	/h/jmc/data/enigma/metagenomics/FW104/FW104_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW104-67-11-14-12/assembliesAndAnnotations/FW104-67-11-14-12-F02.a1/FW104-67-11-14-12-F02.a1_contigs.fasta	
 Bin	Bin0000551	FW104_bin_1	FW104-67-11-14-12-F02.a1.bset1.bin1			
 Bin	Bin0000554	FW104_bin_2	FW104-67-11-14-12-F02.a1.bset1.bin2			
 Bin	Bin0000555	FW104_bin_3	FW104-67-11-14-12-F02.a1.bset1.bin3			
@@ -147,7 +147,7 @@ Bin	Bin0000561	FW104_bin_9	FW104-67-11-14-12-F02.a1.bset1.bin9
 Bin	Bin0000552	FW104_bin_10	FW104-67-11-14-12-F02.a1.bset1.bin10			
 Bin	Bin0000553	FW104_bin_11	FW104-67-11-14-12-F02.a1.bset1.bin11			
 Reads	Reads0002585	FW106_clean.reads	FW106-06-09-14_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW106/FW106_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW106-06-09-14/reads/illumina/FW106-06-09-14_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000775	FW106.contigs	FW106-06-09-14-F02.a1	/h/jmc/data/enigma/metagenomics/FW106/FW106_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW106-06-09-14-F02/assembliesAndAnnotations/FW106-06-09-14-F02.a1/FW106-06-09-14-F02.a1_contigs.fasta	
+Assembly	Assembly0000775	FW106.contigs	FW106-06-09-14-F02.a1	/h/jmc/data/enigma/metagenomics/FW106/FW106_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW106-06-09-14/assembliesAndAnnotations/FW106-06-09-14-F02.a1/FW106-06-09-14-F02.a1_contigs.fasta	
 Bin	Bin0000611	FW106_bin_1	FW106-06-09-14-F02.a1.bset1.bin1			
 Bin	Bin0000616	FW106_bin_2	FW106-06-09-14-F02.a1.bset1.bin2			
 Bin	Bin0000617	FW106_bin_3	FW106-06-09-14-F02.a1.bset1.bin3			
@@ -162,7 +162,7 @@ Bin	Bin0000613	FW106_bin_11	FW106-06-09-14-F02.a1.bset1.bin11
 Bin	Bin0000614	FW106_bin_12	FW106-06-09-14-F02.a1.bset1.bin12			
 Bin	Bin0000615	FW106_bin_13	FW106-06-09-14-F02.a1.bset1.bin13			
 Reads	Reads0002583	FW106-02_clean.reads	FW106-06-10-15-0.2-deep_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW106-02/FW106-02_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW106-061015/reads/illumina/FW106-06-10-15-0.2-deep_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000773	FW106-02.contigs	FW106-061015-F02.a1	/h/jmc/data/enigma/metagenomics/FW106-02/FW106-02_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW106-061015-F02/assembliesAndAnnotations/FW106-061015-F02.a1/FW106-061015-F02.a1_contigs.fasta	
+Assembly	Assembly0000773	FW106-02.contigs	FW106-061015-F02.a1	/h/jmc/data/enigma/metagenomics/FW106-02/FW106-02_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW106-061015/assembliesAndAnnotations/FW106-061015-F02.a1/FW106-061015-F02.a1_contigs.fasta	
 Bin	Bin0000562	FW106-02_bin_1	FW106-061015-F02.a1.bset1.bin1			
 Bin	Bin0000572	FW106-02_bin_2	FW106-061015-F02.a1.bset1.bin2			
 Bin	Bin0000573	FW106-02_bin_3	FW106-061015-F02.a1.bset1.bin3			
@@ -182,7 +182,7 @@ Bin	Bin0000569	FW106-02_bin_16	FW106-061015-F02.a1.bset1.bin16
 Bin	Bin0000570	FW106-02_bin_17	FW106-061015-F02.a1.bset1.bin17			
 Bin	Bin0000571	FW106-02_bin_18	FW106-061015-F02.a1.bset1.bin18			
 Reads	Reads0002584	FW106-10_clean.reads	FW106-06-10-15-10-deep_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW106-10/FW106-10_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW106-061015/reads/illumina/FW106-06-10-15-10-deep_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000774	FW106-10.contigs	FW106-061015-F10.a1	/h/jmc/data/enigma/metagenomics/FW106-10/FW106-10_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW106-061015-F10/assembliesAndAnnotations/FW106-061015-F10.a1/FW106-061015-F10.a1_contigs.fasta	
+Assembly	Assembly0000774	FW106-10.contigs	FW106-061015-F10.a1	/h/jmc/data/enigma/metagenomics/FW106-10/FW106-10_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW106-061015/assembliesAndAnnotations/FW106-061015-F10.a1/FW106-061015-F10.a1_contigs.fasta	
 Bin	Bin0000580	FW106-10_bin_1	FW106-061015-F10.a1.bset1.bin1			
 Bin	Bin0000591	FW106-10_bin_2	FW106-061015-F10.a1.bset1.bin2			
 Bin	Bin0000602	FW106-10_bin_3	FW106-061015-F10.a1.bset1.bin3			
@@ -215,7 +215,7 @@ Bin	Bin0000601	FW106-10_bin_29	FW106-061015-F10.a1.bset1.bin29
 Bin	Bin0000603	FW106-10_bin_30	FW106-061015-F10.a1.bset1.bin30			
 Bin	Bin0000604	FW106-10_bin_31	FW106-061015-F10.a1.bset1.bin31			
 Reads	Reads0002586	FW215_clean.reads	FW215-06-09-14_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW215/FW215_clean.fastq	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW215-06-09-14/reads/illumina/FW215-06-09-14_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000760	FW215.contigs	FW215-06-09-14-F02.a1	/h/jmc/data/enigma/metagenomics/FW215/FW215_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW215-06-09-14-F02/assembliesAndAnnotations/FW215-06-09-14-F02.a1/FW215-06-09-14-F02.a1_contigs.fasta	
+Assembly	Assembly0000760	FW215.contigs	FW215-06-09-14-F02.a1	/h/jmc/data/enigma/metagenomics/FW215/FW215_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW215-06-09-14/assembliesAndAnnotations/FW215-06-09-14-F02.a1/FW215-06-09-14-F02.a1_contigs.fasta	
 Bin	Bin0000002	FW215_bin_1	FW215-06-09-14-F02.a1.bset1.bin1			
 Bin	Bin0000066	FW215_bin_2	FW215-06-09-14-F02.a1.bset1.bin2			
 Bin	Bin0000088	FW215_bin_3	FW215-06-09-14-F02.a1.bset1.bin3			
@@ -337,7 +337,7 @@ Bin	Bin0000044	FW215_bin_118	FW215-06-09-14-F02.a1.bset1.bin118
 Bin	Bin0000046	FW215_bin_119	FW215-06-09-14-F02.a1.bset1.bin119			
 Bin	Bin0000050	FW215_bin_120	FW215-06-09-14-F02.a1.bset1.bin120			
 Reads	Reads0002587	FW300_clean.reads	FW300-05-07-14_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW300/FW300_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW300-05-07-14-1/reads/illumina/FW300-05-07-14_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000761	FW300.contigs	FW300-05-07-14-1-F02.a1	/h/jmc/data/enigma/metagenomics/FW300/FW300_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW300-05-07-14-1-F02/assembliesAndAnnotations/FW300-05-07-14-1-F02.a1/FW300-05-07-14-1-F02.a1_contigs.fasta	
+Assembly	Assembly0000761	FW300.contigs	FW300-05-07-14-1-F02.a1	/h/jmc/data/enigma/metagenomics/FW300/FW300_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW300-05-07-14-1/assembliesAndAnnotations/FW300-05-07-14-1-F02.a1/FW300-05-07-14-1-F02.a1_contigs.fasta	
 Bin	Bin0000122	FW300_bin_1	FW300-05-07-14-1-F02.a1.bset1.bin1			
 Bin	Bin0000144	FW300_bin_2	FW300-05-07-14-1-F02.a1.bset1.bin2			
 Bin	Bin0000155	FW300_bin_3	FW300-05-07-14-1-F02.a1.bset1.bin3			
@@ -423,9 +423,9 @@ Bin	Bin0000137	FW300_bin_82	FW300-05-07-14-1-F02.a1.bset1.bin82
 Bin	Bin0000139	FW300_bin_83	FW300-05-07-14-1-F02.a1.bset1.bin83			
 Bin	Bin0000141	FW300_bin_84	FW300-05-07-14-1-F02.a1.bset1.bin84			
 Reads	Reads0002590	FW301_clean.reads	FW301-05-07-14_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW301/FW301_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW301-05-07-14-1/reads/illumina/FW301-05-07-14_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000764	FW301.contigs	FW301-05-07-14-1-F02.a1	/h/jmc/data/enigma/metagenomics/FW301/FW301_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW301-05-07-14-1-F02/assembliesAndAnnotations/FW301-05-07-14-1-F02.a1/FW301-05-07-14-1-F02.a1_contigs.fasta	
+Assembly	Assembly0000764	FW301.contigs	FW301-05-07-14-1-F02.a1	/h/jmc/data/enigma/metagenomics/FW301/FW301_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW301-05-07-14-1/assembliesAndAnnotations/FW301-05-07-14-1-F02.a1/FW301-05-07-14-1-F02.a1_contigs.fasta	
 Reads	Reads0002588	FW301-02_clean.reads	FW301-06-10-15-0.2-deep_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW301-02/FW301-02_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW301-061015/reads/illumina/FW301-06-10-15-0.2-deep_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000762	FW301-02.contigs	FW301-061015-F02.a1	/h/jmc/data/enigma/metagenomics/FW301-02/FW301-02_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW301-061015-F02/assembliesAndAnnotations/FW301-061015-F02.a1/FW301-061015-F02.a1_contigs.fasta	
+Assembly	Assembly0000762	FW301-02.contigs	FW301-061015-F02.a1	/h/jmc/data/enigma/metagenomics/FW301-02/FW301-02_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW301-061015/assembliesAndAnnotations/FW301-061015-F02.a1/FW301-061015-F02.a1_contigs.fasta	
 Bin	Bin0000205	FW301-02_bin_1	FW301-061015-F02.a1.bset1.bin1			
 Bin	Bin0000216	FW301-02_bin_2	FW301-061015-F02.a1.bset1.bin2			
 Bin	Bin0000225	FW301-02_bin_3	FW301-061015-F02.a1.bset1.bin3			
@@ -454,7 +454,7 @@ Bin	Bin0000222	FW301-02_bin_25	FW301-061015-F02.a1.bset1.bin25
 Bin	Bin0000223	FW301-02_bin_26	FW301-061015-F02.a1.bset1.bin26			
 Bin	Bin0000224	FW301-02_bin_27	FW301-061015-F02.a1.bset1.bin27			
 Reads	Reads0002589	FW301-10_clean.reads	FW301-06-10-15-10-deep_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW301-10/FW301-10_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW301-061015/reads/illumina/FW301-06-10-15-10-deep_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000763	FW301-10.contigs	FW301-061015-F10.a1	/h/jmc/data/enigma/metagenomics/FW301-10/FW301-10_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW301-061015-F10/assembliesAndAnnotations/FW301-061015-F10.a1/FW301-061015-F10.a1_contigs.fasta	
+Assembly	Assembly0000763	FW301-10.contigs	FW301-061015-F10.a1	/h/jmc/data/enigma/metagenomics/FW301-10/FW301-10_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW301-061015/assembliesAndAnnotations/FW301-061015-F10.a1/FW301-061015-F10.a1_contigs.fasta	
 Bin	Bin0000232	FW301-10_bin_1	FW301-061015-F10.a1.bset1.bin1			
 Bin	Bin0000243	FW301-10_bin_2	FW301-061015-F10.a1.bset1.bin2			
 Bin	Bin0000246	FW301-10_bin_3	FW301-061015-F10.a1.bset1.bin3			
@@ -477,7 +477,7 @@ Bin	Bin0000242	FW301-10_bin_19	FW301-061015-F10.a1.bset1.bin19
 Bin	Bin0000244	FW301-10_bin_20	FW301-061015-F10.a1.bset1.bin20			
 Bin	Bin0000245	FW301-10_bin_21	FW301-061015-F10.a1.bset1.bin21			
 Reads	Reads0002591	FW305_clean.reads	FW305-05-07-14_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW305/FW305_clean.fastq	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW305-05-07-14-1/reads/illumina/FW305-05-07-14_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000765	FW305.contigs	FW305-05-07-14-1-F02.a1	/h/jmc/data/enigma/metagenomics/FW305/FW305_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW305-05-07-14-1-F02/assembliesAndAnnotations/FW305-05-07-14-1-F02.a1/FW305-05-07-14-1-F02.a1_contigs.fasta	
+Assembly	Assembly0000765	FW305.contigs	FW305-05-07-14-1-F02.a1	/h/jmc/data/enigma/metagenomics/FW305/FW305_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW305-05-07-14-1/assembliesAndAnnotations/FW305-05-07-14-1-F02.a1/FW305-05-07-14-1-F02.a1_contigs.fasta	
 Bin	Bin0000253	FW305_bin_1	FW305-05-07-14-1-F02.a1.bset1.bin1			
 Bin	Bin0000263	FW305_bin_2	FW305-05-07-14-1-F02.a1.bset1.bin2			
 Bin	Bin0000264	FW305_bin_3	FW305-05-07-14-1-F02.a1.bset1.bin3			
@@ -497,7 +497,7 @@ Bin	Bin0000260	FW305_bin_16	FW305-05-07-14-1-F02.a1.bset1.bin16
 Bin	Bin0000261	FW305_bin_17	FW305-05-07-14-1-F02.a1.bset1.bin17			
 Bin	Bin0000262	FW305_bin_18	FW305-05-07-14-1-F02.a1.bset1.bin18			
 Reads	Reads0002592	FW602_clean.reads	FW602-26-06-10-14_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/FW602/FW602_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW602-26-06-10-14/reads/illumina/FW602-26-06-10-14_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000766	FW602.contigs	FW602-26-06-10-14-F02.a1	/h/jmc/data/enigma/metagenomics/FW602/FW602_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW602-26-06-10-14-F02/assembliesAndAnnotations/FW602-26-06-10-14-F02.a1/FW602-26-06-10-14-F02.a1_contigs.fasta	
+Assembly	Assembly0000766	FW602.contigs	FW602-26-06-10-14-F02.a1	/h/jmc/data/enigma/metagenomics/FW602/FW602_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/FW602-26-06-10-14/assembliesAndAnnotations/FW602-26-06-10-14-F02.a1/FW602-26-06-10-14-F02.a1_contigs.fasta	
 Bin	Bin0000272	FW602_bin_1	FW602-26-06-10-14-F02.a1.bset1.bin1			
 Bin	Bin0000288	FW602_bin_2	FW602-26-06-10-14-F02.a1.bset1.bin2			
 Bin	Bin0000299	FW602_bin_3	FW602-26-06-10-14-F02.a1.bset1.bin3			
@@ -573,14 +573,14 @@ Bin	Bin0000340	FW602_bin_72	FW602-26-06-10-14-F02.a1.bset1.bin72
 Bin	Bin0000341	FW602_bin_73	FW602-26-06-10-14-F02.a1.bset1.bin73			
 Bin	Bin0000342	FW602_bin_74	FW602-26-06-10-14-F02.a1.bset1.bin74			
 Reads	Reads0002593	GW199_clean.reads	GW199-42-1-28-13_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/GW199/GW199_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/GW199-42-1-28-13/reads/illumina/GW199-42-1-28-13_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000767	GW199.contigs	GW199-42-1-28-13-F02.a1	/h/jmc/data/enigma/metagenomics/GW199/GW199_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/GW199-42-1-28-13-F02/assembliesAndAnnotations/GW199-42-1-28-13-F02.a1/GW199-42-1-28-13-F02.a1_contigs.fasta	
+Assembly	Assembly0000767	GW199.contigs	GW199-42-1-28-13-F02.a1	/h/jmc/data/enigma/metagenomics/GW199/GW199_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/GW199-42-1-28-13/assembliesAndAnnotations/GW199-42-1-28-13-F02.a1/GW199-42-1-28-13-F02.a1_contigs.fasta	
 Bin	Bin0000345	GW199_bin_1	GW199-42-1-28-13-F02.a1.bset1.bin1			
 Bin	Bin0000346	GW199_bin_2	GW199-42-1-28-13-F02.a1.bset1.bin2			
 Bin	Bin0000347	GW199_bin_3	GW199-42-1-28-13-F02.a1.bset1.bin3			
 Bin	Bin0000348	GW199_bin_4	GW199-42-1-28-13-F02.a1.bset1.bin4			
 Bin	Bin0000349	GW199_bin_5	GW199-42-1-28-13-F02.a1.bset1.bin5			
 Reads	Reads0002594	GW715_clean.reads	GW715-65-2-12-13_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/GW715/GW715_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/GW715-65-2-12-13/reads/illumina/GW715-65-2-12-13_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000768	GW715.contigs	GW715-65-2-12-13-F02.a1	/h/jmc/data/enigma/metagenomics/GW715/GW715_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/GW715-65-2-12-13-F02/assembliesAndAnnotations/GW715-65-2-12-13-F02.a1/GW715-65-2-12-13-F02.a1_contigs.fasta	
+Assembly	Assembly0000768	GW715.contigs	GW715-65-2-12-13-F02.a1	/h/jmc/data/enigma/metagenomics/GW715/GW715_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/GW715-65-2-12-13/assembliesAndAnnotations/GW715-65-2-12-13-F02.a1/GW715-65-2-12-13-F02.a1_contigs.fasta	
 Bin	Bin0000350	GW715_bin_1	GW715-65-2-12-13-F02.a1.bset1.bin1			
 Bin	Bin0000361	GW715_bin_2	GW715-65-2-12-13-F02.a1.bset1.bin2			
 Bin	Bin0000372	GW715_bin_3	GW715-65-2-12-13-F02.a1.bset1.bin3			
@@ -633,7 +633,7 @@ Bin	Bin0000393	GW715_bin_49	GW715-65-2-12-13-F02.a1.bset1.bin49
 Bin	Bin0000395	GW715_bin_50	GW715-65-2-12-13-F02.a1.bset1.bin50			
 Bin	Bin0000396	GW715_bin_51	GW715-65-2-12-13-F02.a1.bset1.bin51			
 Reads	Reads0002595	GW928_clean.reads	GW928-54-2-11-13_clean.fastq.gz	/h/jmc/data/enigma/metagenomics/GW928/GW928_clean.fastq.gz	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/GW928-54-2-11-13/reads/illumina/GW928-54-2-11-13_clean.fastq.gz	read_count to be recounted from the stored file
-Assembly	Assembly0000769	GW928.contigs	GW928-54-2-11-13-F02.a1	/h/jmc/data/enigma/metagenomics/GW928/GW928_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/GW928-54-2-11-13-F02/assembliesAndAnnotations/GW928-54-2-11-13-F02.a1/GW928-54-2-11-13-F02.a1_contigs.fasta	
+Assembly	Assembly0000769	GW928.contigs	GW928-54-2-11-13-F02.a1	/h/jmc/data/enigma/metagenomics/GW928/GW928_contigs.fasta	https://genomics.lbl.gov/enigma-data/shotgun_metagenomics/GW928-54-2-11-13/assembliesAndAnnotations/GW928-54-2-11-13-F02.a1/GW928-54-2-11-13-F02.a1_contigs.fasta	
 Bin	Bin0000401	GW928_bin_1	GW928-54-2-11-13-F02.a1.bset1.bin1			
 Bin	Bin0000412	GW928_bin_2	GW928-54-2-11-13-F02.a1.bset1.bin2			
 Bin	Bin0000414	GW928_bin_3	GW928-54-2-11-13-F02.a1.bset1.bin3			
