@@ -25,7 +25,7 @@ if _bad:
 sess = req("POST", "/sessions", {"path": "claude_remote_probe.ipynb", "name": "claude_remote_probe.ipynb", "type": "notebook", "kernel": {"name": "python3"}})
 k = sess["kernel"]
 try:
-    ws = websocket.create_connection(f"wss://coral-enigma.lbl.gov/jupyterhub/user/jmc/api/kernels/{k['id']}/channels", header=[f"Authorization: token {tok}"], timeout=600)
+    ws = websocket.create_connection(f"{hubconf.WS}/kernels/{k['id']}/channels", header=[f"Authorization: token {tok}"], timeout=600)
     mid = uuid.uuid4().hex
     ws.send(json.dumps({"header": {"msg_id": mid, "username": "claude", "session": uuid.uuid4().hex, "msg_type": "execute_request", "version": "5.3"},
                         "parent_header": {}, "metadata": {}, "content": {"code": code, "silent": False, "store_history": False, "user_expressions": {}, "allow_stdin": False}, "channel": "shell"}))

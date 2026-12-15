@@ -3597,3 +3597,16 @@ smallest narrative (106662, without reads): assembly 58 contigs, one bin, MAG id
 0 problems. Full download started in the background (log `/scratch/jmc/edr_staging_batch2.log`). Nothing written
 to the EDR for batch 2; the copy to dipa and the manifest rows wait for the staged files to be checked and for the
 user's OK.
+
+## 2026-12-15 batch 1 CORAL rename: scripts written, preflight clean (nothing changed)
+
+At the user's request, while the copies run. Probed the hub read-only for how these records are stored: the name
+is in `SDT_<Type>.name` and in the name index (`SYS_ObjectTypeID.upk_id`, keyed by type and id); a Bin stores its
+assembly by NAME (`SDT_Bin.assembly`); processes link by id; no other collection holds the old names.
+`tools/build_batch1_rename_scripts.py` writes, from `rename/rename_map.tsv`, `rename/01_preflight.py` (read-only)
+and `rename/02_rename.py` (saves the records, then guarded updates of name, link, name index and each bin's
+assembly name; verifies). Preflight run on the hub with `coral_kernel.py`: 16 Reads, 16 Assemblies and 623 Bins
+found with the expected names and links, no new name taken, name index agrees, no bins outside the plan on these
+assemblies; 32 process-input and 655 process-output links stay attached by id. A first preflight run lost its
+connection because of two slow whole-collection scans, which were removed; no kernel was left behind. Also fixed
+a hard-coded hub address left in `coral_kernel.py`. `02_rename.py` has NOT been run.
