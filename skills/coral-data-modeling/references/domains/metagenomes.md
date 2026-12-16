@@ -184,6 +184,14 @@ Inside every assembliesAndAnnotations/:
   therefore applied on both hosts with the same script and plan before the
   next sync, and a file is never overwritten on niya unless it is known to be
   broken (for example an empty file from a failed copy).
+- **Lakehouse copy of the files.** The EDR on dipa is mirrored to BERDL object
+  storage by `/data/edr/sync_berdl.sh` (see the `sync-coral-to-berdl` skill,
+  "The EDR file mirror is a separate sync"). CORAL links written as
+  `https://genomics.lbl.gov/enigma-data/<area>/...` become
+  `enigma-data-repository/<area>/...` in the Lakehouse tables and resolve
+  there once that mirror has run. So new files reach three places: dipa (where
+  they are written), niya (pushed from dipa) and the Lakehouse (mirrored from
+  dipa).
 - **Withdrawn data.** `shotgun_metagenomics_withdrawn/` mirrors the area: a
   withdrawn file keeps its full relative path (`<sample>/[<source>/]reads/...`)
   and the withdrawn manifest has the same six columns, with the original row

@@ -16,7 +16,9 @@ does not need this file.
   (sections 3 to 5). In the isolate area a folder is a strain; in the
   metagenome area a folder is a CORAL Sample, with a source folder beneath it
   where the sample was split into filter fractions.
-- **Lakehouse**: `enigma.coral` (mirror of CORAL), plus feed namespaces that do
+- **Lakehouse**: the EDR's files, mirrored from dipa by `sync_berdl.sh` to
+  `enigma-data-repository/` in BERDL object storage (a separate sync from the
+  tables); `enigma.coral` (mirror of CORAL), plus feed namespaces that do
   not go through CORAL (`enigma.continuous_monitoring`, `enigma.sso_staging`,
   `enigma.fitprivate`).
 - **Ontologies**: COMO (`ME:`), data types (`DA:`), processes (`PROCESS:`),

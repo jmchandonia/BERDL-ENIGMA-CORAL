@@ -25,6 +25,39 @@ table or column changes are never silent (`references/berdl-representation.md`
 there). This skill implements them. Loading data into CORAL itself is
 `update-coral`.
 
+## The EDR file mirror is a separate sync
+
+This skill syncs CORAL's **tables** to `enigma.coral`. The **files** those
+tables link to (reads, assemblies, bins, genomes, images) reach the Lakehouse
+by a different route: `sync_berdl.sh`, in the root of the ENIGMA Data
+Repository on dipa (`/data/edr/sync_berdl.sh`). Neither sync runs the other.
+
+- **What it does**: mirrors the EDR directory on dipa (dipa, not niya) to BERDL
+  object storage at
+  `cdm-lake/tenant-general-warehouse/enigma/datasets/enigma-data-repository`.
+  That path is the `enigma-data-repository/` prefix this skill rewrites CORAL's
+  repository links to (`scripts/repository_paths.py`), so a link in a table
+  resolves only after the file mirror has carried the file.
+- **How**: `rclone` through a SOCKS tunnel to the KBase login host, with the
+  storage credentials read from the user's MinIO client configuration (never
+  printed or copied). Four stages: regular files under 100 MiB; valid file
+  symlinks, copied as their targets; regular files of 100 MiB and more; then
+  deletion of objects whose source file no longer exists or is now excluded.
+- **Guards**: comparison is by size only; the delete stage refuses to remove
+  more than `MAX_DELETE` objects (default 2,000) and writes the list to
+  `LOG_DIR/edr_delete_removed_files.txt`. `--delete-dry-run` lists without
+  deleting, `--no-delete` skips the stage, `--start-at pass1|pass1b|pass2|pass3`
+  resumes, `--screen` runs detached.
+- **Not mirrored**: scripts ending `.sh`, `local_apps/`, `tools/`, `tmp/`,
+  `raw_sequencing_archive_files/`, `genomes_from*/`, `kbase_genome_downloads/`,
+  `kbase_analysis_output/`, `external_genome_processing/`, `assets/`,
+  `KnowledgeGraph`, `y12_weather_restricted/`, editor backups.
+- **Order**: after files are added to or moved within the EDR on dipa, run the
+  file mirror, then (or alongside) this table sync. A move or rename in the EDR
+  shows up as new uploads plus deletions of the old paths, so run
+  `--delete-dry-run` first after any reorganisation and check the count against
+  what was moved. Running it is the user's decision, like any Lakehouse change.
+
 ## Preparing a run
 
 `scripts/sync_prep.sh <previous completed run directory>` (run from the

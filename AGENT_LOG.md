@@ -3704,3 +3704,13 @@ At the user's direction.
 - KBase batch: staged tree checked against the plan (all 680 plan items and 1,409 manifest files present, 752 bins
   indexed, CDS counts right on 25 sampled MAG genomes); copy to dipa started (rsync over ssh, no overwrite).
 - Running: `count_reads.pl` on dipa for the 16 cleaned-read files (for the CORAL count corrections).
+
+## 2026-12-16 EDR-to-Lakehouse file mirror documented
+
+The user pointed out a third sync I did not know: `dipa:/data/edr/sync_berdl.sh` mirrors the EDR's files to BERDL
+object storage (`cdm-lake/tenant-general-warehouse/enigma/datasets/enigma-data-repository`), separately from the
+CORAL table sync. Read the script (rclone through a SOCKS tunnel; four stages ending in a guarded delete of
+objects no longer in the source; source is dipa). Documented in `skills/sync-coral-to-berdl/SKILL.md` ("The EDR
+file mirror is a separate sync"), with pointers in `coral-data-modeling` `domains/metagenomes.md` and
+`domains/enigma.md`, and saved as a memory. Confirmed the table sync rewrites the new CORAL links
+(`https://genomics.lbl.gov/enigma-data/...`) to the mirror's `enigma-data-repository/...` paths. Not run.
