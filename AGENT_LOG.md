@@ -3647,3 +3647,20 @@ niya (no overwrite) so nothing is recounted: dry run and first real run report "
 Added to jmc's crontab on niya: `30 * * * * (/bin/pgrep run_all_mg.pl || .../scripts/run_all_mg.pl)`, alongside the
 existing isolate job; the previous crontab is saved as `scripts/crontab_before_run_all_mg_20261215.txt`.
 `run_all_mg.pl` is not yet on dipa.
+
+## 2026-12-15 read counts and compression checked across the EDR (nothing changed)
+
+For the user. (1) Recounted the five cleaned-read files that have reached dipa: FW021 204,124,864; FW104
+183,884,426; FW106 166,936,798 (equal to Torben Nielsen's mapping log); FW602 170,304,858; GW928 148,651,396.
+CORAL holds about a tenth of each (20.4, 19.6, 18.7, 18.8, 15.5 million); not yet corrected, eleven files still to
+arrive. (2) Scanned every Reads row of every EDR manifest on dipa by gzip magic bytes: enrichments 1,190,
+genome_processing 4,865, shotgun_metagenomics 338 are all gzipped; one manifest file is empty (0 bytes):
+`genome_processing/FW106-PBR-R2A-2-30/reads/ont/FW106-PBR-R2A-2-30_2025-12-11_raw.fastq.gz`; one row under
+`genome_processing/genomes_from_bradley` names a missing file. Outside the manifests there are 201 uncompressed
+fastq files (223.5 GB), 199 under `genome_processing/<strain>/assembliesAndAnnotations/<strain>.2/` (working
+copies delivered with Lauren Lui's assemblies) and 2 in the withdrawn area. (3) FW602 and FW305 raw reads are
+different files; the EDR counts give FW305 2 x 89,442,869 = 178,885,738 (as in CORAL and KBase) and FW602
+2 x 87,051,625 = 174,103,250, so CORAL's and KBase's FW602 value (178,885,738) is a copy of FW305's. Compared
+CORAL with the EDR counts for all 146 metagenome libraries that have a same-named CORAL record: FW602 is the only
+real mismatch. (The eight 2024 filter samples' CORAL Reads of the same name are the 16S amplicon reads, not the
+shotgun reads; the shotgun reads are not in CORAL.)
