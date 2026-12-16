@@ -3736,3 +3736,15 @@ from compressed files. As approved ("make all corrections at once"): `rename/04_
 and old count; previous records saved on the hub) run with `run_long.py`: 14 cleaned-read counts and the FW602 raw
 reads count (178,885,738 -> 174,103,250) corrected, 2 unchanged; old and new values in
 `rename/read_count_corrections.tsv`.
+
+## 2026-12-16 CORAL-to-Lakehouse table sync (sync-20261216-145955)
+
+Run without waiting for the file mirror, as the user allowed. Preparation with `sync_prep.sh` from its new place in
+the sync skill (first full run from there; worked): typedef unchanged; COMO and the process ontology changed;
+all 2,255 bricks reused; 9 changed tables (`sdt_assembly`, `sdt_bin`, `sdt_genome`, `sdt_protocol`, `sdt_reads`,
+`sys_oterm`, `sys_process`, `sys_process_input`, `sys_process_output`); no obsolete tables, no comment-only
+changes. `run_sync_pipeline.py --prefer-env-file --skip-delta-compat --resume --apply-obsolete-drops`: passed;
+foreign keys 91 of 91 on 14 source tables; schema references regenerated and copied. The Lakehouse now has the
+batch 1 names and corrected read counts, Lauren Lui's 66 bins, the KBase batch (318 assemblies, 752 bins, 295
+genomes, 44 read sets, 680 processes) and the Promote Bin term. Repository links in the tables point to files the
+EDR mirror has not carried yet.
