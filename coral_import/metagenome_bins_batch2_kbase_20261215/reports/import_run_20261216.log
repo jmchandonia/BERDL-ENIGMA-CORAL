@@ -1,0 +1,62 @@
+
+=== [0] from coral.dataprovider import DataProvider
+from coral import toolx
+--- [0] done in 0 s
+
+=== [1] toolx.update_core('Protocol_chivian_2022_kbase_20261215.tsv', 'Protocol')
+Doing Protocol: Protocol_chivian_2022_kbase_20261215.tsv
+Can not create a collection for type Protocol
+size=6
+--- [1] done in 0 s
+
+=== [2] toolx.update_core('Reads_chivian_2022_trimmed_20261215.tsv', 'Reads')
+Doing Reads: Reads_chivian_2022_trimmed_20261215.tsv
+Can not create a collection for type Reads
+size=44
+--- [2] done in 0 s
+
+=== [3] toolx.update_core('Assembly_chivian_2022_kbase_20261215.tsv', 'Assembly')
+Doing Assembly: Assembly_chivian_2022_kbase_20261215.tsv
+Can not create a collection for type Assembly
+size=318
+......--- [3] done in 1 s
+
+=== [4] toolx.update_core('Bin_chivian_2022_das_tool_20261215.tsv', 'Bin')
+Doing Bin: Bin_chivian_2022_das_tool_20261215.tsv
+Can not create a collection for type Bin
+size=752
+..........500
+.....--- [4] done in 5 s
+
+=== [5] toolx.update_core('Genome_chivian_2022_mags_20261215.tsv', 'Genome')
+Doing Genome: Genome_chivian_2022_mags_20261215.tsv
+Can not create a collection for type Genome
+size=295
+.....--- [5] done in 2 s
+
+=== [6] toolx.upload_process('Reads Processing', 'process_reads_processing_chivian_2022_20261215.tsv')
+Can not create a collection for type Process
+Doing Reads Processing: /home/coral/prod/data_import/data/process_reads_processing_chivian_2022_20261215.tsv
+--- [6] done in 0 s
+
+=== [7] toolx.upload_process('Metagenome Assembly', 'process_metagenome_assembly_chivian_2022_20261215.tsv')
+Can not create a collection for type Process
+Doing Metagenome Assembly: /home/coral/prod/data_import/data/process_metagenome_assembly_chivian_2022_20261215.tsv
+--- [7] done in 0 s
+
+=== [8] toolx.upload_process('Binning', 'process_binning_chivian_2022_20261215.tsv')
+Can not create a collection for type Process
+Doing Binning: /home/coral/prod/data_import/data/process_binning_chivian_2022_20261215.tsv
+--- [8] done in 2 s
+
+=== [9] toolx.upload_process('Promote Bin', 'process_promote_bin_chivian_2022_20261215.tsv')
+Can not create a collection for type Process
+Doing Promote Bin: /home/coral/prod/data_import/data/process_promote_bin_chivian_2022_20261215.tsv
+.....--- [9] done in 2 s
+
+=== [10] toolx.upload_process('Genome Annotation', 'process_genome_annotation_chivian_2022_20261215.tsv')
+Can not create a collection for type Process
+Doing Genome Annotation: /home/coral/prod/data_import/data/process_genome_annotation_chivian_2022_20261215.tsv
+.....--- [10] done in 2 s
+[appended 11 cells to upload_new_data_claude.ipynb; it now has 563 cells]
+[session deleted]

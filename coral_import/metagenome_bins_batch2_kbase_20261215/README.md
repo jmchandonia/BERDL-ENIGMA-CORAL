@@ -20,3 +20,11 @@ segments). Nothing here has been downloaded or applied.
   assembly then bin order. Each HQ bin was checked to have exactly the contigs of the DAS Tool bin it came from.
 - The raw read libraries are existing CORAL Reads (same names as in KBase); they still lack Community and
   sequencing provenance, which is a separate package.
+
+## Applied
+
+- 2026-12-15/16: all KBase objects downloaded to staging with `tools/register_chivian_2022_kbase.py` (0 problems)
+  and checked against the plan; copy to the EDR on dipa started 2026-12-16.
+- 2026-12-16: `import_to_coral.py` loaded on the CORAL hub (log `reports/import_run_20261216.log`, recorded in
+  `upload_new_data_claude.ipynb`): 6 protocols, 44 Reads, 318 Assemblies, 752 Bins, 295 Genomes, 680 processes.
+  Collection counts moved by exactly those numbers; no process has an unresolved input or output.

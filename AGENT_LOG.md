@@ -3714,3 +3714,16 @@ objects no longer in the source; source is dipa). Documented in `skills/sync-cor
 file mirror is a separate sync"), with pointers in `coral-data-modeling` `domains/metagenomes.md` and
 `domains/enigma.md`, and saved as a memory. Confirmed the table sync rewrites the new CORAL links
 (`https://genomics.lbl.gov/enigma-data/...`) to the mirror's `enigma-data-repository/...` paths. Not run.
+
+## 2026-12-16 batch 2 (KBase) loaded into CORAL
+
+With the user's approval, before the table sync so one sync covers both batches (the user also said the table sync
+need not wait for the file mirror). Preflight probe: none of the 6 protocol, 44 Reads, 318 Assembly, 752 Bin or
+295 Genome names existed; all 36 raw Reads named as inputs exist; Promote Bin, Dylan Chivian and Core Pilot terms
+present. Staged the ten files on the hub (checksums confirmed) and ran `import_to_coral.py` with `run_import.py`:
+IMPORT OK. Probe afterwards: Reads 21,057 -> 21,101; Assemblies 3,427 -> 3,745; Bins 689 -> 1,441; Genomes
+7,796 -> 8,091; Protocols 80 -> 86; Processes 102,295 -> 102,975, each the exact expected increase; processes by
+protocol 38 + 6 Reads Processing, 23 Metagenome Assembly, 23 Binning, 295 Promote Bin, 295 Genome Annotation; none
+with an empty input or output. Sample lineage checked: trimmed reads -> `FW106-04-05-17-2-F02.a1` -> Binning (9
+bins) -> Promote Bin -> `FW106-04-05-17-2-F02.mag1` -> Genome Annotation -> `FW106-04-05-17-2-F02.mag1.1`
+(138 contigs, 4,375 genes). The files are still being copied to dipa, so the new links do not resolve yet.
