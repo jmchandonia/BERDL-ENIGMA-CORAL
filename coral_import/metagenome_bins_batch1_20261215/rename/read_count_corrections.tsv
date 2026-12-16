@@ -1,0 +1,18 @@
+id	name	old_read_count	new_read_count	basis
+Reads0002580	DP16D-06-17-14_clean_paired.fastq.gz	27810763	214908690	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002581	FW021-06-16-14_clean_paired.fastq.gz	20449048	204124864	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002582	FW104-67-11-14-12_clean_paired.fastq.gz	19558216	183884426	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002585	FW106-06-09-14_clean_paired.fastq.gz	18676914	166936798	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002583	FW106-06-10-15-0.2-deep_clean_paired.fastq.gz	23407680	293006360	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002584	FW106-06-10-15-10-deep_clean_paired.fastq.gz	45201989	543240450	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002586	FW215-06-09-14_clean_paired.fastq.gz	187919968	187919968	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002587	FW300-05-07-14_clean_paired.fastq.gz	41672890	304227536	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002590	FW301-05-07-14_clean_paired.fastq.gz	29419869	186851054	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002588	FW301-06-10-15-0.2-deep_clean_paired.fastq.gz	47431512	371461196	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002589	FW301-06-10-15-10-deep_clean_paired.fastq.gz	43237046	340044180	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002591	FW305-05-07-14_clean_paired.fastq.gz	156040550	156040550	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002592	FW602-26-06-10-14_clean_paired.fastq.gz	18798012	170304858	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002593	GW199-42-1-28-13_clean_paired.fastq.gz	23868284	200054972	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002594	GW715-65-2-12-13_clean_paired.fastq.gz	34336477	247869838	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002595	GW928-54-2-11-13_clean_paired.fastq.gz	15465822	148651396	recounted from the EDR file (scripts/count_reads.pl, 2026-12-16)
+Reads0002427	FW602-26-06-10-14	178885738	174103250	sum of the R1 and R2 counts of the EDR files (2 x 87,051,625); the old value was FW305-05-07-14's

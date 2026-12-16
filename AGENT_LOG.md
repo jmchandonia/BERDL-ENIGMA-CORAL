@@ -3727,3 +3727,12 @@ protocol 38 + 6 Reads Processing, 23 Metagenome Assembly, 23 Binning, 295 Promot
 with an empty input or output. Sample lineage checked: trimmed reads -> `FW106-04-05-17-2-F02.a1` -> Binning (9
 bins) -> Promote Bin -> `FW106-04-05-17-2-F02.mag1` -> Genome Annotation -> `FW106-04-05-17-2-F02.mag1.1`
 (138 contigs, 4,375 genes). The files are still being copied to dipa, so the new links do not resolve yet.
+
+## 2026-12-16 read counts corrected in CORAL
+
+`count_reads.pl` on dipa finished the 16 cleaned-read files. FW215 and FW305 (the two that had been uncompressed)
+match CORAL exactly; the other 14 are about ten times CORAL's values, confirming that the old counts were taken
+from compressed files. As approved ("make all corrections at once"): `rename/04_read_counts.py` (guarded by name
+and old count; previous records saved on the hub) run with `run_long.py`: 14 cleaned-read counts and the FW602 raw
+reads count (178,885,738 -> 174,103,250) corrected, 2 unchanged; old and new values in
+`rename/read_count_corrections.tsv`.

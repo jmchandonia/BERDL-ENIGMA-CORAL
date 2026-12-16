@@ -54,3 +54,7 @@ The export used to find record ids was sync-20261125-134831; re-check ids and na
   `lui-2019-metabat2-binning` (Protocol0000080), 66 bins (Bin0000624 - Bin0000689; 15, 22 and 29 on the three
   assemblies), Binning processes Process0224177 - Process0224179.
 - Not yet applied: read counts of the 16 cleaned reads (to be recounted from the EDR files), the Lakehouse sync.
+- 2026-12-16: `rename/04_read_counts.py` run on the hub (plan `rename/read_count_corrections.tsv`): read counts of
+  14 cleaned read sets corrected from the EDR files (2 were already right), and the raw reads `FW602-26-06-10-14`
+  corrected from 178,885,738 to 174,103,250. Previous records saved on the hub as
+  `metagenome_bins_batch1_reads_before_counts_20261216.json`.
