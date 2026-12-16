@@ -11,6 +11,11 @@ does not need this file.
 - **ENIGMA Data Repository (EDR)**: files (reads, genomes, images, instrument
   files), one area per data family, each with a `manifest.tsv`
   (ID, Date, Data Type, File Name, Method, Inputs). CORAL links point into it.
+  Master copy on niya, working copy on dipa; the metagenome area's folder
+  layout, manifest rules, snapshots and scripts are in `domains/metagenomes.md`
+  (sections 3 to 5). In the isolate area a folder is a strain; in the
+  metagenome area a folder is a CORAL Sample, with a source folder beneath it
+  where the sample was split into filter fractions.
 - **Lakehouse**: `enigma.coral` (mirror of CORAL), plus feed namespaces that do
   not go through CORAL (`enigma.continuous_monitoring`, `enigma.sso_staging`,
   `enigma.fitprivate`).

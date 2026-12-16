@@ -114,8 +114,14 @@ fraction that CORAL records as a Sample.
 
 ```
 shotgun_metagenomics/
+  manifest.tsv                            the area's record (section 4)
+  manifest-<yymmdd>.tsv                   dated read-only snapshots of the manifest
+  scripts/                                the area's scripts and each batch's registration script (section 5)
   <sample>/                               a Sample that is its own source
     reads/<technology>/
+      <library>_R1.fastq.gz, <library>_R2.fastq.gz          raw reads, one pair per library
+      <library>_R1_reads_count.txt, ...                     read and base counts, one beside each reads file
+      <library>_clean_paired.fastq.gz                       processed reads (cleaned or trimmed), interleaved
     assembliesAndAnnotations/
     <sample>_isolate_genomes.cov
   <sample>/                               a Sample split into fractions
@@ -142,7 +148,8 @@ Inside every assembliesAndAnnotations/:
         checkm2/, gtdbtk/, summaries           written by the area's scripts, as for genomes
   <source>.mag1.1/
     <source>.mag1_contigs.fasta
-    gene calls (version 1), then the same script outputs
+    gene calls (version 1), named for the caller as for isolates: <source>.mag1_RAST.gff,
+    _RAST_proteins.faa, _RAST_genes.fna (or _Prodigal...); then the same script outputs
   <source>.mag1.2/                             a later gene-call version of the same MAG:
                                                gene calls only; the contigs file is in .mag1.1
 ```
@@ -165,8 +172,26 @@ Inside every assembliesAndAnnotations/:
 - Read mappings (BAM files) and assembler intermediates are not stored.
 - A pooled source has no `reads/` of its own; its reads are named in the
   manifest.
-- New files are written on dipa (`/data/edr`) and synced to niya, never
-  overwriting a file changed on niya.
+- All reads files are gzipped. Processed reads (an originator's cleaned reads,
+  KBase-trimmed reads, a merged library that was assembled) are kept beside the
+  raw reads when they were the actual input of an assembly or a binning, named
+  `<library>_clean_paired.fastq.gz` as in the isolate area; their manifest row
+  names the raw files they came from.
+- **Two hosts.** niya (`niya.qb3.berkeley.edu:/auto/sahara/namib/home/gtl/enigma-data-repository`)
+  is the master; dipa (`/data/edr`) is the working copy where new batches are
+  written and then pushed to niya. The sync between them is a plain copy with
+  no deletion: it never carries a move, rename or removal. Any restructure is
+  therefore applied on both hosts with the same script and plan before the
+  next sync, and a file is never overwritten on niya unless it is known to be
+  broken (for example an empty file from a failed copy).
+- **Withdrawn data.** `shotgun_metagenomics_withdrawn/` mirrors the area: a
+  withdrawn file keeps its full relative path (`<sample>/[<source>/]reads/...`)
+  and the withdrawn manifest has the same six columns, with the original row
+  followed by a `WITHDRAWN` row naming who withdrew it and the file's path.
+  `scripts/withdraw.pl <name>` does this for reads.
+- **Layout as applied 2026-12-15**: 64 Sample folders; 20 water samples nested
+  into 25 source folders (15 with one fraction, 5 with two); 36 sediment and 8
+  filter-fraction Samples with no extra level.
 
 ## 4. Manifest
 
@@ -179,9 +204,14 @@ Same six columns as now (ID, Date, Data Type, File Name, Method, Inputs).
 | Bin | bin | the bin's contigs file | the assembly's contigs file |
 | Genome | MAG genome version | the gene-call file | the MAG's contigs file |
 
-- ID is the sample (the top-level folder); the source is the second component
-  of File Name where there is one. Date is when the object was made, not when
-  it was copied.
+- No columns are added. ID is the sample (the top-level folder, a CORAL Sample
+  name); the source is the second component of File Name where there is one.
+  Date is when the object was made, not when it was copied.
+- A dated snapshot `manifest-<yymmdd>.tsv` (read-only) is taken in the area and
+  in its withdrawn area after every batch or reorganisation, on each host. A
+  script that changes the manifest first copies it to such a snapshot or to
+  `manifest-<yymmdd>-before-<what>.tsv`.
+- Manifest rows are appended only when every file of the batch is in place.
 - Method is the registration script that placed the file. Tools and settings
   belong in the CORAL protocol.
 - Inputs carry the lineage (what each file was made from), so the inputs and
@@ -192,24 +222,31 @@ Same six columns as now (ID, Date, Data Type, File Name, Method, Inputs).
   Data from KBase is cited as `KBase: <workspace>/<object>/<version>`, as for
   isolates.
 
-## 5. Helper scripts
+## 5. Scripts
 
-In each area's `scripts/`, run in order by that area's `run_all.sh`, each
-doing only what is missing:
+In the area's `scripts/`. `run_all_mg.pl` is the hourly driver (cron on niya,
+at half past the hour; it skips a run while the previous one is going and logs
+to `scripts/run_all_mg.log`). It runs the scripts below in order; each does
+only what is missing and follows the manifest, so none depends on the folder
+depth.
 
-| Script | Does |
-| --- | --- |
-| `count_reads.pl` | read count beside each read file (exists) |
-| `assembly_stats.pl` | contig count, total length, N50 per assembly |
-| `check_bin_set.pl` | every binned contig is in the assembly and in one bin only; writes `bins.tsv` and per-bin sizes |
-| `check_mag.pl` | compares a MAG with the bin it claims to come from: identical (promoted), changed (refined), or no shared sequence (wrong bin) |
-| `check_manifest.pl` | files exist, primary files are listed, names fit the convention, Inputs resolve |
-| genome scripts | gene and contig counts, CheckM2, GTDB-Tk and the rest of the isolate set, run on bins and MAGs. CheckM2 and GTDB-Tk are run once per bin set as a batch and the results split into the bin folders |
-| `withdraw.pl` | moves withdrawn data to the `_withdrawn` area (exists) |
+| Script | Does | Status |
+| --- | --- | --- |
+| `count_reads.pl` | `<reads>_reads_count.txt` (read_count, total_bases) beside every reads file in the manifest | in `run_all_mg.pl` |
+| `assembly_stats.pl` | contig count, total length, N50 per assembly | to write |
+| `check_bin_set.pl` | every binned contig is in the assembly and in one bin only; writes `bins.tsv` and per-bin sizes | done at registration; standalone script to write |
+| `check_mag.pl` | compares a MAG with the bin it claims to come from: identical (promoted), changed (refined), or no shared sequence (wrong bin) | done at registration; standalone script to write |
+| `check_manifest.pl` | files exist, primary files are listed, names fit the convention, Inputs resolve | to write |
+| bin and MAG quality | CheckM2 and GTDB-Tk on bins and MAGs, forked from the isolate scripts (which are driven by `Genome` manifest rows and take file names from the manifest ID, so they do not run here unchanged); run once per bin set as a batch | to write |
+| isolate coverage | maps each source's raw reads to the isolate genomes; must pool all raw libraries of a source folder and write `<source>_isolate_genomes.cov` (the existing pipeline, `genome_processing/local_apps/find_environmental`, groups by manifest ID and uses one read pair) | to change before its next run |
+| `withdraw.pl` | moves a withdrawn reads file to the withdrawn area and records it | exists (reads only) |
 
-Separate from these: one registration script per batch brought in (it is the
-manifest's Method), and the builder in this repository that reads the manifest
-and writes the CORAL records and processes.
+One registration script per batch brought in is the manifest's Method for its
+rows (`scripts/register_<who>_<year>_<what>.py`); a copy of the package it
+used is kept beside it. A registration script never overwrites, writes to a
+temporary name and renames when the file is complete and checked, and can be
+re-run. The builder in the repository reads the same package to write the
+CORAL records and processes.
 
 Bin quality and taxonomy are always rerun with the same tools and versions as
 for genomes, so they are comparable across bin sets; the originator's results
