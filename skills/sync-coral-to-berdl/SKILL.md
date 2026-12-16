@@ -52,9 +52,11 @@ Repository on dipa (`/data/edr/sync_berdl.sh`). Neither sync runs the other.
   `raw_sequencing_archive_files/`, `genomes_from*/`, `kbase_genome_downloads/`,
   `kbase_analysis_output/`, `external_genome_processing/`, `assets/`,
   `KnowledgeGraph`, `y12_weather_restricted/`, editor backups.
-- **Order**: after files are added to or moved within the EDR on dipa, run the
-  file mirror, then (or alongside) this table sync. A move or rename in the EDR
-  shows up as new uploads plus deletions of the old paths, so run
+- **Order**: the two syncs do not have to wait for each other. Links in the
+  tables may be unresolved for a while (before the file mirror has carried a
+  new file, or after it has deleted a moved one); that temporary inconsistency
+  is accepted (user, 2026-12-16). A move or rename in the EDR shows up in the
+  mirror as new uploads plus deletions of the old paths, so run
   `--delete-dry-run` first after any reorganisation and check the count against
   what was moved. Running it is the user's decision, like any Lakehouse change.
 
