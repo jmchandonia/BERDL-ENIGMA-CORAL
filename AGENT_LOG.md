@@ -3664,3 +3664,43 @@ different files; the EDR counts give FW305 2 x 89,442,869 = 178,885,738 (as in C
 CORAL with the EDR counts for all 146 metagenome libraries that have a same-named CORAL record: FW602 is the only
 real mismatch. (The eight 2024 filter samples' CORAL Reads of the same name are the 16S amplicon reads, not the
 shotgun reads; the shotgun reads are not in CORAL.)
+
+## 2026-12-15 Monthly Progress Update slides for December (Google Slides and tracking sheets)
+
+For the 2026-12-16 Aim 1 (9 am) and Aim 3 (11 am) meetings. The same was done on 2026-11-17 and never logged here
+(found in that session's transcript); deck ids and the procedure are now in the memory note `mpu-slides`. In each
+of the user's three decks the November slide was duplicated (`mpu_2026_11_archive`) and placed behind the
+"previous" divider (directly after slide 1 in the TROLL/HOBO deck, which has none), the title month changed, and
+the progress and next-step bullets replaced with text the user reviewed: SSO Data Integration (sso_staging kept
+current, data corrections, reference gas labels; inventory of data not yet in CORAL), Automatic Import of
+Continuous Monitoring Data (year-round out-of-water rule and fault values; clock corrections), Export Isolate
+Data (metagenome naming standard with 16 assemblies and 689 bins in CORAL and 23 assemblies, 752 bins, 295 MAGs
+being staged; fitprivate scaffold accession table; Taxon cleanup). Read back and rendered; the Aim 3 text box was
+reduced from 17pt to 14pt to clear the footer. Tracking sheets: December set to "Updated w/ Progress" in
+`2025_SSO_Projects` AB12 and AB14 and `2025_EnvAtlas_Projects` AB15 (rows had moved since November; found by
+project name). Nothing in this repository changed.
+
+## 2026-12-16 EDR: empty Nanopore file repaired, layout documented, withdrawn area and snapshots, KBase batch copying
+
+At the user's direction.
+- Batch 1 copy on dipa finished overnight (17,790 files, 721 manifest rows appended); KBase download finished
+  (0 problems; 222 GB staged: 44 trimmed read sets, 23 assemblies, 752 bins, 295 MAGs, 295 genomes).
+- Empty reads file `genome_processing/FW106-PBR-R2A-2-30/reads/ont/FW106-PBR-R2A-2-30_2025-12-11_raw.fastq.gz`
+  (0 bytes on niya and dipa, a failed copy): the complete file is at the source named in the manifest,
+  `/usr2/people/hirapanna/Plasmidsaurus_20240326/Lesea_R2P_results/Lesea_R2P_4/reads/raw_reads.fastq.gz`
+  (636,382,347 bytes). Replaced on niya (gzip test passed, MD5 e6a882e5... equal to the source) and on dipa (same
+  MD5, gzip test passed); stale count files (read_count 0) removed so the hourly job recounts.
+- Withdrawn area: `shotgun_metagenomics_withdrawn/` holds four sediment read files (FWB306-05 and -06 RepC) at
+  `<sample>/reads/illumina/`, which is already the layout for a sample without fractions; its manifest has the same
+  six columns. `withdraw.pl` keeps a file's full relative path, so nested paths are mirrored; it handles reads only
+  and has niya's path hard-coded. No change needed.
+- Snapshots `manifest-261216.tsv` (read-only): niya `shotgun_metagenomics` (338 rows) and
+  `shotgun_metagenomics_withdrawn` (8 rows); dipa `shotgun_metagenomics_withdrawn`. dipa's main-area snapshot is
+  taken after the KBase batch's rows are appended. Earlier snapshots on dipa made read-only. New batch 1 files on
+  dipa (20,843 files and folders) moved from group bsgc to enigma like the rest.
+- Skill documentation: `domains/metagenomes.md` sections 3 to 5 now describe the layout as applied (reads naming,
+  two hosts and the no-deletion sync, withdrawn area, snapshots, scripts with their status); pointer added in
+  `domains/enigma.md`; memory updated.
+- KBase batch: staged tree checked against the plan (all 680 plan items and 1,409 manifest files present, 752 bins
+  indexed, CDS counts right on 25 sampled MAG genomes); copy to dipa started (rsync over ssh, no overwrite).
+- Running: `count_reads.pl` on dipa for the 16 cleaned-read files (for the CORAL count corrections).
