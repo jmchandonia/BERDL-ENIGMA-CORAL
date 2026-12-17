@@ -3748,3 +3748,20 @@ foreign keys 91 of 91 on 14 source tables; schema references regenerated and cop
 batch 1 names and corrected read counts, Lauren Lui's 66 bins, the KBase batch (318 assemblies, 752 bins, 295
 genomes, 44 read sets, 680 processes) and the Promote Bin term. Repository links in the tables point to files the
 EDR mirror has not carried yet.
+
+## 2026-12-17 catch-up after an unnoticed overnight gap; read-provenance package drafted
+
+- The watcher on the KBase copy never notified me, so nothing ran overnight; work resumed when the user asked at
+  13:00. Since then on dipa: all 2,022 KBase files confirmed present with the staged sizes; registration script and
+  package installed in `scripts/`; 1,409 manifest rows appended (2,468 rows, no missing files, no duplicates);
+  snapshot `manifest-261217.tsv`; `count_reads.pl` started for the 44 trimmed read sets.
+- Push to niya (approved if additions only): dry run showed 19,886 files to add, 73 folder timestamps, and one
+  existing file differing (`manifest.tsv`, whose 338 niya rows are all in dipa's manifest); real push started on
+  dipa (`scripts/push_to_niya_20261217.sh`, no overwrite, manifest excluded).
+- File mirror: delete dry run (`sync_berdl.sh --delete-dry-run --start-at pass3`) started 13:01, still listing.
+- Draft for review, nothing loaded: `coral_import/metagenome_read_provenance_20261217/`
+  (`tools/build_metagenome_read_provenance.py`): 9 new groundwater filter Communities with Filter processes, 130
+  Shotgun Sequencing processes (22 onto the new Communities, 108 onto existing sediment Communities), 2 protocols;
+  4 control and blank read sets left unlinked. Based on Lauren Lui's Drive sheet read in full. Decided against
+  renaming the 2013-15 filter Communities to source names: 797 Communities of that survey share the naming, and the
+  coverage brick can link to them by their existing names.
