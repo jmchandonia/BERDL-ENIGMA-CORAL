@@ -3791,3 +3791,26 @@ timed out against ArangoDB; the database answered normally afterwards and I repl
 export: the only Arkin-lab reads still without a producing process are the 4 blanks and controls.
 Table sync sync-20261217-144454: 5 changed tables (`sdt_community`, `sdt_protocol`, `sys_process`,
 `sys_process_input`, `sys_process_output`), passed, foreign keys 47 of 47, no row-count or comment mismatches.
+
+## 2026-12-17 isolate-to-metagenome mapping made per source; run queued behind the SCOP jobs
+
+The user asked for the scripts to be updated next and the mapping started as soon as it works, on their cluster
+after the SCOP jobs finish. Read the pipeline in `genome_processing/local_apps/find_environmental` (2,700 lines):
+mapping (sample x 64 Bowtie2 indices of 48 genomes) -> `pslMeta_all_genomes.py` (one .tab per sample and genome in
+each genome's folder) -> `pslMetaCov_all_samples.py` / `_all_genomes.py` (.cov per sample and per genome). Changes
+(sources in `edr_changes/find_environmental/`, originals under `original/`):
+- `pipeline_common.mapping_units()`: the unit is the source, the folder directly above `reads` in the shotgun
+  manifest paths; all raw R1/R2 pairs of a source; processed reads ignored.
+- `map_shotgun_reads_to_indices.py`: maps all libraries of a source in one Bowtie2 run; redoes a PSL whose log shows
+  a different set of read files; `--dry-run`, `--only`, `--sge-parallel` (the old SGE mode ran one job at a time),
+  `--sge-priority`.
+- the three downstream scripts ignore PSL and tab files of ids that are no longer units (nothing is deleted) and
+  write `<source>_isolate_genomes.cov` beside the source's reads.
+- `carry_over_psl_to_sources.py` (one-off): renames existing PSL and log files to the new source name where the
+  source has one library and the log shows that library was the one mapped.
+Installed on dipa and niya with the previous versions kept as `*.bak_20261217`; carried over 960 results for 15
+sources on each host. Dry run on dipa: 69 sources x 64 indices, 2,244 jobs needed for 37 sources. A past
+single-library job took about 1 h 45 min on 4 cores; the new jobs pool 2 to 13 libraries. Launcher
+`launch_mapping_after_scop.sh` started on stout: polls every 10 minutes and starts the driver through SGE (40 jobs
+at a time, 4 threads, default priority) once no SCOP job of the user's remains (128 on the cluster now). Log
+`/scratch/jmc/isolate_mapping_20261217.log`. Bin and MAG quality scripts not started.
