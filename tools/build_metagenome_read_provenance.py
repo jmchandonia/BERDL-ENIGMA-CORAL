@@ -92,7 +92,7 @@ did not exist. Nothing has been loaded.
 
 `reads_to_community.tsv` lists every read set with its Community, date and protocol.
 
-## Choices made that need confirming
+## Choices made (1 to 3 confirmed by the user 2026-12-17)
 
 1. Person on the Filter processes: Hazen Lab for the aliquots filtered on site, Arkin Lab for the aliquots shipped
    unfiltered. The records do not say who filtered.
