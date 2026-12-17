@@ -3765,3 +3765,14 @@ EDR mirror has not carried yet.
   4 control and blank read sets left unlinked. Based on Lauren Lui's Drive sheet read in full. Decided against
   renaming the 2013-15 filter Communities to source names: 797 Communities of that survey share the naming, and the
   coverage brick can link to them by their existing names.
+
+## 2026-12-17 file mirror started; FW115-24 date settled
+
+- Mirror delete dry run listed 1,105 objects, not only moved files: 96 old paths of moved files (the 76 count
+  files were never mirrored), 1 stale count file, and 1,008 objects under
+  `field_automated_measurements/continuous_monitoring/staging/` and `.../sso_staging/` that those pipelines had
+  pruned on dipa. That did not meet the pre-approved condition, so I stopped and asked. The user approved deleting
+  them (the same data are in tables in the enigma tenant). Real mirror started on dipa at 14:08 with
+  `./sync_berdl.sh --screen` (screen session `edr_rclone_two_pass`, log `/tmp/sync_berdl_screen.log`).
+- FW115-24: CORAL has eleven samples dated 2017-04-05 for that well and no sample of any well dated 2017-04-10, so
+  the 4/10/2017 in Lauren Lui's sheet is an error; no new samples needed. Draft provenance package README updated.

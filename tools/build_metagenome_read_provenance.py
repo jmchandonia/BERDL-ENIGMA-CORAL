@@ -99,8 +99,9 @@ did not exist. Nothing has been loaded.
 2. Person on the sequencing processes: Arkin Lab (as the isolate sequencing processes do), not Lauren Lui.
 3. The eight read sets of the 2018-06-05 technical-replicate test run are included, because the Reads are already
    in CORAL; they can be left unlinked instead.
-4. FW115-24: the sample and read names say 2017-04-05; Lauren Lui's sheet gives 4/10/2017 as the sampling date for
-   most FW115-24 rows. The Sample's date in CORAL is used.
+4. FW115-24 sampling date: 2017-04-05. CORAL has eleven FW115-24 samples of that date and no sample of any well
+   dated 2017-04-10, so the 4/10/2017 in most FW115-24 rows of Lauren Lui's sheet is taken as an error there (one of
+   her FW115-24 rows also says 4/5); checked with the user 2026-12-17. No new samples are needed.
 5. Replicate extractions of one sediment sample all attach to the one Community named for the sample.
 """
     pkg.finish(import_lines=[f"toolx.update_core('Protocol_metagenome_sequencing_{DATE}.tsv', 'Protocol')",
