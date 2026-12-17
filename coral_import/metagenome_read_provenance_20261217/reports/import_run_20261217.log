@@ -1,0 +1,28 @@
+
+=== [0] from coral.dataprovider import DataProvider
+from coral import toolx
+--- [0] done in 0 s
+
+=== [1] toolx.update_core('Protocol_metagenome_sequencing_20261217.tsv', 'Protocol')
+Doing Protocol: Protocol_metagenome_sequencing_20261217.tsv
+Can not create a collection for type Protocol
+size=2
+--- [1] done in 1 s
+
+=== [2] toolx.update_core('Community_core_pilot_water_filters_20261217.tsv', 'Community')
+Doing Community: Community_core_pilot_water_filters_20261217.tsv
+Can not create a collection for type Community
+size=9
+--- [2] done in 0 s
+
+=== [3] toolx.upload_process('Filter', 'process_filter_core_pilot_water_20261217.tsv')
+Can not create a collection for type Process
+Doing Filter: /home/coral/prod/data_import/data/process_filter_core_pilot_water_20261217.tsv
+--- [3] done in 0 s
+
+=== [4] toolx.upload_process('Shotgun Sequencing', 'process_shotgun_sequencing_core_pilot_20261217.tsv')
+Can not create a collection for type Process
+Doing Shotgun Sequencing: /home/coral/prod/data_import/data/process_shotgun_sequencing_core_pilot_20261217.tsv
+..--- [4] done in 2 s
+[appended 5 cells to upload_new_data_claude.ipynb; it now has 571 cells]
+[session deleted]

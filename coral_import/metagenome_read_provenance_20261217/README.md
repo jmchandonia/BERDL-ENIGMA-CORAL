@@ -26,3 +26,9 @@ did not exist. Nothing has been loaded.
    dated 2017-04-10, so the 4/10/2017 in most FW115-24 rows of Lauren Lui's sheet is taken as an error there (one of
    her FW115-24 rows also says 4/5); checked with the user 2026-12-17. No new samples are needed.
 5. Replicate extractions of one sediment sample all attach to the one Community named for the sample.
+
+## Applied
+
+- 2026-12-17: loaded on the CORAL hub (log `reports/import_run_20261217.log`, recorded in
+  `upload_new_data_claude.ipynb`): protocols Protocol0000087-88, Communities Community0005461-5469, 9 Filter and
+  130 Shotgun Sequencing processes. Lakehouse: sync-20261217-144454.

@@ -29160,7 +29160,7 @@ Total Tables: 858
 | defined_sdt_strain_names | array<string> | Yes | {"description": "List of strains that comprise the community, if the community is defined", "type": "foreign_key", "references": "sdt_strain.sdt_strain_name"} |
 | sdt_community_description | string | Yes | {"description": "Free-text field providing additional details or notes about the community"} |
 
-**Total Rows:** 4924
+**Total Rows:** 4933
 
 ### Sample Data (5 rows)
 
@@ -29384,7 +29384,7 @@ Total Tables: 858
 | sdt_protocol_description | string | Yes | {"description": "Detailed description of the protocol"} |
 | link | string | Yes | {"description": "URL linking to additional documentation of the protocol, such as protocols.io"} |
 
-**Total Rows:** 86
+**Total Rows:** 88
 
 ### Sample Data (5 rows)
 
@@ -29605,7 +29605,7 @@ Total Tables: 858
 | input_objects | array<string> | Yes | {"description": "List of references to data that were input to this process"} |
 | output_objects | array<string> | Yes | {"description": "List of references to data that were produced by this process"} |
 
-**Total Rows:** 102975
+**Total Rows:** 103114
 
 ### Sample Data (5 rows)
 
@@ -29647,7 +29647,7 @@ Total Tables: 858
 | sdt_taxon_id | string | Yes | {"description": "Linked process object from sdt_taxon", "type": "foreign_key", "references": "sdt_taxon.sdt_taxon_id"} |
 | sdt_tnseq_library_id | string | Yes | {"description": "Linked process object from sdt_tnseq_library", "type": "foreign_key", "references": "sdt_tnseq_library.sdt_tnseq_library_id"} |
 
-**Total Rows:** 130570
+**Total Rows:** 130709
 
 ### Sample Data (5 rows)
 
@@ -29689,7 +29689,7 @@ Total Tables: 858
 | sdt_taxon_id | string | Yes | {"description": "Linked process object from sdt_taxon", "type": "foreign_key", "references": "sdt_taxon.sdt_taxon_id"} |
 | sdt_tnseq_library_id | string | Yes | {"description": "Linked process object from sdt_tnseq_library", "type": "foreign_key", "references": "sdt_tnseq_library.sdt_tnseq_library_id"} |
 
-**Total Rows:** 115057
+**Total Rows:** 115196
 
 ### Sample Data (5 rows)
 

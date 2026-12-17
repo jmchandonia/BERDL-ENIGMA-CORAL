@@ -3776,3 +3776,18 @@ EDR mirror has not carried yet.
   `./sync_berdl.sh --screen` (screen session `edr_rclone_two_pass`, log `/tmp/sync_berdl_screen.log`).
 - FW115-24: CORAL has eleven samples dated 2017-04-05 for that well and no sample of any well dated 2017-04-10, so
   the 4/10/2017 in Lauren Lui's sheet is an error; no new samples needed. Draft provenance package README updated.
+
+## 2026-12-17 read-provenance package loaded and synced
+
+The user confirmed the draft's choices (Hazen Lab filtered on site, Arkin Lab at LBNL; Arkin Lab credited with
+sequencing; test-run read sets included) and asked for no date on the three LBNL Filter processes; then approved
+loading. The hub's single-user server was not running (HTTP 424; `servers: {}`), so I started it through the hub
+API before the preflight. Preflight clean (no name clashes; 6 samples, 130 reads and 30 existing communities
+found; none of the reads already a process output). Staged four files (checksums confirmed), `run_import.py`:
+IMPORT OK. After: Communities 4,924 -> 4,933, Protocols 86 -> 88, Processes 102,975 -> 103,114 (9 Filter + 130
+Shotgun Sequencing); sample chain Sample -> Filter (Arkin Lab, no date) -> `FW106-04-05-17-2-F02` -> Shotgun
+Sequencing (2018-07-27) -> reads. One verification query of mine (a nested scan of reads against all processes)
+timed out against ArangoDB; the database answered normally afterwards and I replaced it with a check on the next
+export: the only Arkin-lab reads still without a producing process are the 4 blanks and controls.
+Table sync sync-20261217-144454: 5 changed tables (`sdt_community`, `sdt_protocol`, `sys_process`,
+`sys_process_input`, `sys_process_output`), passed, foreign keys 47 of 47, no row-count or comment mismatches.
