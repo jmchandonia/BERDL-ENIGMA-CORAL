@@ -1,10 +1,10 @@
 process	person	campaign	protocol	date_start	date_end	input_objects	output_objects
 Filter <PROCESS:0000012>	Hazen Lab <ENIGMA:0000066>	Core Pilot <ENIGMA:0000021>	0.1 micron filter	2017-04-05	2017-04-05	Sample: FW106-04-05-17-11	Community: FW106-04-05-17-11-F01
-Filter <PROCESS:0000012>	Arkin Lab <ENIGMA:0000036>	Core Pilot <ENIGMA:0000021>	0.2 micron filter	2017-04-05	2017-04-05	Sample: FW106-04-05-17-2	Community: FW106-04-05-17-2-F02
+Filter <PROCESS:0000012>	Arkin Lab <ENIGMA:0000036>	Core Pilot <ENIGMA:0000021>	0.2 micron filter			Sample: FW106-04-05-17-2	Community: FW106-04-05-17-2-F02
 Filter <PROCESS:0000012>	Hazen Lab <ENIGMA:0000066>	Core Pilot <ENIGMA:0000021>	0.2 micron filter	2017-04-05	2017-04-05	Sample: FW106-04-05-17-11	Community: FW106-04-05-17-11-F02
 Filter <PROCESS:0000012>	Hazen Lab <ENIGMA:0000066>	Core Pilot <ENIGMA:0000021>	0.1 micron filter	2017-04-05	2017-04-05	Sample: FW115-24-04-05-17-11	Community: FW115-24-04-05-17-11-F01
-Filter <PROCESS:0000012>	Arkin Lab <ENIGMA:0000036>	Core Pilot <ENIGMA:0000021>	0.2 micron filter	2017-04-05	2017-04-05	Sample: FW115-24-04-05-17-2	Community: FW115-24-04-05-17-2-F02
+Filter <PROCESS:0000012>	Arkin Lab <ENIGMA:0000036>	Core Pilot <ENIGMA:0000021>	0.2 micron filter			Sample: FW115-24-04-05-17-2	Community: FW115-24-04-05-17-2-F02
 Filter <PROCESS:0000012>	Hazen Lab <ENIGMA:0000066>	Core Pilot <ENIGMA:0000021>	0.2 micron filter	2017-04-05	2017-04-05	Sample: FW115-24-04-05-17-11	Community: FW115-24-04-05-17-11-F02
 Filter <PROCESS:0000012>	Hazen Lab <ENIGMA:0000066>	Core Pilot <ENIGMA:0000021>	0.1 micron filter	2017-03-29	2017-03-29	Sample: GW271-03-29-17-5	Community: GW271-03-29-17-5-F01
-Filter <PROCESS:0000012>	Arkin Lab <ENIGMA:0000036>	Core Pilot <ENIGMA:0000021>	0.2 micron filter	2017-03-29	2017-03-29	Sample: GW271-03-29-17-2	Community: GW271-03-29-17-2-F02
+Filter <PROCESS:0000012>	Arkin Lab <ENIGMA:0000036>	Core Pilot <ENIGMA:0000021>	0.2 micron filter			Sample: GW271-03-29-17-2	Community: GW271-03-29-17-2-F02
 Filter <PROCESS:0000012>	Hazen Lab <ENIGMA:0000066>	Core Pilot <ENIGMA:0000021>	0.2 micron filter	2017-03-29	2017-03-29	Sample: GW271-03-29-17-5	Community: GW271-03-29-17-5-F02

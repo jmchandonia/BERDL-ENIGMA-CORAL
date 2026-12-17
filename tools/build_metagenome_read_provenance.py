@@ -52,7 +52,9 @@ def main():
                 new_comm[comm] = {"name": comm, "community_type": f"{ctype} <ME:0000326>", "sample": sample,
                                   "description": f"Cells of groundwater sample {sample} collected on a {PORE[frac]} um filter ({where}).{extra} Core pilot water-filter metagenomes."}
                 filters.append(dict(process="Filter", person="Hazen Lab" if lab == "Fields" else "Arkin Lab", campaign="Core Pilot",
-                                    protocol=f"{PORE[frac]} micron filter", date_start=samples[sample]["date"], date_end=samples[sample]["date"],
+                                    protocol=f"{PORE[frac]} micron filter",
+                                    # filtered on site on the sampling day; the aliquots filtered later at LBNL have no recorded date (user, 2026-12-17)
+                                    date_start=samples[sample]["date"] if lab == "Fields" else "", date_end=samples[sample]["date"] if lab == "Fields" else "",
                                     input_objects=[f"Sample: {sample}"], output_objects=[f"Community: {comm}"]))
             date, prot, camp = WATER_SEQ_DATE, "lui-2018-powersoil-nextera-flex-hiseq4000", "Core Pilot"
         elif s:
@@ -95,7 +97,8 @@ did not exist. Nothing has been loaded.
 ## Choices made (1 to 3 confirmed by the user 2026-12-17)
 
 1. Person on the Filter processes: Hazen Lab for the aliquots filtered on site, Arkin Lab for the aliquots shipped
-   unfiltered. The records do not say who filtered.
+   unfiltered. The records do not say who filtered. The on-site Filter processes carry the sampling date; the three
+   LBNL ones have no date, because when that water was filtered is not recorded.
 2. Person on the sequencing processes: Arkin Lab (as the isolate sequencing processes do), not Lauren Lui.
 3. The eight read sets of the 2018-06-05 technical-replicate test run are included, because the Reads are already
    in CORAL; they can be left unlinked instead.
