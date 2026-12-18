@@ -435,6 +435,13 @@ def main() -> None:
         help="With --sge: how many jobs to have submitted at once (each waits for its own job).",
     )
     parser.add_argument(
+        "--sge-keep-free",
+        type=int,
+        default=None,
+        help="With --sge: submit a job only while the cluster would still have at least this many "
+             "slots open afterwards. Hosts that a queued job has asked for by name are left alone.",
+    )
+    parser.add_argument(
         "--sge-priority",
         default="4",
         help="With --sge: value for qsub -p.",
@@ -510,11 +517,53 @@ def run_mapping(
     if not jobs:
         return
 
+    import threading, time
+    gate = threading.Lock()
+
+    def usable_queues() -> Dict[str, int]:
+        """Open slots per queue instance, leaving out hosts that a queued job has asked for by name
+        (such a job needs its host to empty out, and new jobs landing there would keep it waiting)."""
+        def out(cmd):
+            return subprocess.run(cmd, stdout=subprocess.PIPE, universal_newlines=True, check=True).stdout
+        wanted = set(re.findall(r"hostname=(\S+)", out(["qstat", "-u", "*", "-s", "p", "-r"])))
+        free = {}
+        for l in out(["qstat", "-f"]).splitlines():
+            f = l.split()
+            if len(f) >= 3 and "@" in f[0] and re.fullmatch(r"\d+/\d+/\d+", f[2]):
+                if f[0].split("@", 1)[1] in wanted or (len(f) > 5 and re.search(r"[dDEuaAsS]", f[5])):
+                    continue
+                resv, used, tot = map(int, f[2].split("/"))
+                free[f[0]] = tot - used - resv
+        return free
+
+    def queued_slots() -> int:
+        """Slots this run's own queued jobs (named sge_*) will take when scheduled."""
+        mine = subprocess.run(["qstat", "-s", "p"], stdout=subprocess.PIPE, universal_newlines=True, check=True).stdout
+        return sum(int(l.split()[-1]) if l.split()[-1].isdigit() else 1
+                   for l in mine.splitlines()[2:] if " qw " in l and " sge_" in l)
+
+    def wait_for_room() -> List[str]:
+        """Hold the gate until one more job leaves --sge-keep-free slots open; return qsub queue arguments."""
+        if args.sge_keep_free is None:
+            return []
+        with gate:
+            while True:
+                try:
+                    free = usable_queues()
+                    if free and sum(free.values()) - queued_slots() - args.threads >= args.sge_keep_free:
+                        break
+                except Exception:
+                    pass
+                time.sleep(60)
+            time.sleep(20)          # let the scheduler place the job just submitted before the next check
+            return ["-q", ",".join(sorted(free))]
+
     def run_sge(job_no, job):
         unit, pairs, idx_dir = job
         script_path = _write_sge_script(unit, pairs, idx_dir, out_dir, args.threads)
+        queue_args = wait_for_room()
         try:
-            subprocess.run(["qsub", "-sync", "y", "-o", "/dev/null", "-e", "/dev/null",
+            subprocess.run(["qsub", "-sync", "y", "-o", "/dev/null", "-e", "/dev/null"] + queue_args + [
                             "-pe", "serial", str(args.threads), "-p", str(args.sge_priority), str(script_path)],
                            check=True, stdout=subprocess.DEVNULL)
             psl_path = out_dir / f"{unit}_vs_{idx_dir.name}.psl"

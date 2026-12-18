@@ -3843,3 +3843,22 @@ error on the first attempt, since each stage uploads only what is missing.
 `sync_berdl.sh` (second run, `MAX_DELETE=3200`) finished at 12:04 with exit 0: no upload errors in either stage
 log today, and the delete stage removed 3,062 objects, the reviewed count. The Lakehouse copy of the EDR now
 matches dipa. Mapping launcher still waiting (8 SCOP jobs running at 14:37).
+
+## 2026-12-18 mapping started on the cluster with a slot throttle; bin quality test started on niya
+
+The user asked to start deploying mapping jobs on the cluster now, leaving a few slots open, and to test CheckM2 and
+GTDB-Tk on one bin set before building the rest.
+- `map_shotgun_reads_to_indices.py`: new `--sge-keep-free N`. Before each submission it counts open slots (less its
+  own queued jobs) and waits while fewer than N would remain. It also leaves alone every host that a queued job has
+  asked for by name: the user's four `cleanup_host` jobs each need a whole host (porter, stout, node2, node3), and
+  new jobs landing there would keep them waiting. Jobs are submitted with `-q` limited to the other hosts.
+  Installed on dipa and niya.
+- Launcher replaced by `launch_mapping.sh` (the wait-for-SCOP launcher was stopped and removed): 30 jobs at most, 8
+  slots kept open, 4 threads, default priority, log `/scratch/jmc/isolate_mapping_20261218.log`. Two false starts:
+  my stop command matched its own shell; then the first three jobs failed because jobs start in the submit
+  directory and `/scratch` exists only on stout (deleted those three jobs; the launcher now submits from
+  `mapped_psl` on the dipa mount). Running since 14:53; jobs are executing on new-porter, new-stout, node1, node6.
+- Bin quality test on niya: `EB106-03-02.a1.bset1` (4 bins), CheckM2 with the list of bin FASTA files and GTDB-Tk
+  2.7.2 with a batch file, 10 threads, results in `<bin set>/checkm2/` and `<bin set>/gtdbtk-2.7.2/`. A first
+  attempt found no bin set (the index file is `<bin set>.bins.tsv`, not `bins.tsv`) and created one empty folder
+  in the area, which I removed.
