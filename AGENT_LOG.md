@@ -3876,3 +3876,30 @@ GTDB-Tk on one bin set before building the rest.
 - Added as a step of `run_all_mg.pl`; started by hand on niya at 15:06 (the hourly cron entry skips while it
   runs). Dry run: 40 bin sets left, 1,437 bins. The step's output reaches `run_all_mg.log` only when it ends.
 - Mapping at 15:04: 13 jobs running on the cluster.
+
+## 2026-12-18 Isolate session log reconstructed in /scratch/jmc/isolate
+
+- The user asked for the log of the session that updated the isolate spreadsheet (Claude Code session
+  `0401d22d-22b8-4114-a165-0a485ebebfe0`, started in `/scratch/jmc/isolate`, 2026-10-16 to 2026-11-06). Its
+  transcript no longer exists; only the 53 prompts in `~/.claude/history.jsonl`, the memory notes and the files survive.
+- Wrote `/scratch/jmc/isolate/AGENT_LOG.md` from those sources (prompts verbatim in an appendix; each statement
+  marked record / diff / inferred) and added a `keep-agent-log` memory note to that directory's Claude memory.
+  Future isolate work is to be run from, and logged in, that directory.
+- Open item recorded there: FW106-PBR-LB-1-22 genome may belong to FW106-PBR-LB-1-33; the comparison must be redone.
+
+## 2026-12-18 check of the SI geochemistry spreadsheet against CORAL (first pass)
+
+The user asked for `../isolate/merged_all_geochemical_2.20261026_7e9d941f.tsv` (559 samples x 245 columns, SI for a
+paper) to be checked against CORAL: inconsistencies, data the sheet lacks, data the sheet has that CORAL lacks.
+Work is in `/scratch/jmc/isolate/geochem_check/` (outside this repo), from the local export of sync-20261217-144454:
+- `01_extract_coral.py`: maps each row to CORAL Samples (location + date, narrowed by well/zone/core segment; name
+  for sediment; 558 of 559 rows map) and extracts every value for them from the 64 current sample-keyed bricks.
+- `03_compare.py`: per source file and column, takes the CORAL series naming the same analyte and kind of quantity,
+  picks the one the column reproduces (one constant factor for the unit; 1.1 % or the sheet's rounding as
+  tolerance), and classifies every cell. Outputs `column_summary.tsv`, `cells.tsv`, `coral_only_series.tsv`.
+  `02_match_columns.py` was a value-only first attempt, superseded.
+Totals: 19,283 cells agree, 585 differ, 2,801 are in columns that do not follow the CORAL series, 5,108 are in the
+sheet only, 1,858 in CORAL only. Not yet compared: depths/elevations/coordinates, filter and zone columns, weather.
+Leads reported to the user: EU05 / FW-106 anions swapped on 2019-09-03; FW-109-35 2012-07-25 row differs in ~20
+columns; repeated floor values in 100 Well Survey metals; 27 Well Survey C/N, SSO pilot metals and core-pilot
+sediment metals do not reproduce CORAL; CPT and core-pilot columns with no CORAL counterpart.
