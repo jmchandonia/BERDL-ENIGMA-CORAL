@@ -3837,3 +3837,9 @@ again on dipa in its screen session with `MAX_DELETE=3200` (the list was 3,062: 
 old-name mapping results, 36 more pruned staging files, 1 temporary file; the limit is set just above so that an
 unexpected jump still stops it). Running all stages again also settles the 256 small files that hit a gateway
 error on the first attempt, since each stage uploads only what is missing.
+
+## 2026-12-18 file mirror complete
+
+`sync_berdl.sh` (second run, `MAX_DELETE=3200`) finished at 12:04 with exit 0: no upload errors in either stage
+log today, and the delete stage removed 3,062 objects, the reviewed count. The Lakehouse copy of the EDR now
+matches dipa. Mapping launcher still waiting (8 SCOP jobs running at 14:37).
