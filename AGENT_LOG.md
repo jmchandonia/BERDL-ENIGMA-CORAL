@@ -3829,3 +3829,11 @@ at a time, 4 threads, default priority) once no SCOP job of the user's remains (
   old-name PSL and log files that my carry-over renamed on 12-17 (uploaded again under the new names), 36 more
   pruned monitoring staging files and one temporary count file. Not deleted; asking the user.
 - Mapping launcher still waiting: SCOP jobs are still being submitted (84 on the cluster at 08:37).
+
+## 2026-12-18 file mirror re-run with its delete stage enabled
+
+The user approved deleting the Lakehouse copies of mirrored files that were renamed. Started `sync_berdl.sh`
+again on dipa in its screen session with `MAX_DELETE=3200` (the list was 3,062: the 1,105 approved on 12-17, 1,920
+old-name mapping results, 36 more pruned staging files, 1 temporary file; the limit is set just above so that an
+unexpected jump still stops it). Running all stages again also settles the 256 small files that hit a gateway
+error on the first attempt, since each stage uploads only what is missing.
