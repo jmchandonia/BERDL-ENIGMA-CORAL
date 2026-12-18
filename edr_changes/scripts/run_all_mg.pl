@@ -13,6 +13,7 @@ use POSIX 'strftime';
 my $dir = dirname(abs_path($0));
 my @steps = (
     "count_reads.pl",      # read and base counts beside every reads file in the manifest
+    "run_bin_quality_mg.py",   # CheckM2 and GTDB-Tk per bin set; quality tables; MAG summaries
 );
 
 open(my $log, '>>', "$dir/run_all_mg.log") or die "cannot write $dir/run_all_mg.log\n";

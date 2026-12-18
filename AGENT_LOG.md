@@ -3862,3 +3862,17 @@ GTDB-Tk on one bin set before building the rest.
   2.7.2 with a batch file, 10 threads, results in `<bin set>/checkm2/` and `<bin set>/gtdbtk-2.7.2/`. A first
   attempt found no bin set (the index file is `<bin set>.bins.tsv`, not `bins.tsv`) and created one empty folder
   in the area, which I removed.
+
+## 2026-12-18 bin quality: test passed, full script installed and running on niya
+
+- Test on `EB106-03-02.a1.bset1` (4 bins) passed: CheckM2 5 min, GTDB-Tk 4 min, both exit 0; completeness 75 to
+  100 %, all four classified to species (Rhodoferax_A, Rhodanobacter x2, Rhodanobacter_A).
+- `edr_changes/scripts/run_bin_quality_mg.py` (Python 3.6, manifest-driven; in the area's `scripts/` on niya and
+  dipa): per bin set one CheckM2 run and one GTDB-Tk 2.7.2 run into `<bin set>/checkm2/` and
+  `<bin set>/gtdbtk-2.7.2/` (written to a `.tmp` folder, renamed when done), then `<bin set>.quality.tsv` (one row
+  per bin). MAGs are not run again: the bin with the same contig names and lengths is found and its values are
+  written as `<mag>_checkm2_summary.tsv` (isolate format plus a Bin line) and `<mag>_gtdbtk-2.7.2_summary.tsv`.
+  Byte comparison of the contig files did not match (KBase files differ in layout), hence names and lengths.
+- Added as a step of `run_all_mg.pl`; started by hand on niya at 15:06 (the hourly cron entry skips while it
+  runs). Dry run: 40 bin sets left, 1,437 bins. The step's output reaches `run_all_mg.log` only when it ends.
+- Mapping at 15:04: 13 jobs running on the cluster.
