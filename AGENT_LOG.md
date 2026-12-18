@@ -3814,3 +3814,18 @@ single-library job took about 1 h 45 min on 4 cores; the new jobs pool 2 to 13 l
 `launch_mapping_after_scop.sh` started on stout: polls every 10 minutes and starts the driver through SGE (40 jobs
 at a time, 4 threads, default priority) once no SCOP job of the user's remains (128 on the cluster now). Log
 `/scratch/jmc/isolate_mapping_20261217.log`. Bin and MAG quality scripts not started.
+
+## 2026-12-18 niya brought up to date; file mirror uploaded, its delete stage stopped at the limit
+
+- Push to niya finished 2026-12-17 16:10 (rsync exit 24: a temporary count file vanished mid-run). Second pass today:
+  nothing left to add, no existing file differing in size. Confirmed niya's 338 manifest rows are all in dipa's,
+  installed dipa's manifest on niya (2,468 rows; previous kept as `manifest-261218-before-batches.tsv`), snapshot
+  `manifest-261218.tsv`; every manifest file exists on niya; `count_reads.pl --dry-run` there: 0 to count, 398 up
+  to date. Read counting of the 44 trimmed sets finished on dipa (60 of 60 processed-read counts).
+- File mirror (`sync_berdl.sh`): small files, symlinks and large files finished (large stage 1.456 TiB, done
+  07:05). The small-file log has 256 "Failed to copy: expected element type <Error> but have <html>" lines from
+  14:28 on 12-17, which look like transient gateway errors that rclone retried (the stage ended normally). The
+  delete stage refused: 3,062 objects against the limit of 2,000. They are the 1,105 the user approved, plus 1,920
+  old-name PSL and log files that my carry-over renamed on 12-17 (uploaded again under the new names), 36 more
+  pruned monitoring staging files and one temporary count file. Not deleted; asking the user.
+- Mapping launcher still waiting: SCOP jobs are still being submitted (84 on the cluster at 08:37).
