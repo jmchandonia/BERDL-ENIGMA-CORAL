@@ -3929,3 +3929,24 @@ Sources of the sheet-only data: CPT `CPT_full_data.xlsx` [SedimentMetadata] / `C
 Drive coverage: the mirror holds only `3. Data_ENIGMA`; listed the other six team-drive folders (3,599 files) and
 "Shared with me" (144,548 files) by name and size. Value-based audit of the mirror running (`/scratch/jmc/drive_audit`,
 uv venv with xlrd as the user asked).
+
+## 2026-12-18 SI sheet: origins and remaining contradictions traced (no CORAL change)
+
+- Origin of chakraborty_c_n_27ws (Brick0000075, reversed DOC/DIC/TN/DON): not from the user's Java apps
+  (`~/src/java/classes/gov/lbl/enigma/app`: only DumpCNM/DumpCNM2, the core pilot C/N/moisture exporters, write
+  elemental-carbon variables; nothing names this brick), no import JSON under `data_import/data` on the CORAL host
+  (the same is true of chakraborty_anions_27ws) and no hub notebook mentions it. Inference: uploaded through the
+  CORAL web interface in April 2021 (process dated 2021-04-20; brick personnel Xiaoqin Sherry Wu and Sara
+  Gushgari-Doyle). Nothing to correct in the Java code.
+- 100WS detection limits: CORAL keeps them, but as 67 free-text `comment; description = ... detect_X / qual_X`
+  variables of hazen_field_100ws_v2, not as detection-limit variables or a below-detection flag.
+- 100WS DNA "1.0 vs 0": original has Raw Quantification "<0.010" and Concentration 0; the sheet shows 1.0 (the
+  limit in the concentration's units) in 25 rows. The sheet labels the column ng/uL, the original ng/L.
+- FW-109 2012-07-25: Ca and U of FW109-2-7-25-12 (69.6, 9.40) match FW-109-35 in November (74.7, 9.45) and those
+  of FW109-1-7-25-12 (212, 2.81) match FW-109-40 (217, 4.37), so CORAL and the original are consistent and the
+  sheet's FW-109-35 row carries the FW-109-40 sample's values. Aside: FW109-2 July conductivity 16.07 uS/cm in the
+  original looks wrong beside 1,531 in November.
+- Core pilot sediment metals: CORAL's Adams data are a sequential extraction (Acid / Reducing / Oxidizing, mean
+  and SD, 27 samples); the sheet's mg/kg values are neither a fraction nor their sum (2 of 324 within 2 %), and
+  cover all 56 samples. A different dataset (source: the Arkin-lab 16S csv); belongs with the data CORAL lacks.
+The user will discuss the anion swap and the SSO workbook versions with Jen; no CORAL corrections until discussed.
