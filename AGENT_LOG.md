@@ -3950,3 +3950,20 @@ uv venv with xlrd as the user asked).
   and SD, 27 samples); the sheet's mg/kg values are neither a fraction nor their sum (2 of 324 within 2 %), and
   cover all 56 samples. A different dataset (source: the Arkin-lab 16S csv); belongs with the data CORAL lacks.
 The user will discuss the anion swap and the SSO workbook versions with Jen; no CORAL corrections until discussed.
+
+## 2026-12-18 value-based Drive audit (mirrored data folder): method fixed, first candidates
+
+First audit run discarded: with 6-significant-figure keys against 5.1 M CORAL values almost everything matched by
+chance (the CPT sediment table scored 92 % although none of its metal values is in CORAL). Second run
+(`/scratch/jmc/drive_audit/drive_audit2.tsv`, `candidates.tsv`): numbers compared at 9 significant figures and only
+when written with >= 5 significant digits (18.4 M CORAL values from 2,244 tables <= 60 MB); lower-precision numbers
+counted separately as untestable. Checks: loaded lab files score 1.00 (27WS Adams ppb sheets, C/N, spring 2019
+Adams uM sheets); their other-unit sheets score 0 (same data in other units). 76 files have >= 30 precise numbers
+absent from CORAL plus >= 5 known sample/location names. Triage so far: CPT `SedimentMetadata`; Arkin-lab
+`EB106/EB271-data-16S_*.csv`; `27Well_2019_Field_Log.xlsx` [Master] (2,593 absent; inventory had it as loaded);
+Stahl isotopes v3 (2,180); `ENIGMA samples used for Isolation.xlsx` (1,733; inventory called it a CORAL export);
+`ENIGMA_MasterSampleList_5.21.14_jmc.xlsx` (1,478); `Field Samples_Pilot_Spring_27Well_CPTcor.xlsx` (1,995);
+`Anions_Area 3_all wells.csv` (136 of 477); Alm-lab historical FRC lab/field dumps (about 20,000; deliberately left
+out as historical). To check: FW305 core workbook and well-construction tables marked loaded but mostly absent
+(units?). 61 more files hold only low-precision numbers with known names. Copy of the unmirrored team-drive
+folders and "Shared with me" tabular files to dipa is running (user permission given 2026-12-18).
