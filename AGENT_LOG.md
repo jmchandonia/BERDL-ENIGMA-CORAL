@@ -3903,3 +3903,29 @@ sheet only, 1,858 in CORAL only. Not yet compared: depths/elevations/coordinates
 Leads reported to the user: EU05 / FW-106 anions swapped on 2019-09-03; FW-109-35 2012-07-25 row differs in ~20
 columns; repeated floor values in 100 Well Survey metals; 27 Well Survey C/N, SSO pilot metals and core-pilot
 sediment metals do not reproduce CORAL; CPT and core-pilot columns with no CORAL counterpart.
+
+## 2026-12-18 SI spreadsheet discrepancies traced to source; Drive coverage gap found
+
+Traced the discrepancies between the SI geochemistry sheet and CORAL to the lab files (Drive mirror) and to this log:
+- 27WS C/N (Brick0000075 chakraborty_c_n_27ws, loaded 2021): CORAL's raw export has the last four variables in
+  reverse for all 201 samples of `Chakraborty - C and N/EU05+FW106+GW835_TC+DOC+DIC+TN+DON.csv` (DOC holds DON, DIC
+  holds TN, TN holds DIC, DON holds DOC). The sheet equals the lab file. CORAL error, predates this work; the other
+  198 rows (Area 2/3 files) not checked yet.
+- 27WS anions 2019-09-03 (Brick0000074): the lab files themselves give EU05-D18 the FW-106-like values and
+  FW106-D18 the EU05-like ones; CORAL follows the lab files, the sheet has them exchanged (corrected).
+- 100WS FW-109 2012-07-25: the sheet's FW-109-35 row carries sample id FW109-2-7-25-12 but the values CORAL and the
+  original `enigma_field_data_hazen_180417.tsv` give to FW109-1-7-25-12 (FW-109-40).
+- 100WS metals floor values: the original file has `detect_<El>` and `qual_<El>` rows; the sheet shows the
+  detection limit where the qualifier is "<", CORAL the raw value. Not a cleanup decision of ours.
+- SSO pilot metals: sheet = `Sample - Blank (ppb)` / 1000 of the earlier Adams workbook (228 of 229 differing values
+  found there); CORAL was built 2026-10-09 from the `-Final.xlsm` workbook (logged choice).
+- SSO pump test anions/TN: sheet = mean of the three replicates of the first sample (ICTOC1); CORAL also holds
+  ICTOC2. No conflict.
+- v2/v3 bricks involved (hazen_field_100ws_v2, adams metals v2/v3) are the 2026-11-13 ChEBI term corrections:
+  values unchanged, so none of these differences comes from a cleanup here.
+Not traced yet: 100WS DNA 1.0 vs 0; core pilot sediment metals.
+Sources of the sheet-only data: CPT `CPT_full_data.xlsx` [SedimentMetadata] / `CPT.Env.csv`; core pilot
+`.../Analysis_ArkinLab/EB106|EB271-data-16S_2018-05-18.csv`; 27WS `27Well_2019_Field_Log.xlsx`; spring 2019 not found.
+Drive coverage: the mirror holds only `3. Data_ENIGMA`; listed the other six team-drive folders (3,599 files) and
+"Shared with me" (144,548 files) by name and size. Value-based audit of the mirror running (`/scratch/jmc/drive_audit`,
+uv venv with xlrd as the user asked).
