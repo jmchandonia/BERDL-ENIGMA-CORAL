@@ -4012,3 +4012,12 @@ core pilot anions and cations that the SI sheet has and CORAL lacks.
 - Also reported to the user: SSO pilot workbook versions (17 of 52 shared elements differ; 18 isotope columns only
   in the early workbook); pump test = mean of ICTOC1 replicates with non-detects as zero, replicate 1 runs high;
   100WS Mg detection limits look wrong (16.17/32.35/80.87 mg/L after July 2012; Mg limits appear in Na's column).
+
+## 2026-12-21 isolate mapping paused at the user's request
+
+NFS was very slow and stout heavily loaded (load 40-75, from another user's array job and I/O-blocked processes;
+none of the mapping jobs were on stout). The user asked for no jobs of mine on stout, then for the mapping to be
+paused. Added a held placeholder job (`keep_off_stout`, 802448, `-l hostname=stout.jmcnet`) so the driver keeps
+avoiding stout; then stopped the driver (pids 2211048, 2211050) and deleted its 24 running cluster jobs. Finished
+results are kept; a restart with `launch_mapping.sh` continues with what is missing. Not to be restarted without
+the user's say-so. Saved memory `no-jobs-on-stout`.
