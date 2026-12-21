@@ -3990,3 +3990,25 @@ Oxidizing 55.9 (22.5) / 31.2 (5.3): workbook = CSV = CORAL to the CSV's one deci
 workbook's `Figure Mn` sheets the labels 03-01 and 03-03 are stored as dates (2017-03-01, 2017-03-03).
 Side finding: the same input_data folder has `EB271-anions-cations-acids.tsv/.xlsx`, a likely lab source for the
 core pilot anions and cations that the SI sheet has and CORAL lacks.
+
+## 2026-12-21 SI geochemistry sheet: column coverage finished (no CORAL change)
+
+- Sheet-only data, sources now found (value search over the "Shared with me" copy on dipa, `source_hits3.tsv`):
+  spring 2019 chloride (45/45), sulfate (44/44), fluoride, nitrate, phosphate, Fe(II), total Fe ->
+  `Integrated Sampling - Spring 2019/Fields Lab/Spring2019_FieldSampling_DataCompilation.xlsx` [Measurement], a
+  cross-lab compilation; core pilot total metals -> `Campaigns_ENIGMA/2017 Field Sampling/Core Data/Metals_Adams/
+  Arkin Prep (Kara)/2018-05-15_EB271|EB106_Total_Metals_mg_kg.txt` (EB271: 26 columns, 43 % of the file's numbers);
+  CPT also in `Field Samples_Pilot_Spring_27Well_CPT.xlsx` [CPT_Condensed].
+- Still without a source: spring 2019 pH, conductivity, redox, temperature (33 rows each) and organic acids
+  (acetate, formate, oxalate, succinate); Y-12 tower rainfall; CPT Ge and Hf.
+- Weather columns (207 rows, 2019-07-29 to 2019-12-04): CORAL's HOBO bricks stop at 2019-07-23 and resume in 2022,
+  so none of it is in CORAL (the inventory's "weather sheet in hazen_hobo_WS1/WS2" was wrong for this period).
+- Coordinates agree for all 559 rows. Depths: 12 CPT rows differ and the sheet has the corrected values (CPT15/59
+  uncrossed, CPT56C about 5.05 m, CPT47 about 9.0-9.4 m); 8 100WS rows differ (GW-056 and GW-057 look exchanged).
+- `05_fillable.py`: blank cells CORAL could fill in the sheet's units (`fillable.tsv`, `fill_values.tsv`; the
+  automatic list still holds wrong matches: phosphate for P, CPT DOC for DIC/TC, pump TOC for dissolved carbon,
+  bug-trap Te, the reversed 27WS C/N brick). Hand-checked total about 4,700 cells; isotope-named columns limit what
+  can be filled for the 100 Well Survey.
+- Also reported to the user: SSO pilot workbook versions (17 of 52 shared elements differ; 18 isotope columns only
+  in the early workbook); pump test = mean of ICTOC1 replicates with non-detects as zero, replicate 1 runs high;
+  100WS Mg detection limits look wrong (16.17/32.35/80.87 mg/L after July 2012; Mg limits appear in Na's column).
