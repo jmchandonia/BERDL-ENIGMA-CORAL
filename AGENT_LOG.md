@@ -3967,3 +3967,26 @@ Stahl isotopes v3 (2,180); `ENIGMA samples used for Isolation.xlsx` (1,733; inve
 out as historical). To check: FW305 core workbook and well-construction tables marked loaded but mostly absent
 (units?). 61 more files hold only low-precision numbers with known names. Copy of the unmirrored team-drive
 folders and "Shared with me" tabular files to dipa is running (user permission given 2026-12-18).
+
+## 2026-12-21 traced EB271 manganese (Adams sequential extraction) for Adam's question
+
+Question: Mn for EB271 03-01 and 03-03 in CORAL does not match the 2017-05-30 Adams workbook. Finding: it matches
+exactly. Chain (copies in `/scratch/jmc/adam_mn/`):
+- Workbook `ipa:~/data/enigma/clearinghouse/sample_data/input_data/2017-05-30_EB271_Extraction_Metal_Data_All.xlsx`
+  (md5 36f42085..., last modified 2017-05-30 16:57 by mthorgersen; sheets Acid / Reducing / Oxidizing Extraction,
+  each "Average Metals (mg/Kg)" then "Standard Deviation (mg/Kg)", column `55  Mn  [ He ]`), exported 2018-06-15 as
+  `..._All_1.csv`, `_2.csv`, `_3.csv` (= the three sheets in that order).
+- `gov.lbl.enigma.app.DumpFieldDataJSON6` (user's Java, `~/src/java/classes`) reads the three CSVs in argument
+  order as State = Acid, Reducing, Oxidizing and the two "Segment" blocks of each as Average, Standard Deviation;
+  wrote `generic_adams_corepilot_271.json` (2019-11-04, md5 37c48ecb...) -> Brick0000072 (data_store file md5
+  ca7d92ee..., dated 2021-04-15).
+- 2026-11-13 ChEBI term fix: `coral_import/chebi_term_fix_20261112/json/adams_metals_corepilot_271_v2.json`
+  (md5 8553c2cf...; all 1,890 values identical to the 2019 JSON) -> Brick0002191 (data_store md5 f7b66fb6...).
+- Lakehouse: `Brick0002191.tsv` first written by sync-20261113-102740 (1,890 rows, 155,555 bytes, sha256
+  bd3ef8c5...; converter `~/src/CORAL/convert/spark-minio/convert_bricks.py` sha256 159057a1...; pipeline status
+  passed 2026-11-13 19:20 UTC), reused unchanged since.
+Mn 03-01 / 03-03 mean (SD): Acid 2008.8 (1110.6) / 1045.9 (118.2); Reducing 679.6 (311.1) / 340.4 (80.2);
+Oxidizing 55.9 (22.5) / 31.2 (5.3): workbook = CSV = CORAL to the CSV's one decimal. Note for Adam: in the
+workbook's `Figure Mn` sheets the labels 03-01 and 03-03 are stored as dates (2017-03-01, 2017-03-03).
+Side finding: the same input_data folder has `EB271-anions-cations-acids.tsv/.xlsx`, a likely lab source for the
+core pilot anions and cations that the SI sheet has and CORAL lacks.
