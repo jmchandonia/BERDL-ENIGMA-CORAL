@@ -4162,3 +4162,10 @@ All 20 organic-acid numbers match the SI sheet after conversion: acetate x 0.059
 (formic acid), oxalate x 0.09003 (oxalic acid), succinate x 0.11809 (succinic acid). My searches missed it because
 the first compared mg/L only and the second used anion + 1.008 for the acid, which is wrong for the two diacids
 and off in the fifth digit for formate. So the organic acids are not in CORAL but do have a source on Drive.
+
+## 2026-12-22 rule recorded: read headers first
+
+User: reading the headers of every sheet is more informative than number comparisons; do that with future data.
+Saved memory `read-headers-first` and added the rule to step 1 of the workflow in
+`skills/coral-data-modeling/SKILL.md`. Header inventory of all Drive copies running on dipa
+(`drive_audit/04_headers.py`).

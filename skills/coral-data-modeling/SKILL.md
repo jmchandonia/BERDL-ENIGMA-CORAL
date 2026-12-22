@@ -98,6 +98,15 @@ header.
 1. **Understand the source.** Read the data and its documentation. Establish
    what was measured, on what, by whom, when and how. Write down every question
    the source cannot answer; ask the user or the lab, do not guess.
+   Read the header rows of **every sheet** of every workbook (and every table in
+   a document, every member of an archive): column names, units and lab labels
+   say what a file holds. Workbooks often carry different data on later sheets,
+   and compilations carry data filed under another lab's or another topic's
+   folder. Do not decide what a file contains, or whether CORAL already has it,
+   from its folder, its name or its first sheet. Comparing values against CORAL
+   is a secondary check for "is this exact data loaded"; it fails on unit
+   conversions, rounding and reformatting, so a non-match is not evidence that
+   data are new and a match is not evidence that a sheet is understood.
 2. **Find the backbone.** Identify the static objects the data attaches to and
    whether they already exist (`references/packages.md`, "Environment").
    Every brick must reach a core object, directly or through another brick.
