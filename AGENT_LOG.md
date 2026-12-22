@@ -4134,3 +4134,20 @@ Sync preparation started.
 Loaded ddt_brick0002491 (spring 2019 field readings by sample; columns sdt_sample_name, environmental_sample_datetime,
 five readings) and ddt_brick0002492 (2023 IWC field readings by sample); dropped ddt_brick0002089 and
 ddt_brick0002090; five system tables reloaded; foreign keys 53 passed, 0 failed; schema references republished.
+
+## 2026-12-22 overnight results on dipa (copied to /scratch/jmc/drive_audit/dipa_results)
+
+- Downloads finished 2026-12-21 19:20: large tabular files (shared tabular copy now 56 GB), other formats from
+  "Shared with me" (51 GB; 21 Word files refused: "forbidden to download") and from the six other team-drive
+  folders (7.3 GB).
+- All-formats audit (`audit3.tsv`): 16,154 files, 32,971 sheets / tables / archive members read; 378 unread (320
+  `.doc`/`.rtf`, 35 bad zips, a few R-data and XML errors). 942 sheets in 674 files have >= 30 precise numbers
+  absent from CORAL and >= 5 known sample or location names; many are duplicates across the copies. Not triaged.
+- Source of every SI-sheet column (`all_columns_hits.tsv`): an earlier copy of Jen's own table,
+  `merged_all_geochemical.xlsx` (Google Sheet, modified 2026-05-04), sits at the top of "Shared with me" and
+  matches almost every column. Excluding it: clear sources for cpt (CPT sediment table, 79 % of that sheet's
+  numbers), sso_sediment (Adams workbook, 94 %), EB271/EB106 (Arkin 16S csv, 39-44 %); for the water sources the
+  ranking is dominated by chance matches in very large sheets, because the lab files are in other units (ppb, uM).
+  A unit-aware pass is needed for those.
+- Organic acids: 736 hits, all chance (the 17 in small sheets are growth-curve plates and a format-test file).
+  No source on Drive in any copy.
