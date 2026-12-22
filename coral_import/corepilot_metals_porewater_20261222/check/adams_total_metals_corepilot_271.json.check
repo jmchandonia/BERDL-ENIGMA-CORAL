@@ -1,0 +1,29 @@
+property: data variables type <ME:0000293> = Chemical Measurement <DA:0000005>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Adams Lab <ENIGMA:0000030>
+property: ENIGMA Campaign <ENIGMA:0000002> = Core Pilot <ENIGMA:0000021>
+property: method <ME:0000007> = ICP-MS of the digested whole sediment (total metals), reported per kg of sediment; the replicate count is the number of digests averaged
+property: comment <ME:0000011> = One row per core segment and isotope. Molecular weight is the isotope mass measured; helium = 1 marks measurement in helium collision mode, 0 no gas. The detection limit is that of the instrument, in ug/L (ppb) of the measured solution, not per kg of sediment
+property: comment <ME:0000011> = Empty in the workbook means not detected or below the blank: concentration is null and 'below detection limit' is true
+property: comment <ME:0000011> = Dilution of the digest: 50x: Mg24, Al27, K39, Ca44, Mn55, Fe56; 5x: Be9, B11, Na23, P31, Ti47, V51, Cr52, Co59, Ni60, Cu63, Zn66, Ga71, Ge74, As75, Se78, Rb85, Sr88, Zr90, Nb93, Mo95, Cd114, Sn118, Sb123, Te125, Cs133, Ba135, La139, Pr141, Ce142, Nd146, Sm147, Eu151, Gd160, Dy163, Ho165, Er167, Tm169, Yb172, Lu175, Hf178, Ta181, W182, Hg200, Tl205, Pb208, Th232, U235, U238
+property: comment <ME:0000011> = The workbook marks these isotopes 'Quantitative: Maybe' (semi-quantitative): P31, K39, Ca44, Te125, Cs133, Ba135, La139, Pr141, Ce142, Nd146, Sm147, Eu151, Gd160, Dy163, Ho165, Er167, Tm169, Yb172, Lu175, Hf178, Ta181, W182
+property: comment <ME:0000011> = This is a separate total digest, not the sum of the sequential extraction fractions in adams_metals_corepilot_271_v2
+property: comment <ME:0000011> = Source: ENIGMA Google Drive, Campaigns_ENIGMA/2017 Field Sampling/Core Data/Metals_Adams/2018_ENIGMA_Total_Soil_Final_Charts.xlsm (saved 2018-05-15), sheets 'EB271 Avg (mg per Kg)' and 'EB271 SD (mg per Kg)'. The workbook's recovery-adjusted depths are not loaded
+dim: environmental sample <ME:0000100>
+dim_var: environmental sample ID <ME:0000102>
+dim_var: count <ME:0000126>; experimental context <ME:0000002> = technical replicate <ME:0000287> (count unit <UO:0000189>)
+composite_microtype: count, experimental context=technical replicate, count unit
+dim_size: 14
+dim: molecule <ME:0000027>
+dim_var: molecule from list <ME:0000381>
+dim_var: molecular weight <ME:0000350> (dalton <UO:0000221>)
+dim_var: presence <ME:0000144>; molecule from list <ME:0000381> = helium atom <CHEBI:30217>
+composite_microtype: presence, molecule from list=helium atom
+dim_var: detection limit <ME:0000038> (microgram per liter <UO:0000301>)
+dim_size: 54
+data_var: concentration <ME:0000129>; statistic <ME:0000146> = average <ME:0000147> (milligram per kilogram <UO:0000308>)
+composite_microtype: concentration, statistic=average, milligram per kilogram
+data_var: standard deviation <ME:0000149>; measurement <ME:0000120> = concentration <ME:0000129> (milligram per kilogram <UO:0000308>)
+composite_microtype: standard deviation, measurement=concentration, milligram per kilogram
+data_var: below <ME:0000363>; relative <ME:0000020> = detection limit
+composite_microtype: below, relative=detection limit
+Generic is OK!

@@ -1,0 +1,5 @@
+toolx.upload_brick('adams_total_metals_corepilot_106.json')
+toolx.upload_brick('hazen_porewater_chemistry_corepilot_106.json')
+toolx.upload_brick('adams_total_metals_corepilot_271.json')
+toolx.upload_brick('hazen_porewater_chemistry_corepilot_271.json')
+toolx.upload_process('Assay Geochemistry', 'process_assay_geochemistry_corepilot_metals_porewater_20261222.tsv')

@@ -4195,3 +4195,19 @@ remaining files later (memory `drive-review-remaining`).
   cations mg/L (CS12-A), sulfide (HACH 8131), depth, cell count (already loaded as AODC). EB106: 42 segments plus
   two groundwater rows; blanks and "BD". EB271: 14 segments plus one groundwater row; non-detects as "<limit".
   Equal to the SI table's columns (acetate and formate after uM to mg/L); the SI table has 0 where the lab has "<x".
+
+## 2026-12-22 core pilot total metals and pore-water chemistry: package built (not loaded)
+
+User decisions: item 2 is Hazen Lab (Ji-Won Moon is in the personnel ontology, ENIGMA:0000097); find the samples
+behind the groundwater rows; non-detects as null + flag (+ limit where given); item 1 as samples x isotopes with
+mean and SD variables; keep the "Maybe" isotopes with a note; leave out the adjusted depths.
+Built `coral_import/corepilot_metals_porewater_20261222` with `tools/build_corepilot_metals_porewater_coral_import.py`:
+- `adams_total_metals_corepilot_106` [42 x 54] and `_271` [14 x 54]: concentration (statistic = average), standard
+  deviation, below-detection flag, mg/kg; isotope mass, helium mode and instrument detection limit (ug/L) on the
+  molecule dimension; replicate count on the sample dimension; dilution and semi-quantitative isotopes in comments.
+- `hazen_porewater_chemistry_corepilot_106` [44] and `_271` [15]: one concentration variable per analyte (anions,
+  cations, sulfide mg/L; organic acids uM), detection-limit and below variables where the sheet has "<limit" or BD;
+  recovered pore-water volume (uL) on the sample dimension. Groundwater rows attached, by well and campaign date,
+  to FW106-04-05-17, FW115-24-04-05-17 and GW271-03-29-17 (the "Nitrate/metals" aliquots); stated as inference in
+  the brick. CORAL holds no anions for those samples to cross-check.
+- one Assay Geochemistry process file (four rows). All four pass CheckGeneric.
