@@ -1,0 +1,22 @@
+property: data variables type <ME:0000293> = Chemical Measurement <DA:0000005>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Hazen Lab <ENIGMA:0000066>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Ji-Won Moon <ENIGMA:0000097>
+property: ENIGMA Campaign <ENIGMA:0000002> = Core Pilot <ENIGMA:0000021>
+property: method <ME:0000007> = Pore water ('soil moisture') was collected from each core segment by centrifugation (4,000 x g, 1 h, 4 C) through an Amicon Ultra 100K MWCO filter device. Anions: Dionex ICS-5000+ with an AS11-HC column at 35 C, KOH eluent. Cations: Dionex ICS-5000+ with a CS12-A column at 35 C, methanesulfonic acid eluent. Sulfide: HACH Method 8131 (DR2800 spectrophotometer and HP8453 UV spectrometer)
+property: comment <ME:0000011> = Concentrations of anions, cations and sulfide in the pore water, in mg/L as the lab reported them, linked to the sediment segment the water was extracted from. Volume is the pore water recovered from the segment. The organic acids of the same samples are in hazen_porewater_organic_acids_corepilot
+property: comment <ME:0000011> = Below detection: where the sheet gives '<limit' the concentration is null, 'below detection limit' is true and the limit is in the detection-limit variable (limits vary with the dilution of each sample; only the EB271 sheet gives them); 'BD' is null with the flag true and no limit. Empty or 'N/A' cells are null with a null flag: the sheets do not say whether they were not measured or not detected
+property: comment <ME:0000011> = Groundwater rows of the sheets are attached to the Core Pilot water sample of the nearest well, collected nine days after the core (aliquot described 'Nitrate/metals'), by well and campaign only; the sheets do not name the sample or its date: 'EB106 Groundwater' -> FW106-04-05-17; 'EB115-24 Groundwater' -> FW115-24-04-05-17; 'EB271 Groundwater' -> GW271-03-29-17
+property: comment <ME:0000011> = Source: ENIGMA Google Drive, Borehole 106_32717/EB106-upload.xlsx (sheet EB106, 2017-05-25) and Borehole 271_32017/EB271-HPLC-updated 170718.xlsx (sheet EB271, 2017-07-18), by Ji-Won Moon. The sheets' cell-count column is the AODC already in corepilot_aodc_core_soil and is not repeated here
+property: comment <ME:0000011> = Recovered volume given as text and stored as null: EB106-05-04: 'No samples'; EB271-02-01: '<25'
+dim: environmental sample <ME:0000100>
+dim_var: environmental sample ID <ME:0000102>
+dim_var: volume <ME:0000360> (microliter <UO:0000101>)
+dim_size: 59
+dim: molecule <ME:0000027>
+dim_var: molecule from list <ME:0000381>
+dim_size: 14
+data_var: concentration <ME:0000129> (milligram per liter <UO:0000273>)
+data_var: detection limit <ME:0000038> (milligram per liter <UO:0000273>)
+data_var: below <ME:0000363>; relative <ME:0000020> = detection limit
+composite_microtype: below, relative=detection limit
+Generic is OK!

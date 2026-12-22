@@ -4211,3 +4211,15 @@ Built `coral_import/corepilot_metals_porewater_20261222` with `tools/build_corep
   to FW106-04-05-17, FW115-24-04-05-17 and GW271-03-29-17 (the "Nitrate/metals" aliquots); stated as inference in
   the brick. CORAL holds no anions for those samples to cross-check.
 - one Assay Geochemistry process file (four rows). All four pass CheckGeneric.
+
+## 2026-12-22 core pilot package restructured after review
+
+User: use samples x chemicals as in most bricks; consider splitting by anions vs organic acids instead of by core, or
+converting units; check the groundwater dates. Rebuilt `coral_import/corepilot_metals_porewater_20261222` as three
+bricks over both cores: `adams_total_metals_corepilot` [56 x 54] (isotope list, gas modes and detection limits are
+identical in the two cores' sheets), `hazen_porewater_ions_corepilot` [59 x 14, mg/L] and
+`hazen_porewater_organic_acids_corepilot` [59 x 4, uM], each with concentration, detection limit and below flag;
+units kept as reported (no conversion). Groundwater dates: CORAL has the cores on 2017-03-20 (EB-271) and
+2017-03-27 (EB-106) and the Core Pilot water sampling nine days after each (GW-271 2017-03-29; FW-106 and
+FW-115-24 2017-04-05); one more GW-271 sample exists from 2017-03-20. The sheets give no date for their groundwater
+rows, and CORAL has no chemistry for these samples to cross-check, so the attachment stays an inference.

@@ -185,6 +185,128 @@ def build_porewater(core, known, report):
     return obj, names
 
 
+def combine_metals(known, report):
+    """One brick for both cores: the isotope list, gas modes and detection limits are the same in both sheets."""
+    parts = [build_metals(c, known, []) for c in ("106", "271")]
+    a, b = parts[0][0], parts[1][0]
+    for x, y in zip(a["dim_context"][1]["typed_values"], b["dim_context"][1]["typed_values"]):
+        assert x == y, "isotope dimension differs between the cores"
+    obj = json.loads(json.dumps(a))
+    d0, e0 = obj["dim_context"][0], b["dim_context"][0]
+    for x, y in zip(d0["typed_values"], e0["typed_values"]):
+        for k in x["values"]:
+            if isinstance(x["values"][k], list):
+                x["values"][k] = x["values"][k] + y["values"][k]
+    d0["size"] += e0["size"]
+    for x, y in zip(obj["typed_values"], b["typed_values"]):
+        k = next(q for q in x["values"] if q.endswith("_values"))
+        x["values"][k] = x["values"][k] + y["values"][k]
+    obj["name"] = "adams_total_metals_corepilot.hndarray"
+    obj["description"] = "Adams Lab ICP-MS total metals (whole-sediment digest) of the Core Pilot EB106 and EB271 core segments, mean and standard deviation"
+    keep = []
+    for c in obj["array_context"]:
+        s = c["value"].get("string_value") or ""
+        if s.startswith("This is a separate total digest"):
+            s = "This is a separate total digest, not the sum of the sequential extraction fractions in adams_metals_corepilot_106_v2 and adams_metals_corepilot_271_v2"
+        if s.startswith("Source:"):
+            s = ("Source: ENIGMA Google Drive, Campaigns_ENIGMA/2017 Field Sampling/Core Data/Metals_Adams/2018_ENIGMA_Total_Soil_Final_Charts.xlsm (saved 2018-05-15), "
+                 "sheets 'EB106 Avg (mg per Kg)', 'EB106 SD (mg per Kg)', 'EB271 Avg (mg per Kg)' and 'EB271 SD (mg per Kg)'. The workbook's recovery-adjusted depths are not loaded")
+        if s:
+            c["value"]["string_value"] = s
+        keep.append(c)
+    obj["array_context"] = keep
+    names = parts[0][1] + parts[1][1]
+    mean = obj["typed_values"][0]["values"]["float_values"]; below = obj["typed_values"][2]["values"]["boolean_values"]
+    report += [f"## {obj['name']}", "", f"- {len(names)} samples (EB106 {len(parts[0][1])}, EB271 {len(parts[1][1])}) x {obj['dim_context'][1]['size']} isotopes; "
+               f"{sum(1 for v in below if v)} of {len(mean)} cells not detected.", ""]
+    return obj, names
+
+
+def read_porewater(core, known):
+    ws = openpyxl.load_workbook(PORE[core], data_only=True).worksheets[0]
+    R = [list(r) for r in ws.iter_rows(values_only=True)]
+    h = next(i for i, r in enumerate(R) if "Fluoride" in r)
+    hdr = R[h]
+    end = next((j for j in range(2, len(hdr)) if hdr[j] and str(hdr[j]).startswith("Extraction")), len(hdr))
+    col = {str(c).strip(): j for j, c in enumerate(hdr[:end]) if c}
+    rows = []
+    for r in R[h + 1:]:
+        lab = str(r[0]).strip() if r[0] is not None else ""
+        if re.fullmatch(r"EB%s-\d\d-\d\d" % core, lab):
+            rows.append((lab, {a: r[col[a]] for a, _, _ in ANALYTES if a in col}, r[col["Extraction (μL)*"]]))
+        elif lab in GROUNDWATER:
+            rows.append((GROUNDWATER[lab], {a: r[col[a]] for a, _, _ in ANALYTES if a in col}, None))
+        for j in range(max(end - 1, 2), len(r)):
+            if isinstance(r[j], str) and r[j].strip() in GROUNDWATER:
+                c2 = {str(c).strip(): k for k, c in enumerate(hdr) if c and k > j}
+                rows.append((GROUNDWATER[r[j].strip()], {a: r[c2[a]] for a, _, _ in ANALYTES if a in c2}, None))
+    rows.sort(key=lambda x: (not x[0].startswith("EB"), x[0]))
+    return rows, {a for a, _, _ in ANALYTES if a in col}
+
+
+def build_porewater_by_unit(known, report):
+    """Two bricks over both cores, samples x molecules: ions in mg/L, organic acids in uM (units as the lab reported them)."""
+    rows, measured = [], {}
+    for core in ("106", "271"):
+        r, cols = read_porewater(core, known)
+        rows += r
+        measured[core] = cols
+    names = [n for n, _, _ in rows]
+    assert len(set(names)) == len(names) and all(n in known for n in names), [n for n in names if n not in known]
+    vol, vol_note = [], []
+    for n, _, v in rows:
+        vol.append(float(v) if isnum(v) else None)
+        if not isnum(v) and v not in (None, ""):
+            vol_note.append(f"{n}: '{v}'")
+    gw = [n for n in names if not n.startswith("EB")]
+    out = []
+    for stem, unit, what in (("ions", "mg/L", "anions, cations and sulfide"), ("organic_acids", "uM", "organic acids")):
+        an = [(a, k) for a, k, u in ANALYTES if u == unit]
+        conc, limit, flag = [], [], []
+        for n, cells, _ in rows:
+            core = "106" if (n.startswith("EB106") or n in ("FW106-04-05-17", "FW115-24-04-05-17")) else "271"
+            for a, _ in an:
+                c = cells.get(a)
+                if isnum(c):
+                    conc.append(float(c)); limit.append(None); flag.append(False)
+                elif isinstance(c, str) and c.strip().startswith("<"):
+                    conc.append(None); limit.append(float(c.strip()[1:])); flag.append(True)
+                elif isinstance(c, str) and c.strip().upper() == "BD":
+                    conc.append(None); limit.append(None); flag.append(True)
+                else:
+                    conc.append(None); limit.append(None); flag.append(None)
+        not271 = [k for a, k in an if a not in measured["271"]]
+        context = [ctx("personnel", oterm_value("Hazen Lab")), ctx("personnel", oterm_value("Ji-Won Moon")), ctx("ENIGMA campaign", oterm_value("Core Pilot")),
+                   ctx("method", sval("Pore water ('soil moisture') was collected from each core segment by centrifugation (4,000 x g, 1 h, 4 C) through an Amicon Ultra 100K MWCO filter device. "
+                                      + ("Anions: Dionex ICS-5000+ with an AS11-HC column at 35 C, KOH eluent. Cations: Dionex ICS-5000+ with a CS12-A column at 35 C, methanesulfonic acid eluent. "
+                                         "Sulfide: HACH Method 8131 (DR2800 spectrophotometer and HP8453 UV spectrometer)" if stem == "ions" else
+                                         "Organic acids: Dionex ICS-5000+ with an AS11-HC column at 35 C, KOH eluent"))),
+                   comment(f"Concentrations of {what} in the pore water, in {'mg/L' if unit == 'mg/L' else 'uM'} as the lab reported them, linked to the sediment segment the water was extracted from. "
+                           "Volume is the pore water recovered from the segment. "
+                           + ("The organic acids of the same samples are in hazen_porewater_organic_acids_corepilot" if stem == "ions" else "The anions, cations and sulfide of the same samples are in hazen_porewater_ions_corepilot")),
+                   comment("Below detection: where the sheet gives '<limit' the concentration is null, 'below detection limit' is true and the limit is in the detection-limit variable "
+                           "(limits vary with the dilution of each sample; only the EB271 sheet gives them); 'BD' is null with the flag true and no limit. Empty or 'N/A' cells are null with a null flag: "
+                           "the sheets do not say whether they were not measured or not detected"),
+                   comment("Groundwater rows of the sheets are attached to the Core Pilot water sample of the nearest well, collected nine days after the core (aliquot described 'Nitrate/metals'), "
+                           "by well and campaign only; the sheets do not name the sample or its date: " + "; ".join(f"'{k}' -> {v}" for k, v in GROUNDWATER.items())),
+                   comment("Source: ENIGMA Google Drive, Borehole 106_32717/EB106-upload.xlsx (sheet EB106, 2017-05-25) and Borehole 271_32017/EB271-HPLC-updated 170718.xlsx (sheet EB271, 2017-07-18), "
+                           "by Ji-Won Moon. The sheets' cell-count column is the AODC already in corepilot_aodc_core_soil and is not repeated here")]
+        if not271:
+            context.append(comment("Not reported for EB271 (no column in that sheet): " + ", ".join(not271)))
+        if vol_note:
+            context.append(comment("Recovered volume given as text and stored as null: " + "; ".join(vol_note)))
+        mol = [ctx("measurement", oterm_value("concentration"))]
+        obj = brick(f"hazen_porewater_{stem}_corepilot", f"Hazen Lab pore-water {what} of the Core Pilot EB106 and EB271 core segments", "chemical measurement", context,
+                    [sample_dim(names, [typed("volume", "float", vol, "microliter")]), molecule_dim([k for _, k in an])],
+                    [float_var("concentration", unit, [], conc), float_var("detection limit", unit, [], limit), bool_var("below", below_ctx(), flag)])
+        m = len(an)
+        per = "; ".join(f"{k} {sum(1 for i in range(len(names)) if conc[i * m + j] is not None)}+{sum(1 for i in range(len(names)) if flag[i * m + j])}<" for j, (_, k) in enumerate(an))
+        report += [f"## {obj['name']}", "", f"- {len(names)} samples ({len(names) - len(gw)} core segments + groundwater {gw}) x {m} molecules, {unit}.",
+                   f"- values + below-limit per molecule: {per}", f"- detection limits stored: {sum(v is not None for v in limit)}; recovered volume: {sum(v is not None for v in vol)} values; as text: {vol_note}", ""]
+        out.append((obj, names))
+    return out
+
+
 def main():
     oo.stage_validator()
     ab.load_ontology_names()
@@ -203,16 +325,16 @@ def main():
     used = {r["ddt_ndarray_name"] for r in csv.DictReader((EXPORT / "ddt_ndarray.tsv").open(), delimiter="\t")}
     report = ["# Core Pilot total metals and pore-water chemistry (2026-12-22)", ""]
     prow, files = [], []
-    for core in ("106", "271"):
-        for fn, person, d0, d1 in ((build_metals, "Farris Poole <ENIGMA:0000103>", "2018-05-15", "2018-05-15"),
-                                   (build_porewater, "Ji-Won Moon <ENIGMA:0000097>", "2017-05-25" if core == "106" else "2017-07-18", "2017-05-25" if core == "106" else "2017-07-18")):
-            obj, names = fn(core, known, report)
-            if obj["name"] in used:
-                raise ValueError(obj["name"] + " exists")
-            ab.write_brick(obj)
-            files.append("json/" + obj["name"].replace(".hndarray", ".json"))
-            prow.append({"process": "Assay Geochemistry <PROCESS:0000005>", "person": person, "campaign": "Core Pilot <ENIGMA:0000021>", "protocol": "null",
-                         "date_start": d0, "date_end": d1, "input_objects": ", ".join("Sample: " + n for n in names), "output_objects": "Generic: " + obj["name"]})
+    built = [(combine_metals(known, report), "Farris Poole <ENIGMA:0000103>", "2018-05-15", "2018-05-15")]
+    for pair in build_porewater_by_unit(known, report):
+        built.append((pair, "Ji-Won Moon <ENIGMA:0000097>", "2017-05-25", "2017-07-18"))
+    for (obj, names), person, d0, d1 in built:
+        if obj["name"] in used:
+            raise ValueError(obj["name"] + " exists")
+        ab.write_brick(obj)
+        files.append("json/" + obj["name"].replace(".hndarray", ".json"))
+        prow.append({"process": "Assay Geochemistry <PROCESS:0000005>", "person": person, "campaign": "Core Pilot <ENIGMA:0000021>", "protocol": "null",
+                     "date_start": d0, "date_end": d1, "input_objects": ", ".join("Sample: " + n for n in names), "output_objects": "Generic: " + obj["name"]})
     pname = "process_assay_geochemistry_corepilot_metals_porewater_20261222.tsv"
     write_process(ab.PROCESS_OUT / pname, prow)
     (OUT / "files_to_import.txt").write_text("\n".join(files + ["process/" + pname]) + "\n")

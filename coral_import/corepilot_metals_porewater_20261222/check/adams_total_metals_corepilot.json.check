@@ -6,13 +6,13 @@ property: comment <ME:0000011> = One row per core segment and isotope. Molecular
 property: comment <ME:0000011> = Empty in the workbook means not detected or below the blank: concentration is null and 'below detection limit' is true
 property: comment <ME:0000011> = Dilution of the digest: 50x: Mg24, Al27, K39, Ca44, Mn55, Fe56; 5x: Be9, B11, Na23, P31, Ti47, V51, Cr52, Co59, Ni60, Cu63, Zn66, Ga71, Ge74, As75, Se78, Rb85, Sr88, Zr90, Nb93, Mo95, Cd114, Sn118, Sb123, Te125, Cs133, Ba135, La139, Pr141, Ce142, Nd146, Sm147, Eu151, Gd160, Dy163, Ho165, Er167, Tm169, Yb172, Lu175, Hf178, Ta181, W182, Hg200, Tl205, Pb208, Th232, U235, U238
 property: comment <ME:0000011> = The workbook marks these isotopes 'Quantitative: Maybe' (semi-quantitative): P31, K39, Ca44, Te125, Cs133, Ba135, La139, Pr141, Ce142, Nd146, Sm147, Eu151, Gd160, Dy163, Ho165, Er167, Tm169, Yb172, Lu175, Hf178, Ta181, W182
-property: comment <ME:0000011> = This is a separate total digest, not the sum of the sequential extraction fractions in adams_metals_corepilot_106_v2
-property: comment <ME:0000011> = Source: ENIGMA Google Drive, Campaigns_ENIGMA/2017 Field Sampling/Core Data/Metals_Adams/2018_ENIGMA_Total_Soil_Final_Charts.xlsm (saved 2018-05-15), sheets 'EB106 Avg (mg per Kg)' and 'EB106 SD (mg per Kg)'. The workbook's recovery-adjusted depths are not loaded
+property: comment <ME:0000011> = This is a separate total digest, not the sum of the sequential extraction fractions in adams_metals_corepilot_106_v2 and adams_metals_corepilot_271_v2
+property: comment <ME:0000011> = Source: ENIGMA Google Drive, Campaigns_ENIGMA/2017 Field Sampling/Core Data/Metals_Adams/2018_ENIGMA_Total_Soil_Final_Charts.xlsm (saved 2018-05-15), sheets 'EB106 Avg (mg per Kg)', 'EB106 SD (mg per Kg)', 'EB271 Avg (mg per Kg)' and 'EB271 SD (mg per Kg)'. The workbook's recovery-adjusted depths are not loaded
 dim: environmental sample <ME:0000100>
 dim_var: environmental sample ID <ME:0000102>
 dim_var: count <ME:0000126>; experimental context <ME:0000002> = technical replicate <ME:0000287> (count unit <UO:0000189>)
 composite_microtype: count, experimental context=technical replicate, count unit
-dim_size: 42
+dim_size: 56
 dim: molecule <ME:0000027>
 dim_var: molecule from list <ME:0000381>
 dim_var: molecular weight <ME:0000350> (dalton <UO:0000221>)
