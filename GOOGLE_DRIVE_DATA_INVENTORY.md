@@ -709,3 +709,56 @@ Fitness (RB-TnSeq) papers: covered by the Fitness Browser and `enigma.fitprivate
 proteomics and structures (Desulfovibrio, Methanococcus, Halobacterium, E. coli phage): outside CORAL's current scope.
 Derived tables of data already in CORAL (Smith 2015, Thorgersen 2015, Hemme 2016, Fan 2025, Carlson 2018 Table S1).
 
+
+## 10. Header-based review of every sheet (2026-12-22)
+
+Sections 1-9 were built by reading folders and, in December, by matching numbers against CORAL. Both missed data:
+later sheets of workbooks whose first sheet was loaded, compilations filed under another topic, and data stored in
+other units. This section replaces that as the basis for the gap list.
+
+Method: `drive_audit/04_headers.py` recorded the header rows of every sheet, Word table, delimited file and archive
+member in five copies of the Drive (the `3. Data_ENIGMA` mirror, the six other team-drive folders, and "Shared
+with me": 28,927 files, 63,645 sheets; 44,671 after removing copies). Folders that are not ENIGMA field or lab data
+were set aside (34,321 sheets: `KBase Project`, `Deutschbauer_Lab_Documents`, `Sampling Mission Control`, reports,
+proposals, meetings, other projects). Of the 10,350 in-scope sheets, 1,754 with measurement-like headers or numbers
+absent from CORAL were grouped into 1,059 distinct tables, and each header was read and classified (what, lab,
+campaign, units, kind, CORAL status, priority): 22 high, 56 medium, 530 low, 451 none. The high and several medium
+items were then checked in the files. The 78 high and medium rows are in
+`data_catalog/drive_header_review_20261222_high_medium.tsv`; the full table stays outside the repository
+(`/scratch/jmc/drive_audit/dipa_results/review/all_reviewed.tsv`) because the low and none rows include paths of
+personal and administrative documents.
+
+**Not reviewed yet (to do):** 504 files in formats not read (`.doc`, `.rtf`, HTML, damaged zips), all PDFs, HDF5,
+21 Word files whose download is disabled; the 34,321 sheets set aside by folder; the 8,596 in-scope sheets whose
+headers did not look like measurements; and the 56 medium and 530 low rows, which rest on the first-pass reading
+of headers cut to 600 characters.
+
+### Priority list for loading
+
+A. Confirmed gaps: primary measurements on samples CORAL has.
+
+| # | Data | Source (sheet) | Notes |
+| --- | --- | --- | --- |
+| 1 | Core pilot total-digest metals, EB106 and EB271, about 55 isotopes, mean and SD per segment, mg/kg | `Campaigns_ENIGMA/2017 Field Sampling/Core Data/Metals_Adams/2018_ENIGMA_Total_Soil_Final_Charts.xlsm` (`EB106 Avg`, `EB106 SD`, `EB271 Avg`, `EB271 SD`, core-to-log depth sheets); "Shared with me" only | Adams lab workbook dated 2018-05-15. Equals the SI table's `Element (mg/kg)` for 336 of 392 checked values; uranium differs. `Arkin Prep (Kara)/…Total_Metals_mg_kg.txt` are reformatted copies; `Microwave Digestion Core Metals…xlsx` may be an earlier run |
+| 2 | Core pilot soil-water anions, organic acids and cations (18 analytes) | `Borehole 106_32717/EB106-upload.xlsx`, `Borehole 271_32017/EB271-HPLC-updated 170718.xlsx`; also `XRFAll-in-one.xlsx` sheets `…Soil water chemistry-cell` | lab and units to confirm from the sheets' footnotes; the XRF sheets of the same workbook are loaded |
+| 3 | CPT sediment geochemistry: moisture, pH, anions, 53 metals | `CPT Metadata FINAL/CPT_full_data.xlsx` (`SedimentMetadata`) | compilation; lab originals not found; load after the CPT depth corrections |
+| 4 | 27 Well Survey field log: cell counts, DO % saturation, depth to water, purge and sampling times | `Hazen - Field Log and TROLL data/27Well_2019_Field_Log.xlsx` (`Master`); a 162-column copy is in the CPT folder | `hazen_troll_27ws` holds only the eight TROLL variables |
+| 5 | 2019 daily weather summaries and daily rain, 2019-05-01 to 2019-12-30 | same workbook (`Weather Data`) | CORAL's station data stop 2019-07-23; rain is a separate gauge (labelled Y-12 tower) |
+| 6 | Spring 2019 anions and organic acids, with SD | `Fields Lab/Spring2019_FieldSampling_DataCompilation.xlsx` (`Measurement`, `STDEV`) | compilation; the Hazen block; organic acids in uM |
+| 7 | 27 Well Survey nitrous oxide: concentration, d15N, d18O, site preference | `Stahl - isotopes/…Isotopesanalyses_v3.xlsx` (`Nitrous oxide`; `Total data` has 153 rows against 107 loaded) | `stahl_stable_isotope_27ws` has nitrate, nitrite and water only |
+| 8 | SSO manual depth to water: September 2023 onward; pilot time series before/after sampling (56 readings); KBr injection April 2026 | `SSO_DTW_2023.xlsx`, `SSO_manual_DTW_2023.xlsx`; `2024_Pilot Time Series_ Metadata.xlsx` (`Depth to Water`); `M5-VSZ_KBrInjection_20260410_Metadata.xlsx` (`DTW During Injection`) | no samples: Location-keyed is right here |
+| 9 | Small core pilot tables: image-based porosity (23 rows, Walian); sulfate consumption per segment (two labs); silver-wire sulfide assay | `Image-based porosity.xlsx`; `Sulfate Disap and Ag Wire Assays_ELM_102017.xlsx` | |
+
+B. To examine before deciding: FW106 borehole flowmeter profile; FW306 boring log (lithology); GenomeSPOT trait
+predictions per isolate genome; compiled ASV counts with 1,315 sample columns (HTP isolation paper); a weather
+station file with 59,771 rows against 36,886 loaded; Stahl pump-test summary sheet; core pilot untargeted
+metabolomics tables; necromass metabolomics supplement; acetylene-block summary whose numbers differ from the brick;
+"Pilot Study Data Compilation" (221 and 273 columns).
+
+C. Queued by the user: historical Oak Ridge site records (`frc_nonmaip_labdat.csv`, `frc_nonmanip_fld.csv`,
+`bc_select_fmdata.csv`, `uefpclab_describe.xlsx`).
+
+Checked and not gaps: Adams 100 Well Survey nitrate and nitrite (in `adams_metals_100ws`); the conductivity,
+temperature, DO, ORP and nitrate columns of the SSO pilot and pump-test metadata sheets (empty in the source);
+the EB271 sequential-extraction workbook (loaded; CORAL holds the values to one decimal because the brick was built
+from rounded CSV exports).

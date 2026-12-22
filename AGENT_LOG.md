@@ -4169,3 +4169,15 @@ User: reading the headers of every sheet is more informative than number compari
 Saved memory `read-headers-first` and added the rule to step 1 of the workflow in
 `skills/coral-data-modeling/SKILL.md`. Header inventory of all Drive copies running on dipa
 (`drive_audit/04_headers.py`).
+
+## 2026-12-22 header-based review of the Drive saved; priority list
+
+`drive_audit/04_headers.py` recorded headers for 63,645 sheets in 28,927 files on dipa; `05_classify_headers.py`
+collapsed copies (44,671), set aside non-ENIGMA folders and grouped the 1,754 measurement-like in-scope sheets into
+1,059 tables; five parallel readers classified each from its header against the brick catalogue (22 high, 56
+medium). Checked the high items in the files: confirmed the Adams total-soil workbook (equals the SI table for 336
+of 392 values), Stahl N2O absent from the brick, the pilot depth-to-water sheet; rejected two reader findings
+(Adams 100WS nitrate/nitrite loaded; SSO metadata conductivity etc. empty in the source). Saved as section 10 of
+GOOGLE_DRIVE_DATA_INVENTORY.md with `data_catalog/drive_header_review_20261222_high_medium.tsv` (the full table,
+which includes paths of personal documents, stays outside the repository). User: start with items 1-2; review the
+remaining files later (memory `drive-review-remaining`).
