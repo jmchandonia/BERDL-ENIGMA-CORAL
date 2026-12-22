@@ -4128,3 +4128,9 @@ User approved after review. Checked `SYS_ObjectTypeID.upk_id` of the old bricks 
 names). Staged and ran `coral_import/field_readings_by_sample_20261221` with `run_import.py` (recorded):
 Brick0002491 (spring 2019, 560 samples), Brick0002492 (2023 IWC, 56 samples x 2), Process0225002, Process0225003.
 Sync preparation started.
+
+## 2026-12-21 Lakehouse sync sync-20261221-173732 passed
+
+Loaded ddt_brick0002491 (spring 2019 field readings by sample; columns sdt_sample_name, environmental_sample_datetime,
+five readings) and ddt_brick0002492 (2023 IWC field readings by sample); dropped ddt_brick0002089 and
+ddt_brick0002090; five system tables reloaded; foreign keys 53 passed, 0 failed; schema references republished.

@@ -30,7 +30,7 @@ Total Tables: 858
 | withdrawn_date | string | Yes | {"description": "Date when this dataset was withdrawn, or null if the dataset is currently valid"} |
 | superceded_by_ddt_ndarray_id | string | Yes | {"description": "Dataset that supercedes this one, if the dataset was withdrawn and replaced, or null if the dataset is currently valid", "type": "foreign_key", "references": "ddt_ndarray.ddt_ndarray_id"} |
 
-**Total Rows:** 2258
+**Total Rows:** 2260
 
 ### Sample Data (5 rows)
 
@@ -68,7 +68,7 @@ Total Tables: 858
 | variable_oterm_name | string | Yes | {"description": "Dimension variable data type"} |
 | original_csv_string | string | Yes | {"description": "Original representation of this variable in the CORAL data dump CSV"} |
 
-**Total Rows:** 9800
+**Total Rows:** 9796
 
 ### Sample Data (5 rows)
 
@@ -14450,73 +14450,6 @@ Total Tables: 858
 | GW821E-2019-04-01-UF-R23 | NULL | NULL | 0.768 | 14.369 | 16.705 | NULL | NULL | 1.420988975 |
 | GW821E-2019-04-01-UF-R24 | ME:0000284 | negative control | 0.802 | 13.871 | 19.531 | NULL | NULL | NULL |
 | MLSB5-2019-04-02-UF-R21 | NULL | NULL | 0.965 | 14.778 | 12.286 | NULL | NULL | 0.3836288293 |
-
----
-
-## Table: ddt_brick0002089
-
-**Table Description:** hazen_field_spring2019_integrated_sampling.hndarray - Hazen Lab field readings (dissolved oxygen, ORP, conductivity, temperature, pH) for each well visit of the Spring 2019 Integrated Sampling
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
-| environmental_sample_location_date | string | Yes | {"description": "date"} |
-| environmental_sample_location_time | string | Yes | {"description": "time"} |
-| concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter | double | Yes | {"description": "concentration, molecule from list=dioxygen, physiochemical state=dissolved", "unit": "milligram per liter"} |
-| redox_potential_millivolt | double | Yes | {"description": "redox potential", "unit": "millivolt"} |
-| conductivity_microsiemen_per_centimeter | double | Yes | {"description": "conductivity", "unit": "microsiemen per centimeter"} |
-| temperature_degree_celsius | double | Yes | {"description": "temperature", "unit": "degree Celsius"} |
-| ph_ph | double | Yes | {"description": "pH", "unit": "pH"} |
-
-**Total Rows:** 33
-
-### Sample Data (5 rows)
-
-| sdt_location_name | environmental_sample_location_date | environmental_sample_location_time | concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter | redox_potential_millivolt | conductivity_microsiemen_per_centimeter | temperature_degree_celsius | ph_ph |
-|---|---|---|---|---|---|---|---|
-| GW-821E | 2019-03-18 | 10:04 | 2.19 | 124.0 | 89.61 | 13.65 | 6.18 |
-| GW-821E | 2019-04-01 | 11:34 | 1.16 | 101.0 | 113.5 | 13.88 | 6.6 |
-| GW-821E | 2019-04-15 | 10:14 | 2.044 | 314.996 | 59.279 | 13.257 | 6.045 |
-| GW-821E | 2019-04-29 | 10:16 | 1.149 | 197.025 | 78.073 | 19.938 | 6.368 |
-| GW-822E | 2019-03-18 | 10:26 | 1.94 | 52.0 | 147.6 | 14.8 | 6.49 |
-
----
-
-## Table: ddt_brick0002090
-
-**Table Description:** hazen_field_sso_initial_well_characterization_2023_v2.hndarray - Hazen Lab field readings (pH, dissolved oxygen, conductivity, temperature, sonde nitrate, depth to water, pump rate) at pump start and end for the 2023 SSO initial well characterization
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
-| environmental_sample_location_location | string | Yes | {"description": "location"} |
-| environmental_sample_location_depth_top_ground_surface_bottom_screen_midpoint_meter | double | Yes | {"description": "depth, top=ground surface, bottom=screen midpoint", "unit": "meter"} |
-| environmental_sample_location_date | string | Yes | {"description": "date"} |
-| time_series_category | string | Yes | {"description": "category"} |
-| ph_ph | double | Yes | {"description": "pH", "unit": "pH"} |
-| concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter | double | Yes | {"description": "concentration, molecule from list=dioxygen, physiochemical state=dissolved", "unit": "milligram per liter"} |
-| saturation_molecule_from_list_dioxygen_physiochemical_state_dissolved_percent | double | Yes | {"description": "saturation, molecule from list=dioxygen, physiochemical state=dissolved", "unit": "percent"} |
-| conductivity_microsiemen_per_centimeter | double | Yes | {"description": "conductivity", "unit": "microsiemen per centimeter"} |
-| temperature_degree_celsius | double | Yes | {"description": "temperature", "unit": "degree Celsius"} |
-| concentration_molecule_from_list_nitrate_milligram_per_liter | double | Yes | {"description": "concentration, molecule from list=nitrate", "unit": "milligram per liter"} |
-| depth_top_top_of_casing_bottom_water_surface_meter | double | Yes | {"description": "depth, top=top of casing, bottom=water surface", "unit": "meter"} |
-| time | string | Yes | {"description": "time"} |
-
-**Total Rows:** 56
-
-### Sample Data (5 rows)
-
-| sdt_location_name | environmental_sample_location_location | environmental_sample_location_depth_top_ground_surface_bottom_screen_midpoint_meter | environmental_sample_location_date | time_series_category | ph_ph | concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter | saturation_molecule_from_list_dioxygen_physiochemical_state_dissolved_percent | conductivity_microsiemen_per_centimeter | temperature_degree_celsius | concentration_molecule_from_list_nitrate_milligram_per_liter | depth_top_top_of_casing_bottom_water_surface_meter | time |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SSO-L7 | L7-SZ2 | 7.0104 | 2023-06-26 | pump start | 6.7 | 2.4 | 26.1 | 647.0 | 18.3 | 10.27 | 3.4747 | 09:30 |
-| SSO-L7 | L7-SZ2 | 7.0104 | 2023-06-26 | pump end | 6.6 | 2.3 | 24.5 | 661.0 | 18.5 | 10.77 | 3.871 | 10:00 |
-| SSO-L7 | L7-SZ1 | 5.1816 | 2023-06-26 | pump start | 6.87 | 2.4 | 26.0 | 635.0 | 19.9 | 11.12 | 3.3223 | 10:45 |
-| SSO-L7 | L7-SZ1 | 5.1816 | 2023-06-26 | pump end | 6.74 | 2.3 | 24.6 | 641.0 | 19.3 | 11.43 | 3.749 | 11:14 |
-| SSO-L7 | L7-VSZ | 3.5052 | 2023-06-26 | pump start | 6.6 | 2.7 | 33.2 | 651.0 | 26.3 | 12.1 | 3.3071 | 11:45 |
 
 ---
 
@@ -29062,6 +28995,69 @@ Total Tables: 858
 
 ---
 
+## Table: ddt_brick0002491
+
+**Table Description:** hazen_field_spring2019_integrated_sampling_v2.hndarray - Hazen Lab field readings (dissolved oxygen, ORP, conductivity, temperature, pH) for each sample of the Spring 2019 Integrated Sampling
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
+| environmental_sample_datetime | string | Yes | {"description": "datetime"} |
+| concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter | double | Yes | {"description": "concentration, molecule from list=dioxygen, physiochemical state=dissolved", "unit": "milligram per liter"} |
+| redox_potential_millivolt | double | Yes | {"description": "redox potential", "unit": "millivolt"} |
+| conductivity_microsiemen_per_centimeter | double | Yes | {"description": "conductivity", "unit": "microsiemen per centimeter"} |
+| temperature_degree_celsius | double | Yes | {"description": "temperature", "unit": "degree Celsius"} |
+| ph_ph | double | Yes | {"description": "pH", "unit": "pH"} |
+
+**Total Rows:** 560
+
+### Sample Data (5 rows)
+
+| sdt_sample_name | environmental_sample_datetime | concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter | redox_potential_millivolt | conductivity_microsiemen_per_centimeter | temperature_degree_celsius | ph_ph |
+|---|---|---|---|---|---|---|
+| GW821E-2019-03-18-F01-R19 | 2019-03-18T10:04:00.000-04:00 | 2.19 | 124.0 | 89.61 | 13.65 | 6.18 |
+| GW821E-2019-03-18-F02-R12 | 2019-03-18T10:04:00.000-04:00 | 2.19 | 124.0 | 89.61 | 13.65 | 6.18 |
+| GW821E-2019-03-18-F02-R13 | 2019-03-18T10:04:00.000-04:00 | 2.19 | 124.0 | 89.61 | 13.65 | 6.18 |
+| GW821E-2019-03-18-F02-R14 | 2019-03-18T10:04:00.000-04:00 | 2.19 | 124.0 | 89.61 | 13.65 | 6.18 |
+| GW821E-2019-03-18-F02-R18 | 2019-03-18T10:04:00.000-04:00 | 2.19 | 124.0 | 89.61 | 13.65 | 6.18 |
+
+---
+
+## Table: ddt_brick0002492
+
+**Table Description:** hazen_field_sso_initial_well_characterization_2023_v3.hndarray - Hazen Lab field readings (pH, dissolved oxygen, conductivity, temperature, sonde nitrate, depth to water, time of reading) at pump start and end for the 2023 SSO initial well characterization
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
+| time_series_category | string | Yes | {"description": "category"} |
+| ph_ph | double | Yes | {"description": "pH", "unit": "pH"} |
+| concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter | double | Yes | {"description": "concentration, molecule from list=dioxygen, physiochemical state=dissolved", "unit": "milligram per liter"} |
+| saturation_molecule_from_list_dioxygen_physiochemical_state_dissolved_percent | double | Yes | {"description": "saturation, molecule from list=dioxygen, physiochemical state=dissolved", "unit": "percent"} |
+| conductivity_microsiemen_per_centimeter | double | Yes | {"description": "conductivity", "unit": "microsiemen per centimeter"} |
+| temperature_degree_celsius | double | Yes | {"description": "temperature", "unit": "degree Celsius"} |
+| concentration_molecule_from_list_nitrate_milligram_per_liter | double | Yes | {"description": "concentration, molecule from list=nitrate", "unit": "milligram per liter"} |
+| depth_top_top_of_casing_bottom_water_surface_meter | double | Yes | {"description": "depth, top=top of casing, bottom=water surface", "unit": "meter"} |
+| datetime | string | Yes | {"description": "datetime"} |
+
+**Total Rows:** 112
+
+### Sample Data (5 rows)
+
+| sdt_sample_name | time_series_category | ph_ph | concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter | saturation_molecule_from_list_dioxygen_physiochemical_state_dissolved_percent | conductivity_microsiemen_per_centimeter | temperature_degree_celsius | concentration_molecule_from_list_nitrate_milligram_per_liter | depth_top_top_of_casing_bottom_water_surface_meter | datetime |
+|---|---|---|---|---|---|---|---|---|---|
+| L7-SZ2-20230626-AODC | pump start | 6.7 | 2.4 | 26.1 | 647.0 | 18.3 | 10.27 | 3.4747 | 2023-06-26T09:30:00.000-04:00 |
+| L7-SZ2-20230626-AODC | pump end | 6.6 | 2.3 | 24.5 | 661.0 | 18.5 | 10.77 | 3.871 | 2023-06-26T10:00:00.000-04:00 |
+| L7-SZ2-20230626-METALS | pump start | 6.7 | 2.4 | 26.1 | 647.0 | 18.3 | 10.27 | 3.4747 | 2023-06-26T09:30:00.000-04:00 |
+| L7-SZ2-20230626-METALS | pump end | 6.6 | 2.3 | 24.5 | 661.0 | 18.5 | 10.77 | 3.871 | 2023-06-26T10:00:00.000-04:00 |
+| L7-SZ1-20230626-AODC | pump start | 6.87 | 2.4 | 26.0 | 635.0 | 19.9 | 11.12 | 3.3223 | 2023-06-26T10:45:00.000-04:00 |
+
+---
+
 ## Table: sdt_assembly
 
 **Table Description:** A genome assembly, including only the contigs and not annotated genes
@@ -29605,7 +29601,7 @@ Total Tables: 858
 | input_objects | array<string> | Yes | {"description": "List of references to data that were input to this process"} |
 | output_objects | array<string> | Yes | {"description": "List of references to data that were produced by this process"} |
 
-**Total Rows:** 103117
+**Total Rows:** 103119
 
 ### Sample Data (5 rows)
 
@@ -29647,7 +29643,7 @@ Total Tables: 858
 | sdt_taxon_id | string | Yes | {"description": "Linked process object from sdt_taxon", "type": "foreign_key", "references": "sdt_taxon.sdt_taxon_id"} |
 | sdt_tnseq_library_id | string | Yes | {"description": "Linked process object from sdt_tnseq_library", "type": "foreign_key", "references": "sdt_tnseq_library.sdt_tnseq_library_id"} |
 
-**Total Rows:** 130712
+**Total Rows:** 130714
 
 ### Sample Data (5 rows)
 
@@ -29689,7 +29685,7 @@ Total Tables: 858
 | sdt_taxon_id | string | Yes | {"description": "Linked process object from sdt_taxon", "type": "foreign_key", "references": "sdt_taxon.sdt_taxon_id"} |
 | sdt_tnseq_library_id | string | Yes | {"description": "Linked process object from sdt_tnseq_library", "type": "foreign_key", "references": "sdt_tnseq_library.sdt_tnseq_library_id"} |
 
-**Total Rows:** 115199
+**Total Rows:** 115201
 
 ### Sample Data (5 rows)
 
