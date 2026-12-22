@@ -4021,3 +4021,16 @@ paused. Added a held placeholder job (`keep_off_stout`, 802448, `-l hostname=sto
 avoiding stout; then stopped the driver (pids 2211048, 2211050) and deleted its 24 running cluster jobs. Finished
 results are kept; a restart with `launch_mapping.sh` continues with what is missing. Not to be restarted without
 the user's say-so. Saved memory `no-jobs-on-stout`.
+
+## 2026-12-21 27 Well Survey corrections package built (not loaded)
+
+The user asked to correct the CORAL errors found through the SI sheet. Built `coral_import/27ws_corrections_20261221/`
+with `tools/build_27ws_corrections_coral_import.py` (run with `/usr/bin` first on PATH: `/lab/bin/java` is too old for
+the validator) from the hub's stored bricks (copied read-only to `/scratch/jmc/coral_stored_27ws`):
+- `chakraborty_c_n_27ws_v2` replaces Brick0000075: all 399 samples had DOC/DIC/TN/DON in reverse (confirmed for
+  the Area 2 and Area 3 rows too, not only the 201 of the first check). Values moved to their own variables; 1,466
+  corrected values equal the four lab files, 60 have no lab value in the files read (the GW-836 samples), 0 disagree.
+- `chakraborty_anions_27ws_v2` replaces Brick0000074: anions of EU05-D18 and FW106-D18 exchanged, with a comment.
+- one Update Data process file; both bricks pass CheckGeneric. Awaiting the user's review and approval to load.
+Not in this package: CPT sample depths (waiting on top-vs-middle choice and Putt on CPT56C); 100WS detection limits
+(a re-modelling, not a wrong value).

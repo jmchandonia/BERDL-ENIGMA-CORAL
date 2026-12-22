@@ -1,0 +1,12 @@
+property: data variables type <ME:0000293> = Environmental Measurement <DA:0000004>
+property: comment <ME:0000011> = Replaces chakraborty_anions_27ws.hndarray (Brick0000074): the anion values of EU05-D18 and FW106-D18 (both 2019-09-03) are exchanged. The lab's files give each sample the other's values (EU05-D18 nitrate 2407.05 ppm, FW106-D18 6.87 ppm), against every other day at both wells; nothing else changed
+dim: environmental sample <ME:0000100>
+dim_var: environmental sample ID <ME:0000102>
+dim_size: 525
+dim: molecule <ME:0000027>
+dim_var: molecule from list <ME:0000381>
+dim_size: 5
+data_var: concentration <ME:0000129> (parts per million <UO:0000169>)
+data_var: below <ME:0000363>; relative <ME:0000020> = detection limit
+composite_microtype: below, relative=detection limit
+Generic is OK!

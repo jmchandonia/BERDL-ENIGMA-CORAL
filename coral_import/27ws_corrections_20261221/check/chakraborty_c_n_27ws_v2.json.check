@@ -1,0 +1,18 @@
+property: data variables type <ME:0000293> = Environmental Measurement <DA:0000004>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Xiaoqin Sherry Wu <ENIGMA:0000055>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Sara Gushgari-Doyle <ENIGMA:0000163>
+property: comment <ME:0000011> = Replaces chakraborty_c_n_27ws.hndarray (Brick0000075): in that brick four variables held each other's values for every sample (DOC held DON, DIC held TN, TN held DIC, DON held DOC; total carbon was right). Each value is now under its own variable; checked against the Chakraborty lab files
+dim: environmental sample <ME:0000100>
+dim_var: environmental sample ID <ME:0000102>
+dim_size: 399
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = elemental carbon <CHEBI:33415> (parts per million <UO:0000169>)
+composite_microtype: concentration, molecule from list=elemental carbon, parts per million
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = elemental carbon <CHEBI:33415>; physiochemical state <ME:0000037> = dissolved; organic <ME:0000346> = 1 (parts per million <UO:0000169>)
+composite_microtype: concentration, molecule from list=elemental carbon, physiochemical state=dissolved, organic=1, parts per million
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = elemental carbon <CHEBI:33415>; physiochemical state <ME:0000037> = dissolved; organic <ME:0000346> = 0 (parts per million <UO:0000169>)
+composite_microtype: concentration, molecule from list=elemental carbon, physiochemical state=dissolved, organic=0, parts per million
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = nitrogen atom <CHEBI:25555> (parts per million <UO:0000169>)
+composite_microtype: concentration, molecule from list=nitrogen atom, parts per million
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = nitrogen atom <CHEBI:25555>; physiochemical state <ME:0000037> = dissolved; organic <ME:0000346> = 1 (parts per million <UO:0000169>)
+composite_microtype: concentration, molecule from list=nitrogen atom, physiochemical state=dissolved, organic=1, parts per million
+Generic is OK!
