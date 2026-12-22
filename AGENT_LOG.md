@@ -4034,3 +4034,16 @@ the validator) from the hub's stored bricks (copied read-only to `/scratch/jmc/c
 - one Update Data process file; both bricks pass CheckGeneric. Awaiting the user's review and approval to load.
 Not in this package: CPT sample depths (waiting on top-vs-middle choice and Putt on CPT56C); 100WS detection limits
 (a re-modelling, not a wrong value).
+
+## 2026-12-21 27 Well Survey corrections loaded into CORAL
+
+User approved. Staged and ran `coral_import/27ws_corrections_20261221` with `run_import.py` (recorded in
+`upload_new_data_claude.ipynb`): Brick0002489 `chakraborty_c_n_27ws_v2`, Brick0002490 `chakraborty_anions_27ws_v2`.
+The Update Data step stopped ("Can not find pk_id for Brick: chakraborty_c_n_27ws.hndarray"): both old bricks are
+registered in SYS_ObjectTypeID under earlier names (`chakraborty-cn-27ws.hndarray`,
+`chakraborty-anions-27ws.hndarray`). Probed: no process created. Loaded a second process file naming the inputs by
+the registered keys: Process0225000 and Process0225001. Verified from the hub's data_store (values moved, none
+altered; only EU05-D18 and FW106-D18 differ in the anions brick). Builder now carries the registered keys.
+Lakehouse table sync not run yet.
+Lesson: a brick's registered key can differ from its current name; check `SYS_ObjectTypeID.upk_id` for old bricks
+before writing an Update Data process.

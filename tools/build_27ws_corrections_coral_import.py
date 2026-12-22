@@ -29,6 +29,9 @@ EXPORT = REPO / "sync-coral-to-berdl/exports/sync-20261217-144454/berdl_upload/d
 LAB = Path("/mnt/net/dipa.jmcnet/data/backup/google-drive/enigma_team_drive_data_enigma_backup/2019_Summer／Fall_27-Well Survey")
 TODAY = "2026-12-21"
 CAMPAIGN = "27 Well Survey <ENIGMA:0000101>"
+# The two old bricks are registered in CORAL (SYS_ObjectTypeID.upk_id) under earlier names, and a process file must
+# name its input by the registered key, not by the brick's current name (found when the first load stopped).
+REGISTERED = {"Brick0000075": "chakraborty-cn-27ws.hndarray", "Brick0000074": "chakraborty-anions-27ws.hndarray"}
 
 
 def num(x):
@@ -148,7 +151,7 @@ def main():
             raise ValueError(obj["name"] + " already exists")
         ab.write_brick(obj)
         rows.append({"process": "Update Data <PROCESS:0000053>", "person": "John-Marc Chandonia <ENIGMA:0000057>", "campaign": CAMPAIGN, "protocol": "null",
-                     "date_start": TODAY, "date_end": TODAY, "input_objects": f"Generic: {stored['name']}", "output_objects": f"Generic: {obj['name']}"})
+                     "date_start": TODAY, "date_end": TODAY, "input_objects": f"Generic: {REGISTERED[bid]}", "output_objects": f"Generic: {obj['name']}"})
     pname = "process_update_data_27ws_corrections_20261221.tsv"
     write_process(ab.PROCESS_OUT / pname, rows)
     files = [f"json/{r['output_objects'].replace('Generic: ', '').rsplit('.', 1)[0]}.json" for r in rows] + ["process/" + pname]

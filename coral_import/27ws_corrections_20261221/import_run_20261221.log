@@ -1,0 +1,59 @@
+
+=== [0] from coral.dataprovider import DataProvider
+from coral import toolx
+--- [0] done in 0 s
+
+=== [1] toolx.upload_brick('chakraborty_c_n_27ws_v2.json')
+Doing Brick: /home/coral/prod/data_import/data/chakraborty_c_n_27ws_v2.json
+--- [1] done in 0 s
+
+=== [2] toolx.upload_brick('chakraborty_anions_27ws_v2.json')
+Doing Brick: /home/coral/prod/data_import/data/chakraborty_anions_27ws_v2.json
+--- [2] done in 0 s
+
+=== [3] toolx.upload_process('Update Data', 'process_update_data_27ws_corrections_20261221.tsv')
+Can not create a collection for type Process
+Doing Update Data: /home/coral/prod/data_import/data/process_update_data_27ws_corrections_20261221.tsv
+Error: Can not find pk_id for Brick: chakraborty_c_n_27ws.hndarray
+Error: Can not find pk_id for Brick: chakraborty_anions_27ws.hndarray
+Traceback (most recent call last):
+  File "/home/coral/prod/notebooks/coral/toolx.py", line 233, in upload_process
+    data_holder.update_object_ids()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/coral/prod/notebooks/coral/workspace.py", line 124, in update_object_ids
+    self.__update_object_ids('input_objects')
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/coral/prod/notebooks/coral/workspace.py", line 110, in __update_object_ids
+    pk_id = services.workspace._get_pk_id(type_name, upk_id)
+  File "/home/coral/prod/notebooks/coral/workspace.py", line 370, in _get_pk_id
+    raise ValueError('Can not find pk_id for %s: %s' %
+                     (type_name, upk_id))
+ValueError: Can not find pk_id for Brick: chakraborty_c_n_27ws.hndarray
+Traceback (most recent call last):
+  File "/home/coral/prod/notebooks/coral/toolx.py", line 233, in upload_process
+    data_holder.update_object_ids()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/coral/prod/notebooks/coral/workspace.py", line 124, in update_object_ids
+    self.__update_object_ids('input_objects')
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/coral/prod/notebooks/coral/workspace.py", line 110, in __update_object_ids
+    pk_id = services.workspace._get_pk_id(type_name, upk_id)
+  File "/home/coral/prod/notebooks/coral/workspace.py", line 370, in _get_pk_id
+    raise ValueError('Can not find pk_id for %s: %s' %
+                     (type_name, upk_id))
+ValueError: Can not find pk_id for Brick: chakraborty_anions_27ws.hndarray
+--- [3] done in 0 s
+!!! stopping: cell [3] reported an error
+[appended 4 cells to upload_new_data_claude.ipynb; it now has 580 cells]
+[session deleted]
+
+=== [0] from coral.dataprovider import DataProvider
+from coral import toolx
+--- [0] done in 0 s
+
+=== [1] toolx.upload_process('Update Data', 'process_update_data_27ws_corrections_20261221b.tsv')
+Can not create a collection for type Process
+Doing Update Data: /home/coral/prod/data_import/data/process_update_data_27ws_corrections_20261221b.tsv
+--- [1] done in 0 s
+[appended 2 cells to upload_new_data_claude.ipynb; it now has 583 cells]
+[session deleted]

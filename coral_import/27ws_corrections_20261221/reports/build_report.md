@@ -12,3 +12,15 @@
   - concentration: EU05-D18 {'chloride': 280.6, 'nitrate': 2407.05, 'nitrite': 0.0, 'sulfate': 1510.31, 'phosphate': 0.0} <-> FW106-D18 {'chloride': 2.83, 'nitrate': 6.87, 'nitrite': 0.0, 'sulfate': 79.49, 'phosphate': 0.0}
   - below: EU05-D18 {'chloride': 0, 'nitrate': 0, 'nitrite': 1, 'sulfate': 0, 'phosphate': 1} <-> FW106-D18 {'chloride': 0, 'nitrate': 0, 'nitrite': 1, 'sulfate': 0, 'phosphate': 1}
 
+
+## Loaded 2026-12-21
+
+- `chakraborty_c_n_27ws_v2` = Brick0002489, `chakraborty_anions_27ws_v2` = Brick0002490.
+- Update Data: Process0225000 (Brick0000075 -> Brick0002489), Process0225001 (Brick0000074 -> Brick0002490).
+- The first run stopped at the process step: the old bricks are registered as `chakraborty-cn-27ws.hndarray` and
+  `chakraborty-anions-27ws.hndarray`. No process had been created. Loaded
+  `process/process_update_data_27ws_corrections_20261221b.tsv`, which names the inputs by those keys; the first
+  process file was not used. The bricks were uploaded once.
+- Read back from the hub's data_store: C/N has the same samples and the same multiset of values as the old brick,
+  EU05-D69 now 56.96 / 1.47 / 55.5 / 0.77 / -0.21; the anions brick differs from the old one in EU05-D18 and
+  FW106-D18 only.
