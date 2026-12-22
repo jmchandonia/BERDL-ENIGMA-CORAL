@@ -4223,3 +4223,11 @@ units kept as reported (no conversion). Groundwater dates: CORAL has the cores o
 2017-03-27 (EB-106) and the Core Pilot water sampling nine days after each (GW-271 2017-03-29; FW-106 and
 FW-115-24 2017-04-05); one more GW-271 sample exists from 2017-03-20. The sheets give no date for their groundwater
 rows, and CORAL has no chemistry for these samples to cross-check, so the attachment stays an inference.
+
+## 2026-12-22 core pilot total metals and pore-water chemistry loaded into CORAL
+
+User approved after review (lactate kept as a record; GW-271 row on the 2017-03-29 sample; one metals brick).
+Staged and ran `coral_import/corepilot_metals_porewater_20261222` with `run_import.py` (recorded): Brick0002493
+`adams_total_metals_corepilot`, Brick0002494 `hazen_porewater_ions_corepilot`, Brick0002495
+`hazen_porewater_organic_acids_corepilot`; Assay Geochemistry Process0225004-0225006 (56, 59, 59 input samples).
+Lakehouse sync started. Inventory priority items A1 and A2 done.

@@ -16,3 +16,11 @@
 - values + below-limit per molecule: lactate 0+0<; acetate 18+6<; propionate 3+0<; formate 26+3<
 - detection limits stored: 9; recovered volume: 54 values; as text: ["EB106-05-04: 'No samples'", "EB271-02-01: '<25'"]
 
+
+## Loaded 2026-12-22
+
+- `adams_total_metals_corepilot` = Brick0002493 (Process0225004, 56 samples);
+  `hazen_porewater_ions_corepilot` = Brick0002494 (Process0225005, 59 samples);
+  `hazen_porewater_organic_acids_corepilot` = Brick0002495 (Process0225006, 59 samples).
+- Decisions at review: lactate kept although empty, as a record that it was measured for; the EB271 groundwater row
+  stays on GW271-03-29-17; total metals is one brick for both cores.

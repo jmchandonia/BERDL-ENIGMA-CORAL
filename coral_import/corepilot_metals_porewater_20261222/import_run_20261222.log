@@ -1,0 +1,23 @@
+
+=== [0] from coral.dataprovider import DataProvider
+from coral import toolx
+--- [0] done in 0 s
+
+=== [1] toolx.upload_brick('adams_total_metals_corepilot.json')
+Doing Brick: /home/coral/prod/data_import/data/adams_total_metals_corepilot.json
+--- [1] done in 0 s
+
+=== [2] toolx.upload_brick('hazen_porewater_ions_corepilot.json')
+Doing Brick: /home/coral/prod/data_import/data/hazen_porewater_ions_corepilot.json
+--- [2] done in 0 s
+
+=== [3] toolx.upload_brick('hazen_porewater_organic_acids_corepilot.json')
+Doing Brick: /home/coral/prod/data_import/data/hazen_porewater_organic_acids_corepilot.json
+--- [3] done in 0 s
+
+=== [4] toolx.upload_process('Assay Geochemistry', 'process_assay_geochemistry_corepilot_metals_porewater_20261222.tsv')
+Can not create a collection for type Process
+Doing Assay Geochemistry: /home/coral/prod/data_import/data/process_assay_geochemistry_corepilot_metals_porewater_20261222.tsv
+--- [4] done in 1 s
+[appended 5 cells to upload_new_data_claude.ipynb; it now has 594 cells]
+[session deleted]
