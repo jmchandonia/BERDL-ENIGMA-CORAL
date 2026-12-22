@@ -1,0 +1,2 @@
+process	person	campaign	protocol	date_start	date_end	input_objects	output_objects
+Assay Environment <PROCESS:0000004>	Hazen Lab <ENIGMA:0000066>	Field Sampling <ENIGMA:0000095>	null	2019-05-01	2019-12-30	Location: WS1	Generic: hazen_hobo_WS1_daily_20190501_20191230.hndarray

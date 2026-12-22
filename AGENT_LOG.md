@@ -4231,3 +4231,34 @@ Staged and ran `coral_import/corepilot_metals_porewater_20261222` with `run_impo
 `adams_total_metals_corepilot`, Brick0002494 `hazen_porewater_ions_corepilot`, Brick0002495
 `hazen_porewater_organic_acids_corepilot`; Assay Geochemistry Process0225004-0225006 (56, 59, 59 input samples).
 Lakehouse sync started. Inventory priority items A1 and A2 done.
+
+## 2026-12-22 sync after the core pilot load; 27 Well Survey field log read and package built (not loaded)
+
+- `sync-20261222-144533` passed: added `ddt_brick0002493`-`0002495`, nothing dropped, foreign keys 58 passed / 0
+  failed; schema references committed (b01046d).
+- Inventory items A4 and A5. Read every sheet of `27Well_2019_Field_Log.xlsx` (`Weather Data`, `Bug Traps`,
+  `Master`, `Sort List`). Master is 2,240 rows (32 wells x 70 days) x 162 columns, all rows existing CORAL Samples.
+  Its eight sonde columns equal `hazen_troll_27ws` (Brick0000082) exactly (13,787 of 13,787). Not in CORAL:
+  DO percent saturation (1,890), depth to water (2,237), time measured, instrument, AODC (211 counts + 21 TNTC),
+  filter volumes. The 2021 copies of the sheet hold the same AODC and depth values rounded.
+- Weather. CORAL already has the raw 10-minute record of the Area 2 station (WS1) to 2019-06-22 and from
+  2022-05-09, and WS2 to 2019-07-23. The sheet's daily statistics reproduce exactly from the raw LI-COR export
+  (`/scratch/jmc/field_automated_measurements/licor/area2_2019...csv`) for solar radiation, RH, soil water content
+  and pressure on all 241 complete days when a day is taken as the UTC day. The export has no wind speed, gust
+  speed or air temperature for logger 20576271 from 2019-04-23 to 2021-12-31, so the sheet's daily statistics are
+  the only record of those after 2019-06-22. The sheet's rain column is not the station gauge (18.12 in against
+  3.60 in over the survey); the Master sheet labels it Y-12 Data Tower.
+- Found while reading, not acted on: (1) the WS1 raw export 2019-06-22 to 2022-05-05 (about 225,000 readings of
+  solar radiation, RH, dew point, soil water content, pressure, rain) is in neither CORAL nor
+  `enigma.continuous_monitoring` (its `hazen_hobo_ws1` table starts 2022-05-09); cause in the feed not determined.
+  (2) In `hazen_hobo_WS1_20180730_20190622_v2` and `hazen_hobo_WS2_20180730_20190622_v2` the wind and gust speeds
+  from 2019-04-23 on step by 0.5, the sensor's m/s resolution, where earlier readings step by 1.12 mph: those
+  8,597 and 8,591 readings are m/s stored as mph (the source workbook's header says mph for the whole file).
+  (3) Five wells of the survey (DP06, DP15D, FW021, FW112, FW215; 350 rows) were not sampled ("DID NOT SAMPLE.
+  Data only from Level TROLL 400 monitoring") but have Sample records. (4) CORAL's sample depth differs from the
+  sheet's TROLL deployment depth for nine wells.
+- Built `coral_import/27ws_field_log_20261222` with `tools/build_27ws_field_log_coral_import.py`:
+  `hazen_troll_27ws_v2` [2,240; 11 variables; replaces Brick0000082, registered as `hazen_troll_27ws.hndarray`],
+  `hazen_aodc_27ws` [232], `hazen_hobo_WS1_daily_20190501_20191230` [244 days; max/min/mean wind, gust,
+  temperature and Y-12 rain]; Update Data, Assay Cell Counts and Assay Environment process files. All pass
+  CheckGeneric. Waiting for review.

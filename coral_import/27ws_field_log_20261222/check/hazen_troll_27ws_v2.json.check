@@ -1,0 +1,33 @@
+property: data variables type <ME:0000293> = Environmental Measurement <DA:0000004>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Hazen Lab <ENIGMA:0000066>
+property: ENIGMA Campaign <ENIGMA:0000002> = 27 Well Survey <ENIGMA:0000101>
+property: instrument <ME:0000012> = In-Situ Aqua TROLL 600, Aqua TROLL 500 and Level TROLL 400; the instrument of each row is on the sample dimension
+property: comment <ME:0000011> = Replaces hazen_troll_27ws.hndarray (Brick0000082). The eight variables of that brick are unchanged (all 13,787 values equal the Master sheet). Added from the same sheet: dissolved oxygen as percent saturation, depth to water, the casing stick-up, the datetime of the reading and the instrument
+property: comment <ME:0000011> = One row per well and survey day (32 wells x 70 days, 2019-07-29 to 2019-12-04). Dissolved oxygen is dioxygen in mg/L and percent saturation; nitrate is the sheet's 'Nitrate (NO3 - N) (mg/L)' column, recorded for the 210 samples that were also filtered for DNA
+property: comment <ME:0000011> = Depth is the depth to water below ground surface in feet, as the sheet gives it (its 'Depth to Water (ft BGS)' = depth below top of casing minus the stick-up). Elevation of the casing top above ground is the stick-up the sheet used for that subtraction, which the sheet labels temporary and which differs from the surveyed stick-up of the well construction record for some wells. For 33 rows (FW106, GW-835) the sheet's two depths differ by 0.005 ft although the stick-up is 0
+property: comment <ME:0000011> = Datetime is the sheet's 'Time Measured', stamped US Eastern with the offset of that date. Readings dated the day before the sample date: DP06-D01 (2019-07-28 14:10); DP15D-D01 (2019-07-28 14:10); FW215-D01 (2019-07-28 14:10); GW-835-D37 (2019-10-02 19:58)
+property: comment <ME:0000011> = Wells DP06, DP15D, FW021, FW112, FW215 were not sampled ('DID NOT SAMPLE. Data only from Level TROLL 400 monitoring'): their rows hold only the water temperature and depth to water of the Level TROLL 400 logger left in the well, which is also in the hazen_leveltroll400 bricks of those wells
+property: comment <ME:0000011> = Source: ENIGMA team Google Drive, 2019_Summer/Fall_27-Well Survey/Hazen - Field Log and TROLL data/27Well_2019_Field_Log.xlsx (last updated 2025-12-01), sheet Master. The sheet's daily weather columns repeat its Weather Data sheet for the sample date and are not stored here
+property: comment <ME:0000011> = Notes column of the sheet: FW106-D49: Depth to Water taken at 08:58. Geochemical measurements taken at 15:08.; GW-835-D37: TROLL batteries died. This is the last time point on that log. TROLL Data and DTW from time specified.
+dim: environmental sample <ME:0000100>
+dim_var: environmental sample ID <ME:0000102>
+dim_var: datetime <ME:0000180>
+dim_var: instrument <ME:0000012>
+dim_size: 2240
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = dioxygen <CHEBI:15379>; physiochemical state <ME:0000037> = dissolved (milligram per liter <UO:0000273>)
+composite_microtype: concentration, molecule from list=dioxygen, physiochemical state=dissolved, milligram per liter
+data_var: saturation <ME:0000304>; molecule from list <ME:0000381> = dioxygen <CHEBI:15379>; physiochemical state <ME:0000037> = dissolved (percent <UO:0000187>)
+composite_microtype: saturation, molecule from list=dioxygen, physiochemical state=dissolved, percent
+data_var: redox potential <ME:0000125> (millivolt <UO:0000247>)
+data_var: conductivity <ME:0000124> (microsiemen per centimeter <ME:0000295>)
+data_var: specific conductivity <ME:0000301> (microsiemen per centimeter <ME:0000295>)
+data_var: pH <ME:0000121> (pH <UO:0000196>)
+data_var: temperature <ME:0000123> (degree Celsius <UO:0000027>)
+data_var: salinity <ME:0000302> (practical salinity unit <ME:0000309>)
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = nitrate <CHEBI:17632> (milligram per liter <UO:0000273>)
+composite_microtype: concentration, molecule from list=nitrate, milligram per liter
+data_var: depth <ME:0000219>; top <ME:0000311> = ground surface; bottom <ME:0000312> = water surface (foot <ME:0000310>)
+composite_microtype: depth, top=ground surface, bottom=water surface, foot
+data_var: elevation <ME:0000220>; instrument <ME:0000012> = casing; top <ME:0000311> = casing top; bottom <ME:0000312> = ground surface (foot <ME:0000310>)
+composite_microtype: elevation, instrument=casing, top=casing top, bottom=ground surface, foot
+Generic is OK!
