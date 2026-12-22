@@ -4151,3 +4151,14 @@ ddt_brick0002090; five system tables reloaded; foreign keys 53 passed, 0 failed;
   A unit-aware pass is needed for those.
 - Organic acids: 736 hits, all chance (the 17 in small sheets are growth-curve plates and a format-test file).
   No source on Drive in any copy.
+
+## 2026-12-22 spring 2019 organic acids: source found (pointed out by the user)
+
+The user sent the Drive link of `Spring2019_FieldSampling_DataCompilation.xlsx` (owner Katherine Davis; our copies:
+`Integrated Sampling - Spring 2019/Fields Lab/` in "Shared with me"). I had identified this workbook as the source
+of the spring anions and iron and said it held no organic acids. Wrong: its `Measurement` sheet has lactate,
+acetate, propionate, formate, butyrate, pyruvate, succinate, oxalate and citrate in uM under the HAZEN block.
+All 20 organic-acid numbers match the SI sheet after conversion: acetate x 0.05904 (acetate ion), formate x 0.04603
+(formic acid), oxalate x 0.09003 (oxalic acid), succinate x 0.11809 (succinic acid). My searches missed it because
+the first compared mg/L only and the second used anion + 1.008 for the acid, which is wrong for the two diacids
+and off in the fifth digit for formate. So the organic acids are not in CORAL but do have a source on Drive.
