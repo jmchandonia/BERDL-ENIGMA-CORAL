@@ -30,7 +30,7 @@ Total Tables: 858
 | withdrawn_date | string | Yes | {"description": "Date when this dataset was withdrawn, or null if the dataset is currently valid"} |
 | superceded_by_ddt_ndarray_id | string | Yes | {"description": "Dataset that supercedes this one, if the dataset was withdrawn and replaced, or null if the dataset is currently valid", "type": "foreign_key", "references": "ddt_ndarray.ddt_ndarray_id"} |
 
-**Total Rows:** 2255
+**Total Rows:** 2258
 
 ### Sample Data (5 rows)
 
@@ -1512,63 +1512,6 @@ Total Tables: 858
 | EB106-02-03 | 1 | None | 10.0 | 10.0 | 1 |
 | EB106-02-03 | 1 | 2mM Lactate | 5.0 | 10.0 | 1 |
 | EB106-02-03 | 1 | 2mM Lactate | 10.0 | 10.0 | 1 |
-
----
-
-## Table: ddt_brick0000074
-
-**Table Description:** chakraborty_anions_27ws.hndarray - Chakraborty Lab anions data from 27 Well Survey
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
-| molecule_from_list_sys_oterm_id | string | Yes | {"description": "molecule from list, ontology term CURIE", "type": "foreign_key", "references": "sys_oterm.sys_oterm_id"} |
-| molecule_from_list_sys_oterm_name | string | Yes | {"description": "molecule from list"} |
-| concentration_parts_per_million | double | Yes | {"description": "concentration", "unit": "parts per million"} |
-| below_relative_detection_limit | boolean | Yes | {"description": "below, Relative=detection limit"} |
-
-**Total Rows:** 2625
-
-### Sample Data (5 rows)
-
-| sdt_sample_name | molecule_from_list_sys_oterm_id | molecule_from_list_sys_oterm_name | concentration_parts_per_million | below_relative_detection_limit |
-|---|---|---|---|---|
-| EU05-D01 | CHEBI:17996 | chloride | 2.11 | 0 |
-| EU05-D01 | CHEBI:17632 | nitrate | 3.42 | 0 |
-| EU05-D01 | CHEBI:16301 | nitrite | 0.0 | 1 |
-| EU05-D01 | CHEBI:16189 | sulfate | 61.24 | 0 |
-| EU05-D01 | CHEBI:26020 | phosphate | 0.0 | 1 |
-
----
-
-## Table: ddt_brick0000075
-
-**Table Description:** chakraborty_c_n_27ws.hndarray - Chakraborty Lab C/N measurements for 27 Well Survey
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
-| concentration_molecule_from_list_elemental_carbon_parts_per_million | double | Yes | {"description": "concentration, Molecule from list=elemental carbon", "unit": "parts per million"} |
-| concentration_molecule_from_list_elemental_carbon_physiochemical_state_dissolved_organic_1_parts_per_million | double | Yes | {"description": "concentration, Molecule from list=elemental carbon, State=dissolved, Organic=1", "unit": "parts per million"} |
-| concentration_molecule_from_list_elemental_carbon_physiochemical_state_dissolved_organic_0_parts_per_million | double | Yes | {"description": "concentration, Molecule from list=elemental carbon, State=dissolved, Organic=0", "unit": "parts per million"} |
-| concentration_molecule_from_list_nitrogen_atom_parts_per_million | double | Yes | {"description": "concentration, Molecule from list=nitrogen atom", "unit": "parts per million"} |
-| concentration_molecule_from_list_nitrogen_atom_physiochemical_state_dissolved_organic_1_parts_per_million | double | Yes | {"description": "concentration, Molecule from list=nitrogen atom, State=dissolved, Organic=1", "unit": "parts per million"} |
-
-**Total Rows:** 399
-
-### Sample Data (5 rows)
-
-| sdt_sample_name | concentration_molecule_from_list_elemental_carbon_parts_per_million | concentration_molecule_from_list_elemental_carbon_physiochemical_state_dissolved_organic_1_parts_per_million | concentration_molecule_from_list_elemental_carbon_physiochemical_state_dissolved_organic_0_parts_per_million | concentration_molecule_from_list_nitrogen_atom_parts_per_million | concentration_molecule_from_list_nitrogen_atom_physiochemical_state_dissolved_organic_1_parts_per_million |
-|---|---|---|---|---|---|
-| EU05-D69 | 56.96 | -0.21 | 0.77 | 55.5 | 1.47 |
-| FW106-D10 | 26.2 | 26.62 | 406.98 | 2.88 | 23.33 |
-| EU05-D22 | 67.59 | 0.09 | 1.31 | 65.14 | 2.45 |
-| FW106-D14 | 24.06 | 27.93 | 399.53 | 1.21 | 22.84 |
-| GW-835-D52 | 62.38 | 0.69 | 6.92 | 60.89 | 1.49 |
 
 ---
 
@@ -16197,32 +16140,6 @@ Total Tables: 858
 
 ---
 
-## Table: ddt_brick0002152
-
-**Table Description:** isolate_availability_261030.hndarray - Availability of ENIGMA isolate strains, as of 2026-10-30
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| sdt_strain_name | string | Yes | {"description": "strain ID", "type": "foreign_key", "references": "sdt_strain.sdt_strain_name"} |
-| availability | boolean | Yes | {"description": "availability"} |
-| comment_context_availability | string | Yes | {"description": "comment, context=availability"} |
-
-**Total Rows:** 3196
-
-### Sample Data (5 rows)
-
-| sdt_strain_name | availability | comment_context_availability |
-|---|---|---|
-| FW305-130 | 1 | NULL |
-| FW305-BF6 | 1 | NULL |
-| FW104-L1 | 1 | NULL |
-| FW507-19G05 | 1 | NULL |
-| FW507-4D12 | 1 | NULL |
-
----
-
 ## Table: ddt_brick0002153
 
 **Table Description:** isolate_obsolete_ids_261030.ndarray - Obsolete IDs for ENIGMA isolate strains, as of 2026-10-30
@@ -29062,6 +28979,89 @@ Total Tables: 858
 
 ---
 
+## Table: ddt_brick0002488
+
+**Table Description:** isolate_availability_261218.hndarray - Availability of ENIGMA isolate strains, as of 2026-12-18
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| sdt_strain_name | string | Yes | {"description": "strain ID", "type": "foreign_key", "references": "sdt_strain.sdt_strain_name"} |
+| availability | boolean | Yes | {"description": "availability"} |
+| comment_context_availability | string | Yes | {"description": "comment, context=availability"} |
+
+**Total Rows:** 3196
+
+### Sample Data (5 rows)
+
+| sdt_strain_name | availability | comment_context_availability |
+|---|---|---|
+| FW305-130 | 1 | NULL |
+| FW305-BF6 | 1 | NULL |
+| FW104-L1 | 1 | NULL |
+| FW507-19G05 | 1 | NULL |
+| FW507-4D12 | 1 | NULL |
+
+---
+
+## Table: ddt_brick0002489
+
+**Table Description:** chakraborty_c_n_27ws_v2.hndarray - Chakraborty Lab C/N measurements for 27 Well Survey
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
+| concentration_molecule_from_list_elemental_carbon_parts_per_million | double | Yes | {"description": "concentration, molecule from list=elemental carbon", "unit": "parts per million"} |
+| concentration_molecule_from_list_elemental_carbon_physiochemical_state_dissolved_organic_1_parts_per_million | double | Yes | {"description": "concentration, molecule from list=elemental carbon, physiochemical state=dissolved, organic=1", "unit": "parts per million"} |
+| concentration_molecule_from_list_elemental_carbon_physiochemical_state_dissolved_organic_0_parts_per_million | double | Yes | {"description": "concentration, molecule from list=elemental carbon, physiochemical state=dissolved, organic=0", "unit": "parts per million"} |
+| concentration_molecule_from_list_nitrogen_atom_parts_per_million | double | Yes | {"description": "concentration, molecule from list=nitrogen atom", "unit": "parts per million"} |
+| concentration_molecule_from_list_nitrogen_atom_physiochemical_state_dissolved_organic_1_parts_per_million | double | Yes | {"description": "concentration, molecule from list=nitrogen atom, physiochemical state=dissolved, organic=1", "unit": "parts per million"} |
+
+**Total Rows:** 399
+
+### Sample Data (5 rows)
+
+| sdt_sample_name | concentration_molecule_from_list_elemental_carbon_parts_per_million | concentration_molecule_from_list_elemental_carbon_physiochemical_state_dissolved_organic_1_parts_per_million | concentration_molecule_from_list_elemental_carbon_physiochemical_state_dissolved_organic_0_parts_per_million | concentration_molecule_from_list_nitrogen_atom_parts_per_million | concentration_molecule_from_list_nitrogen_atom_physiochemical_state_dissolved_organic_1_parts_per_million |
+|---|---|---|---|---|---|
+| EU05-D69 | 56.96 | 1.47 | 55.5 | 0.77 | -0.21 |
+| FW106-D10 | 26.2 | 23.33 | 2.88 | 406.98 | 26.62 |
+| EU05-D22 | 67.59 | 2.45 | 65.14 | 1.31 | 0.09 |
+| FW106-D14 | 24.06 | 22.84 | 1.21 | 399.53 | 27.93 |
+| GW-835-D52 | 62.38 | 1.49 | 60.89 | 6.92 | 0.69 |
+
+---
+
+## Table: ddt_brick0002490
+
+**Table Description:** chakraborty_anions_27ws_v2.hndarray - Chakraborty Lab anions data from 27 Well Survey
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
+| molecule_from_list_sys_oterm_id | string | Yes | {"description": "molecule from list, ontology term CURIE", "type": "foreign_key", "references": "sys_oterm.sys_oterm_id"} |
+| molecule_from_list_sys_oterm_name | string | Yes | {"description": "molecule from list"} |
+| concentration_parts_per_million | double | Yes | {"description": "concentration", "unit": "parts per million"} |
+| below_relative_detection_limit | boolean | Yes | {"description": "below, relative=detection limit"} |
+
+**Total Rows:** 2625
+
+### Sample Data (5 rows)
+
+| sdt_sample_name | molecule_from_list_sys_oterm_id | molecule_from_list_sys_oterm_name | concentration_parts_per_million | below_relative_detection_limit |
+|---|---|---|---|---|
+| EU05-D01 | CHEBI:17996 | chloride | 2.11 | 0 |
+| EU05-D01 | CHEBI:17632 | nitrate | 3.42 | 0 |
+| EU05-D01 | CHEBI:16301 | nitrite | 0.0 | 1 |
+| EU05-D01 | CHEBI:16189 | sulfate | 61.24 | 0 |
+| EU05-D01 | CHEBI:26020 | phosphate | 0.0 | 1 |
+
+---
+
 ## Table: sdt_assembly
 
 **Table Description:** A genome assembly, including only the contigs and not annotated genes
@@ -29605,7 +29605,7 @@ Total Tables: 858
 | input_objects | array<string> | Yes | {"description": "List of references to data that were input to this process"} |
 | output_objects | array<string> | Yes | {"description": "List of references to data that were produced by this process"} |
 
-**Total Rows:** 103114
+**Total Rows:** 103117
 
 ### Sample Data (5 rows)
 
@@ -29647,7 +29647,7 @@ Total Tables: 858
 | sdt_taxon_id | string | Yes | {"description": "Linked process object from sdt_taxon", "type": "foreign_key", "references": "sdt_taxon.sdt_taxon_id"} |
 | sdt_tnseq_library_id | string | Yes | {"description": "Linked process object from sdt_tnseq_library", "type": "foreign_key", "references": "sdt_tnseq_library.sdt_tnseq_library_id"} |
 
-**Total Rows:** 130709
+**Total Rows:** 130712
 
 ### Sample Data (5 rows)
 
@@ -29689,7 +29689,7 @@ Total Tables: 858
 | sdt_taxon_id | string | Yes | {"description": "Linked process object from sdt_taxon", "type": "foreign_key", "references": "sdt_taxon.sdt_taxon_id"} |
 | sdt_tnseq_library_id | string | Yes | {"description": "Linked process object from sdt_tnseq_library", "type": "foreign_key", "references": "sdt_tnseq_library.sdt_tnseq_library_id"} |
 
-**Total Rows:** 115196
+**Total Rows:** 115199
 
 ### Sample Data (5 rows)
 

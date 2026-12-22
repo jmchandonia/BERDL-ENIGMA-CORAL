@@ -4081,3 +4081,13 @@ before writing an Update Data process.
   Tower), so the SI sheet's July-December 2019 rainfall has no counterpart there.
 - Note on spring 2019 conductivity: the source header says mS/cm with values 24 to 672; the brick (October) treats
   them as uS/cm as the only plausible reading; the SI sheet converts by the header, giving 0.02 to 0.67 S/cm.
+
+## 2026-12-21 Lakehouse sync sync-20261221-163827 passed
+
+First attempt stopped at the load stage before any write: the SSH SOCKS tunnel on port 1337 was down (1338 was up).
+Restarted it with key authentication (`ssh -f -N -o BatchMode=yes -D 1337 ac.<user>@login1.berkeley.kbase.us`) and
+resumed. Result: passed 2026-12-22 00:58 UTC; tables ddt_brick0002488 (isolate availability 261218, from the other
+session's isolate update), ddt_brick0002489 (C/N v2), ddt_brick0002490 (anions v2) loaded; ddt_brick0000074,
+0000075, 0002152 dropped; five system tables reloaded; foreign keys 55 passed, 0 failed; schema references
+republished. Organic-acid search moved to dipa (uv venv in /tmp/jmc_gc), still running; the first search over the
+spring folders found only chance matches.
