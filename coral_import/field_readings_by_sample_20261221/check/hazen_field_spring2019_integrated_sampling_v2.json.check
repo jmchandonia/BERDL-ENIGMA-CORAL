@@ -5,10 +5,10 @@ property: method <ME:0000007> = Field readings of the pumped groundwater in a fl
 property: comment <ME:0000011> = Variables: dissolved oxygen (dioxygen, mg/L), redox potential (ORP, mV), conductivity, temperature and pH. Conductivity is uS/cm: the spreadsheet header says mS/cm, but the values (24 to 672) are plausible only in uS/cm and the field sheet template records uS/cm
 property: comment <ME:0000011> = No readings (NA in the spreadsheet) for 2019-05-01 FW100-20, FW101-20, FW102-20; 2019-05-13 GW821E, GW822E, GW823D; 2019-05-14 MLSB5, MLSD5, MLSF5; 2019-05-15 FW100-20, FW101-20, FW102-20. The spreadsheet notes for round 5: technical issues in the field, no geochemical data; purged 3 L before sampling based on previous stabilization data
 property: comment <ME:0000011> = Source: ENIGMA team Google Drive 2019_Spring_Integrated Sampling/Hazen Lab/Field Sheets/2019 Spring Master Spreadsheet-Metadata.xlsx, sheet Sheet1 (DO, ORP, Cond, Temp and pH columns)
-property: comment <ME:0000011> = One row per sample: every sample collected on a well visit carries that visit's field readings, so rows of the same well and date repeat the same values. Time is the earliest collection time recorded for the visit. Replaces hazen_field_spring2019_integrated_sampling.hndarray (Brick0002089), which was keyed by the well Location and date; no value changed
+property: comment <ME:0000011> = One row per sample: every sample collected on a well visit carries that visit's field readings, so rows of the same well and date repeat the same values. The datetime is that of the visit (its earliest recorded collection time, US Eastern), not of the individual sample. Replaces hazen_field_spring2019_integrated_sampling.hndarray (Brick0002089), which was keyed by the well Location and date; no value changed
 dim: environmental sample <ME:0000100>
 dim_var: environmental sample ID <ME:0000102>
-dim_var: time <ME:0000010>
+dim_var: datetime <ME:0000180>
 dim_size: 560
 data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = dioxygen <CHEBI:15379>; physiochemical state <ME:0000037> = dissolved (milligram per liter <UO:0000273>)
 composite_microtype: concentration, molecule from list=dioxygen, physiochemical state=dissolved, milligram per liter

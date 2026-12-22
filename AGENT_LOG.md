@@ -4113,3 +4113,11 @@ User: check all sheets of each workbook; download the files over the cap with rc
   CORAL. Full run queued behind the downloads (`/tmp/jmc_gc/audit3.tsv`).
 - Also running on dipa: source search for every SI-sheet column (598 source x column pairs) and the organic-acid search.
 - Memory: `check-every-sheet`.
+
+## 2026-12-21 field-reading bricks: review changes
+
+User reviewed the two re-keyed bricks: time must be a timestamp; keep the filter fractions. Rebuilt
+`coral_import/field_readings_by_sample_20261221`: the spring brick's `time` dimension variable and the IWC brick's
+`time` data variable are now `datetime` (ME:0000180), ISO 8601 with the US Eastern offset, built from the Sample's
+date and the recorded clock time (e.g. 2019-03-18T10:04:00.000-04:00); descriptions corrected ("for each sample";
+"pump rate" removed from the IWC description, which has no such variable). Both pass CheckGeneric. Not loaded.

@@ -29,6 +29,23 @@ TODAY = "2026-12-21"
 norm = lambda x: re.sub(r"[^A-Z0-9]", "", x.upper())
 
 
+def stamp(date, clock):
+    """ISO 8601 timestamp with the US Eastern offset for that date (all dates here are in daylight time)."""
+    import datetime as dt, zoneinfo
+    h, m = clock.split(":")[:2]
+    d = dt.datetime.fromisoformat(date).replace(hour=int(h), minute=int(m), tzinfo=zoneinfo.ZoneInfo("America/New_York"))
+    off = d.strftime("%z")
+    return d.strftime("%Y-%m-%dT%H:%M:%S.000") + off[:3] + ":" + off[3:]
+
+
+def datetime_typed(values, context=None):
+    out = {"value_type": {"term_name": ab.NAMES["ME:0000180"], "oterm_ref": "ME:0000180", "oterm_name": ab.NAMES["ME:0000180"]},
+           "values": {"scalar_type": "string", "string_values": values}}
+    if context is not None:
+        out["value_context"] = context
+    return out
+
+
 def rekey(stored, groups, keep, note, report):
     """groups: for each row of the first dimension, the list of Sample names; keep: names of first-dimension variables to keep."""
     obj, _ = cf.convert(stored, {}, set())
@@ -93,8 +110,15 @@ def main():
     groups = [sorted(by_loc_date[(norm(l), d)]) for l, d in zip(locs, dates)]
     obj = rekey(st, groups, ["time"],
                 "One row per sample: every sample collected on a well visit carries that visit's field readings, so rows of the same "
-                "well and date repeat the same values. Time is the earliest collection time recorded for the visit. Replaces "
+                "well and date repeat the same values. The datetime is that of the visit (its earliest recorded collection time, US Eastern), "
+                "not of the individual sample. Replaces "
                 f"{st['name']} (Brick0002089), which was keyed by the well Location and date; no value changed", report)
+    by_name = {s["sdt_sample_name"]: s for s in samples}
+    d0 = obj["dim_context"][0]
+    names0 = d0["typed_values"][0]["values"]["object_refs"]
+    clock = next(x for x in d0["typed_values"] if x["value_type"]["term_name"] == "time")["values"]["string_values"]
+    d0["typed_values"] = [d0["typed_values"][0], datetime_typed([stamp(by_name[n]["date"], c) for n, c in zip(names0, clock)])]
+    obj["description"] = "Hazen Lab field readings (dissolved oxygen, ORP, conductivity, temperature, pH) for each sample of the Spring 2019 Integrated Sampling"
     ab.write_brick(obj)
     rows.append(("Brick0002089", st["name"], obj["name"], "Spring 2019 Integrated Sampling"))
 
@@ -112,6 +136,16 @@ def main():
                 "One row per sample: every sample collected on a port visit carries that visit's field readings (pump start and pump end), "
                 "so the samples of one port and date repeat the same values. The port, its depth and the date are on the Sample record. "
                 f"Replaces {st['name']} (Brick0002090), which was keyed by the well Location, port and date; no value changed", report)
+    names0 = obj["dim_context"][0]["typed_values"][0]["values"]["object_refs"]
+    for i, v in enumerate(obj["typed_values"]):
+        if v["value_type"]["term_name"] == "time":
+            cl = v["values"]["string_values"]                       # row-major: sample x (pump start, pump end)
+            obj["typed_values"][i] = datetime_typed([None if c is None else stamp(by_name[names0[k // 2]]["date"], c) for k, c in enumerate(cl)], v.get("value_context"))
+    obj["description"] = obj["description"].replace(", pump rate)", ")").replace("depth to water)", "depth to water, time of reading)") if "pump rate" in obj["description"] else obj["description"]
+    obj["array_context"] = [c for c in obj["array_context"]]
+    for c in obj["array_context"]:
+        if c["value_type"]["term_name"] == "comment" and "time is the local clock time of each reading (24 h)" in c["value"]["string_value"]:
+            c["value"]["string_value"] = c["value"]["string_value"].replace("time is the local clock time of each reading (24 h)", "datetime is the time of each reading (US Eastern, with offset)")
     ab.write_brick(obj)
     rows.append(("Brick0002090", st["name"], obj["name"], None))
 
