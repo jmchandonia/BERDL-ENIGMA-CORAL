@@ -1,0 +1,19 @@
+property: data variables type <ME:0000293> = Environmental Measurement <DA:0000004>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Hazen Lab <ENIGMA:0000066>
+property: ENIGMA Campaign <ENIGMA:0000002> = Spring 2019 Integrated Sampling <ENIGMA:0000100>
+property: method <ME:0000007> = Field readings of the pumped groundwater in a flow cell after the readings stabilized, recorded once per well visit in the 2019 Spring Master Spreadsheet
+property: comment <ME:0000011> = Variables: dissolved oxygen (dioxygen, mg/L), redox potential (ORP, mV), conductivity, temperature and pH. Conductivity is uS/cm: the spreadsheet header says mS/cm, but the values (24 to 672) are plausible only in uS/cm and the field sheet template records uS/cm
+property: comment <ME:0000011> = No readings (NA in the spreadsheet) for 2019-05-01 FW100-20, FW101-20, FW102-20; 2019-05-13 GW821E, GW822E, GW823D; 2019-05-14 MLSB5, MLSD5, MLSF5; 2019-05-15 FW100-20, FW101-20, FW102-20. The spreadsheet notes for round 5: technical issues in the field, no geochemical data; purged 3 L before sampling based on previous stabilization data
+property: comment <ME:0000011> = Source: ENIGMA team Google Drive 2019_Spring_Integrated Sampling/Hazen Lab/Field Sheets/2019 Spring Master Spreadsheet-Metadata.xlsx, sheet Sheet1 (DO, ORP, Cond, Temp and pH columns)
+property: comment <ME:0000011> = One row per sample: every sample collected on a well visit carries that visit's field readings, so rows of the same well and date repeat the same values. Time is the earliest collection time recorded for the visit. Replaces hazen_field_spring2019_integrated_sampling.hndarray (Brick0002089), which was keyed by the well Location and date; no value changed
+dim: environmental sample <ME:0000100>
+dim_var: environmental sample ID <ME:0000102>
+dim_var: time <ME:0000010>
+dim_size: 560
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = dioxygen <CHEBI:15379>; physiochemical state <ME:0000037> = dissolved (milligram per liter <UO:0000273>)
+composite_microtype: concentration, molecule from list=dioxygen, physiochemical state=dissolved, milligram per liter
+data_var: redox potential <ME:0000125> (millivolt <UO:0000247>)
+data_var: conductivity <ME:0000124> (microsiemen per centimeter <ME:0000295>)
+data_var: temperature <ME:0000123> (degree Celsius <UO:0000027>)
+data_var: pH <ME:0000121> (pH <UO:0000196>)
+Generic is OK!

@@ -4063,3 +4063,21 @@ before writing an Update Data process.
   exports (total; acid+reducing "bioavailable" only; bioavailable with total as fallback).
 - Still without a source: spring 2019 organic acids (acetate, formate, oxalate, succinate), Y-12 rainfall.
 - User decision: CPT depths use the subcore top consistently; held until Putt answers on CPT56C.
+
+## 2026-12-21 field-reading bricks re-keyed to samples (built, not loaded); sync started; Y-12 checked
+
+- User: bricks are keyed by well and date only when no samples were taken; fix Brick0002089 and others like it.
+  Of the 11 current Location-keyed bricks, two refer to sampling visits: Brick0002089 (spring 2019 field readings,
+  33 visits) and Brick0002090 (2023 initial well characterization, 28 port visits x pump start/end). Built
+  `coral_import/field_readings_by_sample_20261221` with `tools/build_field_readings_by_sample_coral_import.py`:
+  `hazen_field_spring2019_integrated_sampling_v2` [560 samples; 14 to 25 per visit, time kept] and
+  `hazen_field_sso_initial_well_characterization_2023_v3` [56 samples x 2]; readings repeated per sample, values
+  unchanged, location/port/depth/date variables dropped (on the Sample record); both pass CheckGeneric; one Update
+  Data process file. The other nine (well construction, CPT probe data, manual water levels, borescope, pump log)
+  left as they are. Memory `coral-brick-modeling-rules` updated.
+- Lakehouse sync sync-20261221-163827: prep found 3 new bricks (2488 isolate availability from another session's
+  isolate update, 2489, 2490), 8 changed tables, 3 obsolete to drop (0000074, 0000075, 0002152); load running.
+- Y-12: `enigmay12.weather.ddt_weather_hourly_temperature_rain` covers 2021-01-01 to 2026-03-31 (West Tower, PSS
+  Tower), so the SI sheet's July-December 2019 rainfall has no counterpart there.
+- Note on spring 2019 conductivity: the source header says mS/cm with values 24 to 672; the brick (October) treats
+  them as uS/cm as the only plausible reading; the SI sheet converts by the header, giving 0.02 to 0.67 S/cm.
