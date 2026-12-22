@@ -4091,3 +4091,25 @@ session's isolate update), ddt_brick0002489 (C/N v2), ddt_brick0002490 (anions v
 0000075, 0002152 dropped; five system tables reloaded; foreign keys 55 passed, 0 failed; schema references
 republished. Organic-acid search moved to dipa (uv venv in /tmp/jmc_gc), still running; the first search over the
 spring folders found only chance matches.
+
+## 2026-12-21 Drive audit widened: every sheet, more formats, no size cap; large files being downloaded
+
+User: check all sheets of each workbook; download the files over the cap with rclone; install readers with uv.
+- Why the weather was missed: my comparison excluded the weather columns up front, the source search only looked
+  for cells the comparison had flagged, and I read one sheet (`Master`) of `27Well_2019_Field_Log.xlsx`. Its
+  `Weather Data` sheet (daily summaries 2019-05-01 to 2019-12-30, "RAIN DAILY TOTAL (in)") is the source of the SI
+  sheet's weather and rainfall (70 of 70 dates); the "Y-12 Data Tower" label is the Hazen lab's. Rain differs from
+  CORAL's WS2 station on shared days (0.82 vs 0.76 in, 1.17 vs 0.62), so it is a different gauge, not our station.
+- Caps were 60 MB (audit, first rclone copy) and 40 MB (source search). 31 mirrored files were over it (gas-sensor
+  CSVs, sequencing label files, metagenome coverage tables); 9 "unreadable" files are text saved as `.xls`. In
+  "Shared with me", 103 tabular files over 60 MB (48.9 GB) were never copied.
+- Started on dipa (`/tmp/jmc_dipa_copy2.sh`): rclone copy of those large tabular files into `shared_with_me_tabular`,
+  and of other table-capable formats (docx, doc, rtf, tab, tabular, dat, ods, xlsb, sql, *.gz of text, parquet,
+  sas7bdat, sqlite, json, rdata, zip, tar.gz, 7z, html; up to 2 GB each) into `shared_with_me_other_formats` and
+  `enigma_team_drive_other_formats`. Not copied: h5 (2.7 TB), npy, MySQL table files, .db, .pkl.
+- `drive_audit/03_audit_all_formats.py` (dipa venv `/tmp/jmc_gc/v` with openpyxl, xlrd, pyxlsb, odfpy, python-docx,
+  pyreadr, pyarrow, pandas, py7zr): every sheet, docx tables, archive members, streamed text with no size cap,
+  text-as-xls fallback. Test on the field log: all four sheets listed, `Weather Data` 1,454 precise numbers, 4 % in
+  CORAL. Full run queued behind the downloads (`/tmp/jmc_gc/audit3.tsv`).
+- Also running on dipa: source search for every SI-sheet column (598 source x column pairs) and the organic-acid search.
+- Memory: `check-every-sheet`.
