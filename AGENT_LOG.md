@@ -4181,3 +4181,17 @@ of 392 values), Stahl N2O absent from the brick, the pilot depth-to-water sheet;
 GOOGLE_DRIVE_DATA_INVENTORY.md with `data_catalog/drive_header_review_20261222_high_medium.tsv` (the full table,
 which includes paths of personal documents, stays outside the repository). User: start with items 1-2; review the
 remaining files later (memory `drive-review-remaining`).
+
+## 2026-12-22 core pilot items 1-2: sources read in full (no package yet)
+
+- Item 1, `2018_ENIGMA_Total_Soil_Final_Charts.xlsm` (Adams lab; last saved 2018-05-15): sheets `EB106 Avg/SD
+  (mg per Kg)` 42 segments, `EB271 Avg/SD` 14 segments, 54 isotope columns (mass, element, gas mode), header rows
+  for Quantitative (Yes/Maybe), Dilution (5x/50x), detection limit (ppb) or R2; Rep_Number 3 (one EB271 segment 2);
+  blank = not detected / below blank; `Core-to-Log Adj.` sheets give recovery-adjusted depths; ~60 per-element
+  chart sheets. Equals the SI table's mg/kg for 336 of 392 checked values (uranium differs).
+- Item 2, `Borehole 106_32717/EB106-upload.xlsx` (J.-W. Moon, 2017-05-25) and `Borehole 271_32017/EB271-HPLC-updated
+  170718.xlsx` (2017-07-18): "Chemical properties of soil moisture": pore water centrifuged from each core segment
+  (Amicon 100K filter), extraction volume (uL), anions mg/L and organic acids uM (Dionex ICS-5000+, AS11-HC),
+  cations mg/L (CS12-A), sulfide (HACH 8131), depth, cell count (already loaded as AODC). EB106: 42 segments plus
+  two groundwater rows; blanks and "BD". EB271: 14 segments plus one groundwater row; non-detects as "<limit".
+  Equal to the SI table's columns (acetate and formate after uM to mg/L); the SI table has 0 where the lab has "<x".
