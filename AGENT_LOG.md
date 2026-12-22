@@ -4047,3 +4047,19 @@ altered; only EU05-D18 and FW106-D18 differ in the anions brick). Builder now ca
 Lakehouse table sync not run yet.
 Lesson: a brick's registered key can differ from its current name; check `SYS_ObjectTypeID.upk_id` for old bricks
 before writing an Update Data process.
+
+## 2026-12-21 Jen's sources for the SI sheet; two of my claims corrected
+
+- The user relayed Jen's pointers. "2019 Spring Master Spreadsheet": the copy with field readings is
+  `2019_Spring_Integrated Sampling/Hazen Lab/Field Sheets/2019 Spring Master Spreadsheet-Metadata.xlsx` (on the team
+  drive; DO, ORP, Cond (mS/cm), Temp, pH for all 33 rows). The plain file and the chain-of-custody copy have none.
+- Correction: those spring 2019 field readings ARE in CORAL, as Brick0002089 `hazen_field_spring2019_integrated_sampling`
+  (33 rows keyed by Location and date, not by Sample). My comparison only read sample-keyed bricks, so I reported
+  them as missing from CORAL. Re-compared by well and date: pH, redox, temperature, DO agree 33/33. Conductivity is
+  1000x too large in the SI sheet for all 33 rows (0.2037 under "S/cm" where the source has 0.2037 mS/cm and CORAL
+  203.7 uS/cm). Only 11 current bricks are keyed by Location alone; this is the only one relevant to the sheet.
+- Core pilot metals, per Jen: `Element (mg/kg)` in the canonical sheet is `total_ext`, a separate total digest, not
+  the sum of the sequential fractions (matches my finding: sum equal in 2 of 324). She also has three alternative
+  exports (total; acid+reducing "bioavailable" only; bioavailable with total as fallback).
+- Still without a source: spring 2019 organic acids (acetate, formate, oxalate, succinate), Y-12 rainfall.
+- User decision: CPT depths use the subcore top consistently; held until Putt answers on CPT56C.
