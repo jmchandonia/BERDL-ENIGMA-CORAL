@@ -1,0 +1,19 @@
+
+=== [0] from coral.dataprovider import DataProvider
+from coral import toolx
+--- [0] done in 0 s
+
+=== [1] toolx.upload_brick('hazen_field_spring2019_integrated_sampling_v2.json')
+Doing Brick: /home/coral/prod/data_import/data/hazen_field_spring2019_integrated_sampling_v2.json
+--- [1] done in 0 s
+
+=== [2] toolx.upload_brick('hazen_field_sso_initial_well_characterization_2023_v3.json')
+Doing Brick: /home/coral/prod/data_import/data/hazen_field_sso_initial_well_characterization_2023_v3.json
+--- [2] done in 0 s
+
+=== [3] toolx.upload_process('Update Data', 'process_update_data_field_readings_by_sample_20261221.tsv')
+Can not create a collection for type Process
+Doing Update Data: /home/coral/prod/data_import/data/process_update_data_field_readings_by_sample_20261221.tsv
+--- [3] done in 0 s
+[appended 4 cells to upload_new_data_claude.ipynb; it now has 588 cells]
+[session deleted]

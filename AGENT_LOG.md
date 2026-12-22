@@ -4121,3 +4121,10 @@ User reviewed the two re-keyed bricks: time must be a timestamp; keep the filter
 `time` data variable are now `datetime` (ME:0000180), ISO 8601 with the US Eastern offset, built from the Sample's
 date and the recorded clock time (e.g. 2019-03-18T10:04:00.000-04:00); descriptions corrected ("for each sample";
 "pump rate" removed from the IWC description, which has no such variable). Both pass CheckGeneric. Not loaded.
+
+## 2026-12-21 field-reading bricks loaded into CORAL
+
+User approved after review. Checked `SYS_ObjectTypeID.upk_id` of the old bricks first (they match their current
+names). Staged and ran `coral_import/field_readings_by_sample_20261221` with `run_import.py` (recorded):
+Brick0002491 (spring 2019, 560 samples), Brick0002492 (2023 IWC, 56 samples x 2), Process0225002, Process0225003.
+Sync preparation started.
