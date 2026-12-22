@@ -2,7 +2,7 @@
 
 Lakehouse namespace `enigma.coral` (Iceberg). Use `enigma.coral` as the BERDL MCP `database` value and `enigma.coral.<table>` in Spark SQL.
 
-Total Tables: 858
+Total Tables: 861
 
 ---
 
@@ -30,7 +30,7 @@ Total Tables: 858
 | withdrawn_date | string | Yes | {"description": "Date when this dataset was withdrawn, or null if the dataset is currently valid"} |
 | superceded_by_ddt_ndarray_id | string | Yes | {"description": "Dataset that supercedes this one, if the dataset was withdrawn and replaced, or null if the dataset is currently valid", "type": "foreign_key", "references": "ddt_ndarray.ddt_ndarray_id"} |
 
-**Total Rows:** 2260
+**Total Rows:** 2263
 
 ### Sample Data (5 rows)
 
@@ -68,7 +68,7 @@ Total Tables: 858
 | variable_oterm_name | string | Yes | {"description": "Dimension variable data type"} |
 | original_csv_string | string | Yes | {"description": "Original representation of this variable in the CORAL data dump CSV"} |
 
-**Total Rows:** 9796
+**Total Rows:** 9820
 
 ### Sample Data (5 rows)
 
@@ -29058,6 +29058,99 @@ Total Tables: 858
 
 ---
 
+## Table: ddt_brick0002493
+
+**Table Description:** adams_total_metals_corepilot.hndarray - Adams Lab ICP-MS total metals (whole-sediment digest) of the Core Pilot EB106 and EB271 core segments, mean and standard deviation
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
+| environmental_sample_count_experimental_context_technical_replicate_count_unit | int | Yes | {"description": "count, experimental context=technical replicate", "unit": "count unit"} |
+| molecule_from_list_sys_oterm_id | string | Yes | {"description": "molecule from list, ontology term CURIE", "type": "foreign_key", "references": "sys_oterm.sys_oterm_id"} |
+| molecule_from_list_sys_oterm_name | string | Yes | {"description": "molecule from list"} |
+| molecule_molecular_weight_dalton | double | Yes | {"description": "molecular weight", "unit": "dalton"} |
+| molecule_presence_molecule_from_list_helium_atom | boolean | Yes | {"description": "presence, molecule from list=helium atom"} |
+| molecule_detection_limit_microgram_per_liter | double | Yes | {"description": "detection limit", "unit": "microgram per liter"} |
+| concentration_statistic_average_milligram_per_kilogram | double | Yes | {"description": "concentration, statistic=average", "unit": "milligram per kilogram"} |
+| standard_deviation_measurement_concentration_milligram_per_kilogram | double | Yes | {"description": "standard deviation, measurement=concentration", "unit": "milligram per kilogram"} |
+| below_relative_detection_limit | boolean | Yes | {"description": "below, relative=detection limit"} |
+
+**Total Rows:** 3024
+
+### Sample Data (5 rows)
+
+| sdt_sample_name | environmental_sample_count_experimental_context_technical_replicate_count_unit | molecule_from_list_sys_oterm_id | molecule_from_list_sys_oterm_name | molecule_molecular_weight_dalton | molecule_presence_molecule_from_list_helium_atom | molecule_detection_limit_microgram_per_liter | concentration_statistic_average_milligram_per_kilogram | standard_deviation_measurement_concentration_milligram_per_kilogram | below_relative_detection_limit |
+|---|---|---|---|---|---|---|---|---|---|
+| EB106-02-01 | 3 | CHEBI:30501 | beryllium atom | 9.0 | 0 | 0.00107009549477336 | 0.4945542280901707 | 0.34483795043307325 | 0 |
+| EB106-02-01 | 3 | CHEBI:27560 | boron atom | 11.0 | 0 | 0.12362967405327 | 2.3664900595159644 | 0.8062367985767385 | 0 |
+| EB106-02-01 | 3 | CHEBI:26708 | sodium atom | 23.0 | 0 | 0.7049411884545 | 93.3423154143418 | 19.332978020658558 | 0 |
+| EB106-02-01 | 3 | CHEBI:25107 | magnesium atom | 24.0 | 0 | 0.0121028584196704 | 12021.706889035724 | 8504.886921230263 | 0 |
+| EB106-02-01 | 3 | CHEBI:28984 | aluminium atom | 27.0 | 1 | 0.143619073504845 | 6927.80079586654 | 4956.993025361078 | 0 |
+
+---
+
+## Table: ddt_brick0002494
+
+**Table Description:** hazen_porewater_ions_corepilot.hndarray - Hazen Lab pore-water anions, cations and sulfide of the Core Pilot EB106 and EB271 core segments
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
+| environmental_sample_volume_microliter | double | Yes | {"description": "volume", "unit": "microliter"} |
+| molecule_from_list_sys_oterm_id | string | Yes | {"description": "molecule from list, ontology term CURIE", "type": "foreign_key", "references": "sys_oterm.sys_oterm_id"} |
+| molecule_from_list_sys_oterm_name | string | Yes | {"description": "molecule from list"} |
+| concentration_milligram_per_liter | double | Yes | {"description": "concentration", "unit": "milligram per liter"} |
+| detection_limit_milligram_per_liter | double | Yes | {"description": "detection limit", "unit": "milligram per liter"} |
+| below_relative_detection_limit | boolean | Yes | {"description": "below, relative=detection limit"} |
+
+**Total Rows:** 826
+
+### Sample Data (5 rows)
+
+| sdt_sample_name | environmental_sample_volume_microliter | molecule_from_list_sys_oterm_id | molecule_from_list_sys_oterm_name | concentration_milligram_per_liter | detection_limit_milligram_per_liter | below_relative_detection_limit |
+|---|---|---|---|---|---|---|
+| EB106-02-01 | 200.0 | CHEBI:17051 | fluoride | 0.943 | NULL | 0 |
+| EB106-02-01 | 200.0 | CHEBI:17996 | chloride | 16.583000000000002 | NULL | 0 |
+| EB106-02-01 | 200.0 | CHEBI:16301 | nitrite | 11.47671 | NULL | 0 |
+| EB106-02-01 | 200.0 | CHEBI:17632 | nitrate | 88.086 | NULL | 0 |
+| EB106-02-01 | 200.0 | CHEBI:16189 | sulfate | 13.343 | NULL | 0 |
+
+---
+
+## Table: ddt_brick0002495
+
+**Table Description:** hazen_porewater_organic_acids_corepilot.hndarray - Hazen Lab pore-water organic acids of the Core Pilot EB106 and EB271 core segments
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
+| environmental_sample_volume_microliter | double | Yes | {"description": "volume", "unit": "microliter"} |
+| molecule_from_list_sys_oterm_id | string | Yes | {"description": "molecule from list, ontology term CURIE", "type": "foreign_key", "references": "sys_oterm.sys_oterm_id"} |
+| molecule_from_list_sys_oterm_name | string | Yes | {"description": "molecule from list"} |
+| concentration_micromolar | double | Yes | {"description": "concentration", "unit": "micromolar"} |
+| detection_limit_micromolar | double | Yes | {"description": "detection limit", "unit": "micromolar"} |
+| below_relative_detection_limit | boolean | Yes | {"description": "below, relative=detection limit"} |
+
+**Total Rows:** 236
+
+### Sample Data (5 rows)
+
+| sdt_sample_name | environmental_sample_volume_microliter | molecule_from_list_sys_oterm_id | molecule_from_list_sys_oterm_name | concentration_micromolar | detection_limit_micromolar | below_relative_detection_limit |
+|---|---|---|---|---|---|---|
+| EB106-02-01 | 200.0 | CHEBI:30089 | acetate | 476.5086 | NULL | 0 |
+| EB106-02-01 | 200.0 | CHEBI:17272 | propionate | 12.357 | NULL | 0 |
+| EB106-02-01 | 200.0 | CHEBI:15740 | formate | 159.6462 | NULL | 0 |
+| EB106-02-03 | 40.0 | CHEBI:15740 | formate | 227.003805 | NULL | 0 |
+| EB106-03-03 | 10.0 | CHEBI:15740 | formate | 247.776 | NULL | 0 |
+
+---
+
 ## Table: sdt_assembly
 
 **Table Description:** A genome assembly, including only the contigs and not annotated genes
@@ -29566,7 +29659,7 @@ Total Tables: 858
 | sys_oterm_links | array<string> | Yes | {"description": "Indicates that values are links to other tables (Ref) or ontological terms (ORef)"} |
 | sys_oterm_properties | string | Yes | {"description": "Semicolon-separated map of properties to values for terms that are CORAL microtypes, including scalar data_type, is_valid_data_variable, is_valid_dimension, is_valid_data_variable, is_valid_dimension_variable, is_valid_property, valid_units, and valid_units_parent"} |
 
-**Total Rows:** 19374
+**Total Rows:** 19375
 
 ### Sample Data (5 rows)
 
@@ -29601,7 +29694,7 @@ Total Tables: 858
 | input_objects | array<string> | Yes | {"description": "List of references to data that were input to this process"} |
 | output_objects | array<string> | Yes | {"description": "List of references to data that were produced by this process"} |
 
-**Total Rows:** 103119
+**Total Rows:** 103122
 
 ### Sample Data (5 rows)
 
@@ -29643,7 +29736,7 @@ Total Tables: 858
 | sdt_taxon_id | string | Yes | {"description": "Linked process object from sdt_taxon", "type": "foreign_key", "references": "sdt_taxon.sdt_taxon_id"} |
 | sdt_tnseq_library_id | string | Yes | {"description": "Linked process object from sdt_tnseq_library", "type": "foreign_key", "references": "sdt_tnseq_library.sdt_tnseq_library_id"} |
 
-**Total Rows:** 130714
+**Total Rows:** 130888
 
 ### Sample Data (5 rows)
 
@@ -29685,7 +29778,7 @@ Total Tables: 858
 | sdt_taxon_id | string | Yes | {"description": "Linked process object from sdt_taxon", "type": "foreign_key", "references": "sdt_taxon.sdt_taxon_id"} |
 | sdt_tnseq_library_id | string | Yes | {"description": "Linked process object from sdt_tnseq_library", "type": "foreign_key", "references": "sdt_tnseq_library.sdt_tnseq_library_id"} |
 
-**Total Rows:** 115201
+**Total Rows:** 115204
 
 ### Sample Data (5 rows)
 
