@@ -4456,3 +4456,14 @@ results between dipa and niya (new PSLs on dipa; bin quality and taxonomy on niy
   Update Data process. Passes CheckGeneric. The workbook dates day 43 as 2019-10-17; the field log and CORAL have
   2019-10-16; matched by day number and noted. Site preference of N2O is stored as an isotope ratio with a
   category context because COMO has no term for it.
+
+## 2026-12-23 weather rows of the continuous-monitoring feed rebuilt
+
+Deployed the fixed `cm_build.py` and `fix_weather_exports_20261223.py` to dipa's feed code folder (backup
+`cm_build.py.bak_20261223`), staged the export rows with it
+(`staging/weather_exports_20261223`), ran the dry run and then the real run through `run_daily.sh --exec`
+(log `logs/weather_exports_20261223_fix.log`; run id `weather-exports-20261223` recorded in `ingest_runs`).
+Result, all checks ok: `hazen_hobo_ws1` export rows 34,723 -> 297,293 (1,729 solar readings of 1,000 W/m2 or
+more); `hazen_hobo_ws2` 26,337 -> 26,357 (536); `hazen_hobo_ws3` 71,445 -> 71,445 with the hidden measurements
+restored (458), its 88,282 API rows untouched, no overlap, no duplicate timestamps. Snapshots before the change:
+ws1 900647187278358655, ws2 1298199312607763481, ws3 5445096881407106752.
