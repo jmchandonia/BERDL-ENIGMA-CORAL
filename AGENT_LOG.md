@@ -4379,3 +4379,19 @@ builder.
   already includes it and falls as it rises; it acts as mL of sample filtered (the 15 "5 ml filtered" notes all
   have 5). Now stored as volume in mL with that reasoning in a brick comment, marked as inferred.
 - Daily WS1 brick: minimum wind speed (zero every day) dropped; 8 variables.
+
+## 2026-12-23 Background station (WS2) old-logger clock investigated; packages rebuilt (nothing loaded)
+
+- User: investigate the WS2 old-logger clock before loading; add the stick-up note.
+- Result: WS2's readings from 2018-10-05 to 2019-04-23 (second and third deployments of logger 20313585; 22,233
+  readings) are stamped exactly 60 minutes early in Brick0002481. Three independent lines: (1) the raw HOBOware
+  downloads in `FRC Well Metadata/Well monitoring and weather data/old_data/` (`Bkgd_Site_20181005_20181120.csv`
+  at GMT-04:00, `Bkgd_Site_20181005_20181209.csv` and `Bkgd_Site_20190124_20190322.csv` at GMT-05:00), which
+  agree with each other, give every reading matched on RH and pressure 60 minutes later than the brick, while the
+  WS1 brick equals its raw downloads (0); (2) 2-hour pressure and temperature changes at WS2 lead WS1 by 60-80
+  minutes in those periods against 0 to -10 in the first deployment and with the new loggers; (3) first light
+  21-28 minutes before sunrise. The first deployment (to 2018-09-10) is right. The lab workbook lists the
+  deployments' start times as the GMT-05:00 downloads print them under a GMT-04:00 header.
+- `hazen_hobo_WS2_20180730_20190622_v3` now also moves those 22,233 readings 60 minutes later (checked against
+  the raw downloads: 0 difference). `hazen_troll_27ws_v2` note lists the 15 wells whose stick-up differs from the
+  surveyed one by 0.15 ft or more and says how to recover the reading below top of casing.

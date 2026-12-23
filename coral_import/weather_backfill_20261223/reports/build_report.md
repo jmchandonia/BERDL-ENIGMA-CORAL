@@ -85,7 +85,7 @@
 
 ## hazen_hobo_WS2_20180730_20190622_v3.hndarray
 
-- replaces hazen_hobo_WS2_20180730_20190622_v2.hndarray (Brick0002481); 36886 rows; 8677 readings from 2019-04-23T15:35:00.000-04:00: wind and gust x 2.2369363
+- replaces hazen_hobo_WS2_20180730_20190622_v2.hndarray (Brick0002481); 36886 rows; 8677 readings from 2019-04-23T15:35:00.000-04:00: wind and gust x 2.2369363; 22233 old-logger readings moved 60 minutes later
 - gust after the change: max 14.5401 mph; before: max 20.27 mph
 
 ## hazen_hobo_WS2_20190622_20190723_v2.hndarray

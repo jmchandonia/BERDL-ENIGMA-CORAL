@@ -93,6 +93,7 @@ def build_troll(everything, known, report):
                  float_var("depth", "foot", [ctx("top", sval("ground surface")), ctx("bottom", sval("water surface"))], f(11)),
                  float_var("elevation", "foot", [ctx("instrument", sval("casing")), ctx("top", sval("casing top")), ctx("bottom", sval("ground surface"))], f(10))]
     notes = [f"{r[0]}: {r[24]}" for r in body if isinstance(r[24], str)]
+    differ = sorted({(r[1], max(x[10] for x in body if x[1] == r[1]), r[52]) for r in body if abs(max(x[10] for x in body if x[1] == r[1]) - r[52]) >= 0.15})
     off = [r[0] for r in body if isnum(r[11]) and abs(r[9] - r[10] - r[11]) >= 0.002]
     other_day = [f"{r[0]} ({r[14]:%Y-%m-%d %H:%M})" for r in body if isinstance(r[14], dt.datetime) and r[14].date() != r[3].date()]
     context = [ctx("personnel", oterm_value("Hazen Lab")), ctx("ENIGMA campaign", oterm_value("27 Well Survey")),
@@ -105,8 +106,10 @@ def build_troll(everything, known, report):
                comment("Depth is the depth to water below ground surface in feet, as the sheet gives it (its 'Depth to Water (ft BGS)' = depth below top of casing minus the stick-up). "
                        "Elevation of the casing top above ground is the stick-up the sheet used for that subtraction, which the sheet labels temporary and which differs from the "
                        "surveyed stick-up of the well construction record for some wells. It is one value per well for 28 wells; FW026, FW104, FW127 and FW128 have 0 on some days and their "
-                       "stick-up on others"
-                       + (f". For {len(off)} rows ({', '.join(sorted({n.rsplit('-D', 1)[0] for n in off}))}) the sheet's two depths differ by 0.005 ft although the stick-up is 0" if off else "")),
+                       "stick-up on others (on the days with 0 the depth was evidently read from ground level: the depth below ground is continuous across the change). "
+                       "The stick-up used differs from the surveyed one by 0.15 ft or more for " + ", ".join(f"{w} ({a_:g} used, {b_:g} surveyed)" for w, a_, b_ in differ)
+                       + "; if the surveyed value is right the depths of those wells are off by the difference, and the original reading below top of casing is depth + this stick-up"
+                       + (f". For {len(off)} rows ({', '.join(sorted({n.rsplit('-D', 1)[0] for n in off}))}) the sheet's depth below ground differs by 0.005 ft from that subtraction" if off else "")),
                comment("Datetime is the sheet's 'Time Measured', stamped US Eastern with the offset of that date. " + (f"Readings dated the day before the sample date: {'; '.join(other_day)}" if other_day else "")),
                comment(f"Wells {', '.join(unsampled)} ({sum(1 for r in body if r[1] in unsampled)} rows) are marked 'DID NOT SAMPLE. Data only from Level TROLL 400 monitoring' in the sheet: "
                        "no water was collected, and their rows hold only the water temperature and depth to water of the Level TROLL 400 logger left in the well at the listed time "

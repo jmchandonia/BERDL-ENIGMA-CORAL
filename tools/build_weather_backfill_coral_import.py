@@ -79,7 +79,7 @@ EXPORT_NOW = REPO / "sync-coral-to-berdl/exports/sync-20261222-144533/berdl_uplo
 WIND, GUST, RH = "wind_speed_mile_per_hour", "gust_speed_mile_per_hour", "relative_humidity_percent"
 
 
-def fix_2019(bid, station, change, report, retime=False):
+def fix_2019(bid, station, change, report, retime=False, old_logger_late=None):
     """v3 of a 2018-2019 station brick: the readings of the HOBOlink logger (from 2019-04-23) have wind and gust speed in m/s under an mph
     unit; for WS1 they are also stamped later than the station export says."""
     mu.STORED, mu.EXPORT_DATA = STORED_NOW, EXPORT_NOW
@@ -110,6 +110,19 @@ def fix_2019(bid, station, change, report, retime=False):
                      "added an hour to the workbook's times. Their datetimes are now the export's. Check against the sun, which shading cannot explain: with the old times "
                      "light lasted until about 3 hours after sunset on every clear day; with the export's times first light is about 20 minutes after sunrise and last light "
                      "about 20 minutes before sunset, as in the station's later record")
+    moved = 0
+    if old_logger_late:
+        start, minutes = old_logger_late
+        k0 = next(i for i, x in enumerate(times) if x >= start)
+        moved = k - k0
+        times = times[:k0] + [x + dt.timedelta(minutes=minutes) for x in times[k0:k]] + times[k:]
+        assert times == sorted(times) and len(set(times)) == len(times)
+        notes.append(f"The {moved} readings of the station's first logger from {mu.iso(times[k0])} to {mu.iso(times[k - 1])} (its second and third deployments) were stamped "
+                     f"{minutes} minutes early and are moved {minutes} minutes later. Evidence: the raw logger downloads (old_data/Bkgd_Site_20181005_20181120.csv, "
+                     "Bkgd_Site_20181005_20181209.csv and Bkgd_Site_20190124_20190322.csv, which state their offsets and agree with each other) give every matched reading "
+                     "60 minutes later than the earlier brick; air pressure and temperature changes at this station led the Area 2 station's by 60 to 70 minutes in these "
+                     "periods against 0 to 10 before and after; and first light fell 21 to 28 minutes before sunrise. The first deployment (to 2018-09-10) and the "
+                     "readings from 2019-04-23 were right and are unchanged")
     rows = [{c: values[c][i] for c in cols} for i in range(len(times))]
     defs_ = {c: mu.var_def(x) for c, x in zip(cols, st["typed_values"])}
     new_name = mu.next_name(st["name"])
@@ -118,7 +131,8 @@ def fix_2019(bid, station, change, report, retime=False):
     if retime:
         assert times[-1] == WS1_AFTER, times[-1]
     report += [f"## {new_name}", "", f"- replaces {st['name']} ({bid}); {len(times)} rows; {n} readings from {mu.iso(times[k])}: wind and gust x {MPS_TO_MPH}"
-               + (f"; datetimes moved earlier by {shift[0]} to {shift[-1]} minutes; last reading now {mu.iso(times[-1])}" if retime else ""),
+               + (f"; datetimes moved earlier by {shift[0]} to {shift[-1]} minutes; last reading now {mu.iso(times[-1])}" if retime else "")
+               + (f"; {moved} old-logger readings moved {old_logger_late[1]} minutes later" if moved else ""),
                f"- gust after the change: max {max(v for v in values[GUST][k:] if v is not None):g} mph; before: max {max(v for v in values[GUST][:k] if v is not None):g} mph", ""]
     return st["name"], new_name
 
@@ -219,7 +233,7 @@ def main():
     upd.append((old, obj["name"]))
     # ---- the two 2018-2019 bricks: wind units, and the WS1 clock
     upd.append(fix_2019("Brick0002482", "WS1", dt.datetime(2019, 4, 23, 16, 35, tzinfo=EASTERN), report, retime=True))
-    upd.append(fix_2019("Brick0002481", "WS2", dt.datetime(2019, 4, 23, 15, 35, tzinfo=EASTERN), report))
+    upd.append(fix_2019("Brick0002481", "WS2", dt.datetime(2019, 4, 23, 15, 35, tzinfo=EASTERN), report, old_logger_late=(dt.datetime(2018, 10, 5, tzinfo=EASTERN), 60)))
     # ---- existing export-derived bricks that lost their solar radiation readings of 1,000 W/m2 and more
     mu.STORED, mu.EXPORT_DATA = STORED_KEEP
     upd.append(restore_solar("Brick0002353", "WS2", "hazen_hobo_ws2", tst, d, report))
