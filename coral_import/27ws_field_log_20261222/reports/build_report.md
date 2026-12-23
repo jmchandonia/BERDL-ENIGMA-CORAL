@@ -17,3 +17,8 @@
 
 - 244 days 2019-05-01 to 2019-12-30; total 39.52 in; wettest day 1.91 in
 
+
+## Loaded 2026-12-23
+Location0000606 `Y-12 PSS Tower`; Brick0002496 `hazen_troll_27ws_v2` (Process0225007, replaces Brick0000082);
+Brick0002497 `hazen_aodc_27ws` (Process0225008, 232 samples); Brick0002498 `hazen_hobo_WS1_daily_20190501_20191230`
+(Process0225009); Brick0002499 `y12_pss_tower_daily_rainfall_20190501_20191230` (Process0225010).

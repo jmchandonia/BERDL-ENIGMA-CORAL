@@ -128,3 +128,10 @@
 
 - replaces hazen_hobo_WS3_20230725_20240522_v2.hndarray (Brick0002487): 94 solar radiation readings of 1,000 W/m2 or more restored; other blanks filled: {}; clock-change morning: 4 readings added, 4 corrected (31 cells); no other value changed
 
+
+## Loaded 2026-12-23
+New: Brick0002500-0002503 `hazen_hobo_WS1_` 20190622_20191231, 20200101_20201231, 20210101_20211231,
+20220101_20220505 (Process0225011-0225014). Replacements: Brick0002504 WS3 20220509_20230725_v3 (for 2486),
+Brick0002505 WS1 20180730_20190622_v3 (for 2482), Brick0002506 WS2 20180730_20190622_v3 (for 2481),
+Brick0002507 WS2 20190622_20190723_v2 (for 2353), Brick0002508 WS3 20230725_20240522_v3 (for 2487);
+Process0225015-0225019.

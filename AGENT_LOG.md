@@ -4419,3 +4419,15 @@ no station record to compare. Flagged groups re-measured at 5-minute resolution:
 - Could not be checked: bricks without a pressure column (48, mostly SSO sondes), Level TROLL 500 (weak), and
   bricks before 2018-07-30 or between station records.
 None of this affects the two packages awaiting load. Results in the scratchpad (`clockcheck.json`).
+
+## 2026-12-23 both packages loaded into CORAL; sync started; sonde clock work on hold
+
+User: load the two packages now; hold the 2026 data and a full check of the older bricks until discussed with
+Shekhar (memory `hold-sonde-clock-fixes-for-shekhar`).
+- Staged 19 files (checksums verified) and ran both `import_to_coral.py` scripts with `run_import.py` (recorded):
+  Location0000606 `Y-12 PSS Tower`; Brick0002496-0002499 (field log) with Process0225007-0225010;
+  Brick0002500-0002508 (weather) with Process0225011-0225019. Verified read-only: every brick has its process and
+  the five weather replacements and the sonde v2 point at the bricks they replace.
+- Lakehouse sync started from `sync-20261222-144533`.
+- Not done: the continuous-monitoring feed still runs the old `cm_build.py` on dipa and its export-derived weather
+  rows are not rebuilt (masking and thousands-comma fixes); to be done after the sync, dry run first.
