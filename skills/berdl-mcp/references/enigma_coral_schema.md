@@ -2,7 +2,7 @@
 
 Lakehouse namespace `enigma.coral` (Iceberg). Use `enigma.coral` as the BERDL MCP `database` value and `enigma.coral.<table>` in Spark SQL.
 
-Total Tables: 861
+Total Tables: 868
 
 ---
 
@@ -30,7 +30,7 @@ Total Tables: 861
 | withdrawn_date | string | Yes | {"description": "Date when this dataset was withdrawn, or null if the dataset is currently valid"} |
 | superceded_by_ddt_ndarray_id | string | Yes | {"description": "Dataset that supercedes this one, if the dataset was withdrawn and replaced, or null if the dataset is currently valid", "type": "foreign_key", "references": "ddt_ndarray.ddt_ndarray_id"} |
 
-**Total Rows:** 2263
+**Total Rows:** 2276
 
 ### Sample Data (5 rows)
 
@@ -68,7 +68,7 @@ Total Tables: 861
 | variable_oterm_name | string | Yes | {"description": "Dimension variable data type"} |
 | original_csv_string | string | Yes | {"description": "Original representation of this variable in the CORAL data dump CSV"} |
 
-**Total Rows:** 9820
+**Total Rows:** 9893
 
 ### Sample Data (5 rows)
 
@@ -1570,38 +1570,6 @@ Total Tables: 861
 | DP13-D60 | 16.75 | -5.11884603106233 | -27.3836883593809 | NULL | NULL | 8.05 | 32.46286253 | 46.62988355 |
 | ED04-D36 | 272.41 | -5.35258043572867 | -30.4311713435421 | 15.98104835 | -12.54490667 | 1.2 | 23.64288613 | 20.42360448 |
 | ED04-D43 | 28.8 | -5.8891029274734 | -33.7761442360611 | NULL | NULL | NULL | 9.80039137 | 9.667434 |
-
----
-
-## Table: ddt_brick0000082
-
-**Table Description:** hazen_troll_27ws.hndarray - Hazen TROLL data for 27 Well Survey
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
-| concentration_molecule_from_list_oxygen_molecular_entity_physiochemical_state_dissolved_milligram_per_liter | double | Yes | {"description": "concentration, Molecule from list=oxygen molecular entity, State=dissolved", "unit": "milligram per liter"} |
-| redox_potential_millivolt | double | Yes | {"description": "redox potential", "unit": "millivolt"} |
-| conductivity_microsiemen_per_centimeter | double | Yes | {"description": "conductivity", "unit": "microsiemen per centimeter"} |
-| specific_conductivity_microsiemen_per_centimeter | double | Yes | {"description": "specific conductivity", "unit": "microsiemen per centimeter"} |
-| ph_ph | double | Yes | {"description": "pH", "unit": "pH"} |
-| temperature_degree_celsius | double | Yes | {"description": "temperature", "unit": "degree Celsius"} |
-| salinity_practical_salinity_unit | double | Yes | {"description": "salinity", "unit": "practical salinity unit"} |
-| concentration_molecule_from_list_nitrate_milligram_per_liter | double | Yes | {"description": "concentration, Molecule from list=nitrate", "unit": "milligram per liter"} |
-
-**Total Rows:** 2240
-
-### Sample Data (5 rows)
-
-| sdt_sample_name | concentration_molecule_from_list_oxygen_molecular_entity_physiochemical_state_dissolved_milligram_per_liter | redox_potential_millivolt | conductivity_microsiemen_per_centimeter | specific_conductivity_microsiemen_per_centimeter | ph_ph | temperature_degree_celsius | salinity_practical_salinity_unit | concentration_molecule_from_list_nitrate_milligram_per_liter |
-|---|---|---|---|---|---|---|---|---|
-| EU02-D01 | 0.710002 | 269.024 | 580.682 | 684.225 | 6.43709 | 17.077 | 0.336181 | NULL |
-| EU03-D01 | 1.14118 | 268.519 | 678.664 | 790.492 | 6.77945 | 17.5934 | 0.390533 | NULL |
-| ED04-D01 | 0.953662 | 265.276 | 391.455 | 456.043 | 7.03825 | 17.585 | 0.221317 | NULL |
-| EU05-D01 | 1.757 | 243.943 | 602.694 | 698.562 | 6.887 | 17.815 | 0.344 | 1.151 |
-| ED06-D01 | 0.31544 | 234.444 | 456.447 | 526.975 | 6.93587 | 17.9929 | 0.256882 | NULL |
 
 ---
 
@@ -23359,42 +23327,6 @@ Total Tables: 861
 
 ---
 
-## Table: ddt_brick0002353
-
-**Table Description:** hazen_hobo_WS2_20190622_20190723.hndarray - Hazen Lab HOBO Weather Station Data for WS2 from 2019-06-22 to 2019-07-23
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| time_series_datetime | string | Yes | {"description": "datetime"} |
-| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
-| charge_instrument_battery_volt | double | Yes | {"description": "charge, instrument=battery", "unit": "volt"} |
-| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
-| dew_point_degree_fahrenheit | double | Yes | {"description": "dew point", "unit": "degree Fahrenheit"} |
-| gust_speed_mile_per_hour | double | Yes | {"description": "gust speed", "unit": "mile per hour"} |
-| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
-| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
-| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
-| temperature_degree_fahrenheit | double | Yes | {"description": "temperature", "unit": "degree Fahrenheit"} |
-| wind_direction_degree | double | Yes | {"description": "wind direction", "unit": "degree"} |
-| wind_speed_mile_per_hour | double | Yes | {"description": "wind speed", "unit": "mile per hour"} |
-| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
-
-**Total Rows:** 4494
-
-### Sample Data (5 rows)
-
-| time_series_datetime | air_pressure_inhg | charge_instrument_battery_volt | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | dew_point_degree_fahrenheit | gust_speed_mile_per_hour | rainfall_inch | relative_humidity_percent | solar_radiation_watt_per_square_meter | temperature_degree_fahrenheit | wind_direction_degree | wind_speed_mile_per_hour | sdt_location_name |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2019-06-22T15:50:00.000-04:00 | 29.189 | 4.433 | 0.3249 | 73.37 | 0.0 | 0.0 | 93.6 | 254.0 | 75.29 | 333.0 | 0.0 | WS2 |
-| 2019-06-22T16:00:00.000-04:00 | 29.195 | 4.397 | 0.3249 | 73.85 | 0.0 | 0.0 | 92.4 | 272.0 | 76.16 | 333.0 | 0.0 | WS2 |
-| 2019-06-22T16:10:00.000-04:00 | 29.183 | 4.46 | 0.3249 | 74.05 | 1.0 | 0.0 | 89.6 | 433.0 | 77.29 | 333.0 | 0.0 | WS2 |
-| 2019-06-22T16:20:00.000-04:00 | 29.165 | 4.435 | 0.3249 | 75.0 | 0.0 | 0.0 | 86.8 | 753.0 | 79.22 | 333.0 | 0.0 | WS2 |
-| 2019-06-22T16:30:00.000-04:00 | 29.174 | 4.414 | 0.3249 | 74.42 | 1.0 | 0.0 | 86.5 | 537.0 | 78.73 | 333.0 | 0.0 | WS2 |
-
----
-
 ## Table: ddt_brick0002354
 
 **Table Description:** hazen_aquatroll600_EFPW01_20220816_20221207.hndarray - Hazen Lab Aqua TROLL 600 Data for EFPW01 from 2022-08-16 to 2022-12-07
@@ -28651,82 +28583,6 @@ Total Tables: 861
 
 ---
 
-## Table: ddt_brick0002481
-
-**Table Description:** hazen_hobo_WS2_20180730_20190622_v2.hndarray - Hazen Lab HOBO Weather Station Data
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| time_series_datetime | string | Yes | {"description": "datetime"} |
-| wind_speed_mile_per_hour | double | Yes | {"description": "wind speed", "unit": "mile per hour"} |
-| gust_speed_mile_per_hour | double | Yes | {"description": "gust speed", "unit": "mile per hour"} |
-| wind_direction_degree | double | Yes | {"description": "wind direction", "unit": "degree"} |
-| temperature_degree_fahrenheit | double | Yes | {"description": "temperature", "unit": "degree Fahrenheit"} |
-| temperature_degree_celsius | double | Yes | {"description": "temperature", "unit": "degree Celsius"} |
-| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
-| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
-| air_pressure_millibar | double | Yes | {"description": "air pressure", "unit": "millibar"} |
-| air_pressure_pound_per_square_inch | double | Yes | {"description": "air pressure", "unit": "pound per square inch"} |
-| rainfall_millimeter | double | Yes | {"description": "rainfall", "unit": "millimeter"} |
-| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
-| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
-| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
-| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
-
-**Total Rows:** 36886
-
-### Sample Data (5 rows)
-
-| time_series_datetime | wind_speed_mile_per_hour | gust_speed_mile_per_hour | wind_direction_degree | temperature_degree_fahrenheit | temperature_degree_celsius | relative_humidity_percent | air_pressure_inhg | air_pressure_millibar | air_pressure_pound_per_square_inch | rainfall_millimeter | rainfall_inch | solar_radiation_watt_per_square_meter | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | sdt_location_name |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2018-07-30T12:10:00.000-04:00 | 0.0 | 3.38 | 129.34 | 80.6162 | 27.009 | 66.36 | 29.204850000000004 | 988.9930404 | 14.3440788969 | 0.0 | 0.0 | NULL | NULL | WS2 |
-| 2018-07-30T12:20:00.000-04:00 | 0.0 | 2.2600000000000002 | 102.76 | 81.81932 | 27.677400000000002 | 65.23 | 29.20397 | 988.9632400799999 | 14.343646681380001 | 0.0 | 0.0 | NULL | NULL | WS2 |
-| 2018-07-30T12:30:00.000-04:00 | 0.0 | 4.5 | 77.61999999999999 | 82.05458 | 27.8081 | 64.56 | 29.19837 | 988.7736016800001 | 14.340896218980003 | 0.0 | 0.0 | NULL | NULL | WS2 |
-| 2018-07-30T12:40:00.000-04:00 | 0.448 | 3.38 | 323.32 | 82.46354000000001 | 28.0353 | 63.24 | 29.198970000000003 | 988.79392008 | 14.34119091138 | 0.0 | 0.0 | NULL | NULL | WS2 |
-| 2018-07-30T12:50:00.000-04:00 | 0.112 | 3.38 | 296.07 | 82.64642 | 28.136900000000004 | 63.91 | 29.197180000000003 | 988.7333035200002 | 14.340311745719998 | 0.0 | 0.0 | NULL | NULL | WS2 |
-
----
-
-## Table: ddt_brick0002482
-
-**Table Description:** hazen_hobo_WS1_20180730_20190622_v2.hndarray - Hazen Lab HOBO Weather Station Data
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| time_series_datetime | string | Yes | {"description": "datetime"} |
-| wind_speed_mile_per_hour | double | Yes | {"description": "wind speed", "unit": "mile per hour"} |
-| gust_speed_mile_per_hour | double | Yes | {"description": "gust speed", "unit": "mile per hour"} |
-| wind_direction_degree | double | Yes | {"description": "wind direction", "unit": "degree"} |
-| temperature_degree_fahrenheit | double | Yes | {"description": "temperature", "unit": "degree Fahrenheit"} |
-| temperature_degree_celsius | double | Yes | {"description": "temperature", "unit": "degree Celsius"} |
-| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
-| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
-| air_pressure_millibar | double | Yes | {"description": "air pressure", "unit": "millibar"} |
-| air_pressure_pound_per_square_inch | double | Yes | {"description": "air pressure", "unit": "pound per square inch"} |
-| rainfall_millimeter | double | Yes | {"description": "rainfall", "unit": "millimeter"} |
-| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
-| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
-| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
-| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
-
-**Total Rows:** 43436
-
-### Sample Data (5 rows)
-
-| time_series_datetime | wind_speed_mile_per_hour | gust_speed_mile_per_hour | wind_direction_degree | temperature_degree_fahrenheit | temperature_degree_celsius | relative_humidity_percent | air_pressure_inhg | air_pressure_millibar | air_pressure_pound_per_square_inch | rainfall_millimeter | rainfall_inch | solar_radiation_watt_per_square_meter | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | sdt_location_name |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2018-07-30T13:20:00.000-04:00 | 1.916 | 6.76 | 233.47 | 84.66835999999999 | 29.260199999999998 | 58.230000000000004 | 29.02709 | 982.9733757600002 | 14.256771361859998 | 0.0 | 0.0 | NULL | NULL | WS1 |
-| 2018-07-30T13:30:00.000-04:00 | 2.252 | 7.87 | 226.88000000000002 | 84.82262 | 29.3459 | 57.25 | 29.02471 | 982.89277944 | 14.255602415340002 | 0.0 | 0.0 | NULL | NULL | WS1 |
-| 2018-07-30T13:40:00.000-04:00 | 1.6920000000000002 | 5.64 | 231.51 | 85.59374 | 29.7743 | 57.11 | 29.020880000000002 | 982.7630803200001 | 14.25372129552 | 0.0 | 0.0 | NULL | NULL | WS1 |
-| 2018-07-30T13:50:00.000-04:00 | 2.142 | 6.76 | 258.89 | 86.20790000000001 | 30.1155 | 54.83 | 29.01762 | 982.6526836799999 | 14.25212013348 | 0.0 | 0.0 | NULL | NULL | WS1 |
-| 2018-07-30T14:00:00.000-04:00 | 3.154 | 9.01 | 264.36 | 84.90578 | 29.3921 | 56.71 | 29.016750000000002 | 982.6232219999999 | 14.251692829500001 | 0.0 | 0.0 | NULL | NULL | WS1 |
-
----
-
 ## Table: ddt_brick0002483
 
 **Table Description:** hazen_aquatroll600_EFPW03_20230401_20230509.hndarray - Hazen Lab Aqua TROLL 600 Data for EFPW03 from 2023-04-01 to 2023-05-09
@@ -28846,69 +28702,6 @@ Total Tables: 861
 | 2022-12-21T13:20:00.000-05:00 | 14.347042960428078 | 98.0 | 15.614999771118164 | 5.951711209490895E-4 | 375.8753538131714 | 512.4478759765625 | 0.9986163377761841 | 3.449108656311035 | 98.24037170410156 | 5.006506443023682 | 219.29562377929688 | 1951.41796875 | 0.2828446328639984 | 578.269775390625 | 19.040542602539062 | 4.628870010375977 | EFPW03 |
 | 2022-12-21T13:50:00.000-05:00 | 14.340149276373742 | 98.0 | 15.614999771118164 | 4.7120568342506886E-4 | 373.1231093406677 | 508.68475341796875 | 0.9986148476600647 | 3.4532717742919923 | 101.49002075195312 | 4.9474592208862305 | 217.30484008789062 | 1965.8541259765625 | 0.2807074785232544 | 574.0355224609375 | 19.039554595947266 | 4.634791374206543 | EFPW03 |
 | 2022-12-21T14:20:00.000-05:00 | 14.33096241852766 | 98.0 | 15.62399959564209 | 6.338137900456786E-4 | 382.9837739467621 | 522.1403198242188 | 0.9986206293106079 | 3.4573043769836427 | 102.86093139648438 | 4.9225592613220215 | 215.34027099609375 | 1915.1939697265625 | 0.28836745023727417 | 589.205810546875 | 19.040651321411133 | 4.64047908782959 | EFPW03 |
-
----
-
-## Table: ddt_brick0002486
-
-**Table Description:** hazen_hobo_WS3_20220509_20230725_v2.hndarray - Hazen Lab HOBO Weather Station Data for WS3 from 2022-05-09 to 2023-07-25
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| time_series_datetime | string | Yes | {"description": "datetime"} |
-| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
-| rainfall_mathematical_context_cumulative_inch | double | Yes | {"description": "rainfall, mathematical context=cumulative", "unit": "inch"} |
-| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
-
-**Total Rows:** 42409
-
-### Sample Data (5 rows)
-
-| time_series_datetime | rainfall_inch | rainfall_mathematical_context_cumulative_inch | sdt_location_name |
-|---|---|---|---|
-| 2022-05-09T14:15:00.000-04:00 | 0.0 | NULL | WS3 |
-| 2022-05-09T14:30:00.000-04:00 | 0.0 | NULL | WS3 |
-| 2022-05-09T14:45:00.000-04:00 | 0.0 | NULL | WS3 |
-| 2022-05-09T15:00:00.000-04:00 | 0.0 | NULL | WS3 |
-| 2022-05-09T15:15:00.000-04:00 | 0.0 | NULL | WS3 |
-
----
-
-## Table: ddt_brick0002487
-
-**Table Description:** hazen_hobo_WS3_20230725_20240522_v2.hndarray - Hazen Lab HOBO Weather Station Data for WS3 from 2023-07-25 to 2024-05-22
-
-### Schema
-
-| Column Name | Data Type | Nullable | Comment |
-|-------------|-----------|----------|----------|
-| time_series_datetime | string | Yes | {"description": "datetime"} |
-| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
-| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
-| dew_point_degree_fahrenheit | double | Yes | {"description": "dew point", "unit": "degree Fahrenheit"} |
-| gust_speed_mile_per_hour | double | Yes | {"description": "gust speed", "unit": "mile per hour"} |
-| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
-| rainfall_mathematical_context_cumulative_inch | double | Yes | {"description": "rainfall, mathematical context=cumulative", "unit": "inch"} |
-| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
-| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
-| temperature_degree_fahrenheit | double | Yes | {"description": "temperature", "unit": "degree Fahrenheit"} |
-| wind_direction_degree | double | Yes | {"description": "wind direction", "unit": "degree"} |
-| wind_speed_mile_per_hour | double | Yes | {"description": "wind speed", "unit": "mile per hour"} |
-| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
-
-**Total Rows:** 29028
-
-### Sample Data (5 rows)
-
-| time_series_datetime | air_pressure_inhg | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | dew_point_degree_fahrenheit | gust_speed_mile_per_hour | rainfall_inch | rainfall_mathematical_context_cumulative_inch | relative_humidity_percent | solar_radiation_watt_per_square_meter | temperature_degree_fahrenheit | wind_direction_degree | wind_speed_mile_per_hour | sdt_location_name |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2023-07-25T09:30:00.000-04:00 | 29.139 | 0.7186 | 72.8 | 6.0 | 0.0 | 0.0 | 83.6 | 482.0 | 78.12 | 278.0 | 1.0 | WS3 |
-| 2023-07-25T09:45:00.000-04:00 | 29.136 | 0.7186 | 73.32 | 6.0 | 0.0 | 0.0 | 81.7 | 517.0 | 79.35 | 298.0 | 1.0 | WS3 |
-| 2023-07-25T10:00:00.000-04:00 | 29.136 | 0.7186 | 72.94 | 9.0 | 0.0 | 0.0 | 79.3 | 597.0 | 79.88 | 286.0 | 1.0 | WS3 |
-| 2023-07-25T10:15:00.000-04:00 | 29.133 | 0.7186 | 73.03 | 6.0 | 0.0 | 0.0 | 77.5 | 587.0 | 80.67 | 296.0 | 1.0 | WS3 |
-| 2023-07-25T10:30:00.000-04:00 | 29.13 | 0.7186 | 73.6 | 6.0 | 0.0 | 0.0 | 76.0 | 629.0 | 81.86 | 278.0 | 1.0 | WS3 |
 
 ---
 
@@ -29148,6 +28941,447 @@ Total Tables: 861
 | EB106-02-01 | 200.0 | CHEBI:15740 | formate | 159.6462 | NULL | 0 |
 | EB106-02-03 | 40.0 | CHEBI:15740 | formate | 227.003805 | NULL | 0 |
 | EB106-03-03 | 10.0 | CHEBI:15740 | formate | 247.776 | NULL | 0 |
+
+---
+
+## Table: ddt_brick0002496
+
+**Table Description:** hazen_troll_27ws_v2.hndarray - Hazen Lab field readings of the 27 Well Survey wells: dissolved oxygen, ORP, conductivity, pH, temperature, salinity, nitrate and depth to water
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
+| environmental_sample_datetime | string | Yes | {"description": "datetime"} |
+| environmental_sample_instrument | string | Yes | {"description": "instrument"} |
+| environmental_sample_volume_category_groundwater_filtered_for_dna_liter | double | Yes | {"description": "volume, category=groundwater filtered for DNA", "unit": "liter"} |
+| concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter | double | Yes | {"description": "concentration, molecule from list=dioxygen, physiochemical state=dissolved", "unit": "milligram per liter"} |
+| saturation_molecule_from_list_dioxygen_physiochemical_state_dissolved_percent | double | Yes | {"description": "saturation, molecule from list=dioxygen, physiochemical state=dissolved", "unit": "percent"} |
+| redox_potential_millivolt | double | Yes | {"description": "redox potential", "unit": "millivolt"} |
+| conductivity_microsiemen_per_centimeter | double | Yes | {"description": "conductivity", "unit": "microsiemen per centimeter"} |
+| specific_conductivity_microsiemen_per_centimeter | double | Yes | {"description": "specific conductivity", "unit": "microsiemen per centimeter"} |
+| ph_ph | double | Yes | {"description": "pH", "unit": "pH"} |
+| temperature_degree_celsius | double | Yes | {"description": "temperature", "unit": "degree Celsius"} |
+| salinity_practical_salinity_unit | double | Yes | {"description": "salinity", "unit": "practical salinity unit"} |
+| concentration_molecule_from_list_nitrate_milligram_per_liter | double | Yes | {"description": "concentration, molecule from list=nitrate", "unit": "milligram per liter"} |
+| depth_top_ground_surface_bottom_water_surface_foot | double | Yes | {"description": "depth, top=ground surface, bottom=water surface", "unit": "foot"} |
+| elevation_instrument_casing_top_casing_top_bottom_ground_surface_foot | double | Yes | {"description": "elevation, instrument=casing, top=casing top, bottom=ground surface", "unit": "foot"} |
+
+**Total Rows:** 2240
+
+### Sample Data (5 rows)
+
+| sdt_sample_name | environmental_sample_datetime | environmental_sample_instrument | environmental_sample_volume_category_groundwater_filtered_for_dna_liter | concentration_molecule_from_list_dioxygen_physiochemical_state_dissolved_milligram_per_liter | saturation_molecule_from_list_dioxygen_physiochemical_state_dissolved_percent | redox_potential_millivolt | conductivity_microsiemen_per_centimeter | specific_conductivity_microsiemen_per_centimeter | ph_ph | temperature_degree_celsius | salinity_practical_salinity_unit | concentration_molecule_from_list_nitrate_milligram_per_liter | depth_top_ground_surface_bottom_water_surface_foot | elevation_instrument_casing_top_casing_top_bottom_ground_surface_foot |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| DP13-D01 | 2019-07-29T14:50:11.000-04:00 | Aqua TROLL 500 | NULL | 0.0 | 0.0 | 149.105 | 450.167 | 509.281 | 9.76599 | 18.9228 | 0.24811 | NULL | 13.7367 | 0.8333 |
+| DP13-D02 | 2019-08-05T14:12:00.000-04:00 | Aqua TROLL 600 | NULL | 0.33849 | 4.17493 | 447.85 | 385.379 | 437.876 | 6.8553 | 18.7231 | 0.212381 | NULL | 13.6667 | 0.8333 |
+| DP13-D03 | 2019-08-06T13:40:35.000-04:00 | Aqua TROLL 600 | NULL | 0.314601 | 4.04655 | 458.609 | 515.01 | 584.184 | 6.93514 | 18.8004 | 0.285801 | NULL | 13.726700000000001 | 0.8333 |
+| DP13-D04 | 2019-08-07T11:44:45.000-04:00 | Aqua TROLL 600 | NULL | 0.20023 | 2.17201 | 259.289 | 641.434 | 728.672 | 6.85251 | 18.7319 | 0.35916 | NULL | 13.7567 | 0.8333 |
+| DP13-D05 | 2019-08-08T14:03:34.000-04:00 | Aqua TROLL 600 | NULL | 0.262847 | 2.84002 | 216.285 | 664.62 | 750.598 | 6.84689 | 19.0032 | 0.370409 | NULL | 13.7767 | 0.8333 |
+
+---
+
+## Table: ddt_brick0002497
+
+**Table Description:** hazen_aodc_27ws.hndarray - Hazen Lab AODC cell counts of the 27 Well Survey groundwater samples
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| sdt_sample_name | string | Yes | {"description": "environmental sample ID", "type": "foreign_key", "references": "sdt_sample.sdt_sample_name"} |
+| environmental_sample_volume_category_sample_filtered_for_counting_sheet_column_total_dilution_milliliter | double | Yes | {"description": "volume, category=sample filtered for counting (sheet column Total Dilution)", "unit": "milliliter"} |
+| environmental_sample_comment | string | Yes | {"description": "comment"} |
+| count_category_cell_method_aodc_cells_per_milliliter | double | Yes | {"description": "count, category=cell, method=AODC", "unit": "cells per milliliter"} |
+| coefficient_of_variation_measurement_count_category_cell_percent | double | Yes | {"description": "coefficient of variation, measurement=count, category=cell", "unit": "percent"} |
+
+**Total Rows:** 232
+
+### Sample Data (5 rows)
+
+| sdt_sample_name | environmental_sample_volume_category_sample_filtered_for_counting_sheet_column_total_dilution_milliliter | environmental_sample_comment | count_category_cell_method_aodc_cells_per_milliliter | coefficient_of_variation_measurement_count_category_cell_percent |
+|---|---|---|---|---|
+| DP13-D67 | 5.0 | red debris, clumping | 73724.00756143668 | 16.248451096969983 |
+| ED04-D67 | 5.0 | red debris, clumping | 106332.7032136106 | 14.487116456005886 |
+| ED06-D67 | 5.0 | red debris, clumping | 121455.57655954632 | 21.907686008185618 |
+| ED08-D67 | 3.0 | NULL | 218178.95400126025 | 15.611370621256087 |
+| EU02-D67 | 5.0 | NULL | 112003.7807183365 | 5.080841594427129 |
+
+---
+
+## Table: ddt_brick0002498
+
+**Table Description:** hazen_hobo_WS1_daily_20190501_20191230.hndarray - Daily wind speed, gust speed and air temperature statistics of the Area 2 weather station (WS1), May to December 2019
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_date | string | Yes | {"description": "date"} |
+| maximum_measurement_wind_speed_meter_per_second | double | Yes | {"description": "maximum, measurement=wind speed", "unit": "meter per second"} |
+| average_measurement_wind_speed_meter_per_second | double | Yes | {"description": "average, measurement=wind speed", "unit": "meter per second"} |
+| maximum_measurement_gust_speed_meter_per_second | double | Yes | {"description": "maximum, measurement=gust speed", "unit": "meter per second"} |
+| minimum_measurement_gust_speed_meter_per_second | double | Yes | {"description": "minimum, measurement=gust speed", "unit": "meter per second"} |
+| average_measurement_gust_speed_meter_per_second | double | Yes | {"description": "average, measurement=gust speed", "unit": "meter per second"} |
+| maximum_measurement_temperature_degree_celsius | double | Yes | {"description": "maximum, measurement=temperature", "unit": "degree Celsius"} |
+| minimum_measurement_temperature_degree_celsius | double | Yes | {"description": "minimum, measurement=temperature", "unit": "degree Celsius"} |
+| average_measurement_temperature_degree_celsius | double | Yes | {"description": "average, measurement=temperature", "unit": "degree Celsius"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 243
+
+### Sample Data (5 rows)
+
+| time_series_date | maximum_measurement_wind_speed_meter_per_second | average_measurement_wind_speed_meter_per_second | maximum_measurement_gust_speed_meter_per_second | minimum_measurement_gust_speed_meter_per_second | average_measurement_gust_speed_meter_per_second | maximum_measurement_temperature_degree_celsius | minimum_measurement_temperature_degree_celsius | average_measurement_temperature_degree_celsius | sdt_location_name |
+|---|---|---|---|---|---|---|---|---|---|
+| 2019-05-01 | 3.5 | 0.8784722222222222 | 9.1 | 0.0 | 2.5250000000000004 | 28.89 | 15.96 | 22.215625 | WS1 |
+| 2019-05-02 | 2.5 | 0.6805555555555556 | 7.0 | 0.0 | 2.3645833333333335 | 28.74 | 17.15 | 22.37569444444445 | WS1 |
+| 2019-05-03 | 3.0 | 0.6631944444444444 | 8.6 | 0.0 | 2.3062500000000004 | 28.12 | 15.82 | 21.020208333333333 | WS1 |
+| 2019-05-04 | 2.0 | 0.1423611111111111 | 7.0 | 0.0 | 1.0277777777777777 | 25.38 | 16.06 | 19.477708333333336 | WS1 |
+| 2019-05-05 | 2.0 | 0.4409722222222222 | 6.5 | 0.0 | 1.8958333333333333 | 22.87 | 16.94 | 19.299027777777784 | WS1 |
+
+---
+
+## Table: ddt_brick0002499
+
+**Table Description:** y12_pss_tower_daily_rainfall_20190501_20191230.hndarray - Daily rainfall at the Y-12 meteorological tower (PSS Tower), May to December 2019
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_date | string | Yes | {"description": "date"} |
+| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 244
+
+### Sample Data (5 rows)
+
+| time_series_date | rainfall_inch | sdt_location_name |
+|---|---|---|
+| 2019-05-01 | 0.0 | Y-12 PSS Tower |
+| 2019-05-02 | 0.0 | Y-12 PSS Tower |
+| 2019-05-03 | 0.12 | Y-12 PSS Tower |
+| 2019-05-04 | 0.8200000000000003 | Y-12 PSS Tower |
+| 2019-05-05 | 0.63 | Y-12 PSS Tower |
+
+---
+
+## Table: ddt_brick0002500
+
+**Table Description:** hazen_hobo_WS1_20190622_20191231.hndarray - Hazen Lab HOBO Weather Station Data for WS1 from 2019-06-22 to 2019-12-31
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_datetime | string | Yes | {"description": "datetime"} |
+| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
+| charge_instrument_battery_volt | double | Yes | {"description": "charge, instrument=battery", "unit": "volt"} |
+| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
+| dew_point_degree_fahrenheit | double | Yes | {"description": "dew point", "unit": "degree Fahrenheit"} |
+| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
+| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
+| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 27471
+
+### Sample Data (5 rows)
+
+| time_series_datetime | air_pressure_inhg | charge_instrument_battery_volt | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | dew_point_degree_fahrenheit | rainfall_inch | relative_humidity_percent | solar_radiation_watt_per_square_meter | sdt_location_name |
+|---|---|---|---|---|---|---|---|---|
+| 2019-06-22T13:40:00.000-04:00 | 29.077 | 4.415 | 0.468 | 69.48 | 0.0 | 93.9 | 187.0 | WS1 |
+| 2019-06-22T13:50:00.000-04:00 | 29.074 | 4.409 | 0.468 | 69.31 | 0.0 | 93.5 | 229.0 | WS1 |
+| 2019-06-22T14:00:00.000-04:00 | 29.068 | 4.417 | 0.4687 | 69.52 | 0.0 | 93.5 | 267.0 | WS1 |
+| 2019-06-22T14:10:00.000-04:00 | 29.065 | 4.48 | 0.4687 | 70.08 | 0.0 | 93.9 | 242.0 | WS1 |
+| 2019-06-22T14:20:00.000-04:00 | 29.044 | 4.448 | 0.468 | 70.41 | 0.0 | 92.8 | 264.0 | WS1 |
+
+---
+
+## Table: ddt_brick0002501
+
+**Table Description:** hazen_hobo_WS1_20200101_20201231.hndarray - Hazen Lab HOBO Weather Station Data for WS1 from 2020-01-01 to 2020-12-31
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_datetime | string | Yes | {"description": "datetime"} |
+| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
+| charge_instrument_battery_volt | double | Yes | {"description": "charge, instrument=battery", "unit": "volt"} |
+| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
+| dew_point_degree_fahrenheit | double | Yes | {"description": "dew point", "unit": "degree Fahrenheit"} |
+| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
+| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
+| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 104411
+
+### Sample Data (5 rows)
+
+| time_series_datetime | air_pressure_inhg | charge_instrument_battery_volt | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | dew_point_degree_fahrenheit | rainfall_inch | relative_humidity_percent | solar_radiation_watt_per_square_meter | sdt_location_name |
+|---|---|---|---|---|---|---|---|---|
+| 2020-01-01T00:00:00.000-05:00 | 29.009 | 4.311 | -0.4737 | 29.86 | 0.0 | 71.3 | 1.0 | WS1 |
+| 2020-01-01T00:10:00.000-05:00 | 29.009 | 4.286 | -0.4737 | 29.44 | 0.0 | 70.1 | 1.0 | WS1 |
+| 2020-01-01T00:20:00.000-05:00 | 29.018 | 4.302 | -0.4737 | 29.73 | 0.0 | 68.1 | 1.0 | WS1 |
+| 2020-01-01T00:30:00.000-05:00 | 29.012 | 4.308 | -0.4737 | 29.78 | 0.0 | 67.6 | 1.0 | WS1 |
+| 2020-01-01T00:40:00.000-05:00 | 29.012 | 4.311 | -0.4737 | 29.68 | 0.0 | 67.2 | 1.0 | WS1 |
+
+---
+
+## Table: ddt_brick0002502
+
+**Table Description:** hazen_hobo_WS1_20210101_20211231.hndarray - Hazen Lab HOBO Weather Station Data for WS1 from 2021-01-01 to 2021-12-31
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_datetime | string | Yes | {"description": "datetime"} |
+| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
+| charge_instrument_battery_volt | double | Yes | {"description": "charge, instrument=battery", "unit": "volt"} |
+| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
+| dew_point_degree_fahrenheit | double | Yes | {"description": "dew point", "unit": "degree Fahrenheit"} |
+| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
+| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
+| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 49084
+
+### Sample Data (5 rows)
+
+| time_series_datetime | air_pressure_inhg | charge_instrument_battery_volt | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | dew_point_degree_fahrenheit | rainfall_inch | relative_humidity_percent | solar_radiation_watt_per_square_meter | sdt_location_name |
+|---|---|---|---|---|---|---|---|---|
+| 2021-01-01T00:00:00.000-05:00 | 29.145 | 4.314 | -0.4737 | 48.27 | 0.0 | 97.8 | 1.0 | WS1 |
+| 2021-01-01T00:05:00.000-05:00 | 29.142 | 4.322 | -0.4737 | 48.27 | 0.0 | 97.8 | 1.0 | WS1 |
+| 2021-01-01T00:10:00.000-05:00 | 29.133 | 4.325 | -0.4737 | 48.27 | 0.0 | 97.8 | 1.0 | WS1 |
+| 2021-01-01T00:15:00.000-05:00 | 29.133 | 4.328 | -0.4737 | 48.48 | 0.0 | 97.9 | 1.0 | WS1 |
+| 2021-01-01T00:20:00.000-05:00 | 29.13 | 4.329 | -0.4737 | 48.52 | 0.0 | 97.9 | 1.0 | WS1 |
+
+---
+
+## Table: ddt_brick0002503
+
+**Table Description:** hazen_hobo_WS1_20220101_20220505.hndarray - Hazen Lab HOBO Weather Station Data for WS1 from 2022-01-01 to 2022-05-05
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_datetime | string | Yes | {"description": "datetime"} |
+| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
+| charge_instrument_battery_volt | double | Yes | {"description": "charge, instrument=battery", "unit": "volt"} |
+| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
+| dew_point_degree_fahrenheit | double | Yes | {"description": "dew point", "unit": "degree Fahrenheit"} |
+| gust_speed_mile_per_hour | double | Yes | {"description": "gust speed", "unit": "mile per hour"} |
+| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
+| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
+| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
+| temperature_degree_fahrenheit | double | Yes | {"description": "temperature", "unit": "degree Fahrenheit"} |
+| wind_direction_degree | double | Yes | {"description": "wind direction", "unit": "degree"} |
+| wind_speed_mile_per_hour | double | Yes | {"description": "wind speed", "unit": "mile per hour"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 35836
+
+### Sample Data (5 rows)
+
+| time_series_datetime | air_pressure_inhg | charge_instrument_battery_volt | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | dew_point_degree_fahrenheit | gust_speed_mile_per_hour | rainfall_inch | relative_humidity_percent | solar_radiation_watt_per_square_meter | temperature_degree_fahrenheit | wind_direction_degree | wind_speed_mile_per_hour | sdt_location_name |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2022-01-01T00:00:00.000-05:00 | 28.879 | 4.245 | -0.4737 | 59.54 | 0.0 | 0.0 | 99.6 | 1.0 | 59.62 | 51.0 | 0.0 | WS1 |
+| 2022-01-01T00:05:00.000-05:00 | 28.876 | 4.245 | -0.4737 | 59.54 | 0.0 | 0.0 | 99.6 | 1.0 | 59.62 | 51.0 | 0.0 | WS1 |
+| 2022-01-01T00:10:00.000-05:00 | 28.873 | 4.245 | -0.4737 | 59.84 | 0.0 | 0.0 | 99.6 | 1.0 | 59.92 | 51.0 | 0.0 | WS1 |
+| 2022-01-01T00:15:00.000-05:00 | 28.87 | 4.247 | -0.4737 | 59.8 | 0.0 | 0.0 | 99.6 | 1.0 | 59.87 | 51.0 | 0.0 | WS1 |
+| 2022-01-01T00:20:00.000-05:00 | 28.867 | 4.247 | -0.4737 | 59.72 | 0.0 | 0.0 | 99.8 | 1.0 | 59.74 | 51.0 | 0.0 | WS1 |
+
+---
+
+## Table: ddt_brick0002504
+
+**Table Description:** hazen_hobo_WS3_20220509_20230725_v3.hndarray - Hazen Lab HOBO Weather Station Data for WS3 from 2022-05-09 to 2023-07-25 (v3)
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_datetime | string | Yes | {"description": "datetime"} |
+| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
+| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
+| dew_point_degree_fahrenheit | double | Yes | {"description": "dew point", "unit": "degree Fahrenheit"} |
+| gust_speed_mile_per_hour | double | Yes | {"description": "gust speed", "unit": "mile per hour"} |
+| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
+| rainfall_mathematical_context_cumulative_inch | double | Yes | {"description": "rainfall, mathematical context=cumulative", "unit": "inch"} |
+| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
+| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
+| temperature_degree_fahrenheit | double | Yes | {"description": "temperature", "unit": "degree Fahrenheit"} |
+| wind_direction_degree | double | Yes | {"description": "wind direction", "unit": "degree"} |
+| wind_speed_mile_per_hour | double | Yes | {"description": "wind speed", "unit": "mile per hour"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 42413
+
+### Sample Data (5 rows)
+
+| time_series_datetime | air_pressure_inhg | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | dew_point_degree_fahrenheit | gust_speed_mile_per_hour | rainfall_inch | rainfall_mathematical_context_cumulative_inch | relative_humidity_percent | solar_radiation_watt_per_square_meter | temperature_degree_fahrenheit | wind_direction_degree | wind_speed_mile_per_hour | sdt_location_name |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2022-05-09T14:15:00.000-04:00 | 29.08 | -0.4737 | 60.13 | 6.0 | 0.0 | NULL | 61.7 | 191.0 | 74.08 | 292.0 | 1.0 | WS3 |
+| 2022-05-09T14:30:00.000-04:00 | 29.074 | -0.4737 | 59.99 | 7.0 | 0.0 | NULL | 60.6 | 104.0 | 74.47 | 298.0 | 1.0 | WS3 |
+| 2022-05-09T14:45:00.000-04:00 | 29.08 | -0.4737 | 59.5 | 5.0 | 0.0 | NULL | 59.2 | 941.0 | 74.64 | 288.0 | 1.0 | WS3 |
+| 2022-05-09T15:00:00.000-04:00 | 29.08 | -0.4737 | 57.15 | 6.0 | 0.0 | NULL | 57.5 | 297.0 | 73.0 | 263.0 | 1.0 | WS3 |
+| 2022-05-09T15:15:00.000-04:00 | 29.074 | -0.4737 | 59.14 | 6.0 | 0.0 | NULL | 56.3 | 73.0 | 75.77 | 183.0 | 1.0 | WS3 |
+
+---
+
+## Table: ddt_brick0002505
+
+**Table Description:** hazen_hobo_WS1_20180730_20190622_v3.hndarray - Hazen Lab HOBO Weather Station Data
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_datetime | string | Yes | {"description": "datetime"} |
+| wind_speed_mile_per_hour | double | Yes | {"description": "wind speed", "unit": "mile per hour"} |
+| gust_speed_mile_per_hour | double | Yes | {"description": "gust speed", "unit": "mile per hour"} |
+| wind_direction_degree | double | Yes | {"description": "wind direction", "unit": "degree"} |
+| temperature_degree_fahrenheit | double | Yes | {"description": "temperature", "unit": "degree Fahrenheit"} |
+| temperature_degree_celsius | double | Yes | {"description": "temperature", "unit": "degree Celsius"} |
+| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
+| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
+| air_pressure_millibar | double | Yes | {"description": "air pressure", "unit": "millibar"} |
+| air_pressure_pound_per_square_inch | double | Yes | {"description": "air pressure", "unit": "pound per square inch"} |
+| rainfall_millimeter | double | Yes | {"description": "rainfall", "unit": "millimeter"} |
+| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
+| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
+| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 43436
+
+### Sample Data (5 rows)
+
+| time_series_datetime | wind_speed_mile_per_hour | gust_speed_mile_per_hour | wind_direction_degree | temperature_degree_fahrenheit | temperature_degree_celsius | relative_humidity_percent | air_pressure_inhg | air_pressure_millibar | air_pressure_pound_per_square_inch | rainfall_millimeter | rainfall_inch | solar_radiation_watt_per_square_meter | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | sdt_location_name |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2018-07-30T13:20:00.000-04:00 | 1.916 | 6.76 | 233.47 | 84.66835999999999 | 29.260199999999998 | 58.230000000000004 | 29.02709 | 982.9733757600002 | 14.256771361859998 | 0.0 | 0.0 | NULL | NULL | WS1 |
+| 2018-07-30T13:30:00.000-04:00 | 2.252 | 7.87 | 226.88000000000002 | 84.82262 | 29.3459 | 57.25 | 29.02471 | 982.89277944 | 14.255602415340002 | 0.0 | 0.0 | NULL | NULL | WS1 |
+| 2018-07-30T13:40:00.000-04:00 | 1.6920000000000002 | 5.64 | 231.51 | 85.59374 | 29.7743 | 57.11 | 29.020880000000002 | 982.7630803200001 | 14.25372129552 | 0.0 | 0.0 | NULL | NULL | WS1 |
+| 2018-07-30T13:50:00.000-04:00 | 2.142 | 6.76 | 258.89 | 86.20790000000001 | 30.1155 | 54.83 | 29.01762 | 982.6526836799999 | 14.25212013348 | 0.0 | 0.0 | NULL | NULL | WS1 |
+| 2018-07-30T14:00:00.000-04:00 | 3.154 | 9.01 | 264.36 | 84.90578 | 29.3921 | 56.71 | 29.016750000000002 | 982.6232219999999 | 14.251692829500001 | 0.0 | 0.0 | NULL | NULL | WS1 |
+
+---
+
+## Table: ddt_brick0002506
+
+**Table Description:** hazen_hobo_WS2_20180730_20190622_v3.hndarray - Hazen Lab HOBO Weather Station Data
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_datetime | string | Yes | {"description": "datetime"} |
+| wind_speed_mile_per_hour | double | Yes | {"description": "wind speed", "unit": "mile per hour"} |
+| gust_speed_mile_per_hour | double | Yes | {"description": "gust speed", "unit": "mile per hour"} |
+| wind_direction_degree | double | Yes | {"description": "wind direction", "unit": "degree"} |
+| temperature_degree_fahrenheit | double | Yes | {"description": "temperature", "unit": "degree Fahrenheit"} |
+| temperature_degree_celsius | double | Yes | {"description": "temperature", "unit": "degree Celsius"} |
+| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
+| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
+| air_pressure_millibar | double | Yes | {"description": "air pressure", "unit": "millibar"} |
+| air_pressure_pound_per_square_inch | double | Yes | {"description": "air pressure", "unit": "pound per square inch"} |
+| rainfall_millimeter | double | Yes | {"description": "rainfall", "unit": "millimeter"} |
+| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
+| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
+| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 36886
+
+### Sample Data (5 rows)
+
+| time_series_datetime | wind_speed_mile_per_hour | gust_speed_mile_per_hour | wind_direction_degree | temperature_degree_fahrenheit | temperature_degree_celsius | relative_humidity_percent | air_pressure_inhg | air_pressure_millibar | air_pressure_pound_per_square_inch | rainfall_millimeter | rainfall_inch | solar_radiation_watt_per_square_meter | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | sdt_location_name |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2018-07-30T12:10:00.000-04:00 | 0.0 | 3.38 | 129.34 | 80.6162 | 27.009 | 66.36 | 29.204850000000004 | 988.9930404 | 14.3440788969 | 0.0 | 0.0 | NULL | NULL | WS2 |
+| 2018-07-30T12:20:00.000-04:00 | 0.0 | 2.2600000000000002 | 102.76 | 81.81932 | 27.677400000000002 | 65.23 | 29.20397 | 988.9632400799999 | 14.343646681380001 | 0.0 | 0.0 | NULL | NULL | WS2 |
+| 2018-07-30T12:30:00.000-04:00 | 0.0 | 4.5 | 77.61999999999999 | 82.05458 | 27.8081 | 64.56 | 29.19837 | 988.7736016800001 | 14.340896218980003 | 0.0 | 0.0 | NULL | NULL | WS2 |
+| 2018-07-30T12:40:00.000-04:00 | 0.448 | 3.38 | 323.32 | 82.46354000000001 | 28.0353 | 63.24 | 29.198970000000003 | 988.79392008 | 14.34119091138 | 0.0 | 0.0 | NULL | NULL | WS2 |
+| 2018-07-30T12:50:00.000-04:00 | 0.112 | 3.38 | 296.07 | 82.64642 | 28.136900000000004 | 63.91 | 29.197180000000003 | 988.7333035200002 | 14.340311745719998 | 0.0 | 0.0 | NULL | NULL | WS2 |
+
+---
+
+## Table: ddt_brick0002507
+
+**Table Description:** hazen_hobo_WS2_20190622_20190723_v2.hndarray - Hazen Lab HOBO Weather Station Data for WS2 from 2019-06-22 to 2019-07-23
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_datetime | string | Yes | {"description": "datetime"} |
+| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
+| charge_instrument_battery_volt | double | Yes | {"description": "charge, instrument=battery", "unit": "volt"} |
+| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
+| dew_point_degree_fahrenheit | double | Yes | {"description": "dew point", "unit": "degree Fahrenheit"} |
+| gust_speed_mile_per_hour | double | Yes | {"description": "gust speed", "unit": "mile per hour"} |
+| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
+| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
+| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
+| temperature_degree_fahrenheit | double | Yes | {"description": "temperature", "unit": "degree Fahrenheit"} |
+| wind_direction_degree | double | Yes | {"description": "wind direction", "unit": "degree"} |
+| wind_speed_mile_per_hour | double | Yes | {"description": "wind speed", "unit": "mile per hour"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 4494
+
+### Sample Data (5 rows)
+
+| time_series_datetime | air_pressure_inhg | charge_instrument_battery_volt | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | dew_point_degree_fahrenheit | gust_speed_mile_per_hour | rainfall_inch | relative_humidity_percent | solar_radiation_watt_per_square_meter | temperature_degree_fahrenheit | wind_direction_degree | wind_speed_mile_per_hour | sdt_location_name |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2019-06-22T15:50:00.000-04:00 | 29.189 | 4.433 | 0.3249 | 73.37 | 0.0 | 0.0 | 93.6 | 254.0 | 75.29 | 333.0 | 0.0 | WS2 |
+| 2019-06-22T16:00:00.000-04:00 | 29.195 | 4.397 | 0.3249 | 73.85 | 0.0 | 0.0 | 92.4 | 272.0 | 76.16 | 333.0 | 0.0 | WS2 |
+| 2019-06-22T16:10:00.000-04:00 | 29.183 | 4.46 | 0.3249 | 74.05 | 1.0 | 0.0 | 89.6 | 433.0 | 77.29 | 333.0 | 0.0 | WS2 |
+| 2019-06-22T16:20:00.000-04:00 | 29.165 | 4.435 | 0.3249 | 75.0 | 0.0 | 0.0 | 86.8 | 753.0 | 79.22 | 333.0 | 0.0 | WS2 |
+| 2019-06-22T16:30:00.000-04:00 | 29.174 | 4.414 | 0.3249 | 74.42 | 1.0 | 0.0 | 86.5 | 537.0 | 78.73 | 333.0 | 0.0 | WS2 |
+
+---
+
+## Table: ddt_brick0002508
+
+**Table Description:** hazen_hobo_WS3_20230725_20240522_v3.hndarray - Hazen Lab HOBO Weather Station Data for WS3 from 2023-07-25 to 2024-05-22
+
+### Schema
+
+| Column Name | Data Type | Nullable | Comment |
+|-------------|-----------|----------|----------|
+| time_series_datetime | string | Yes | {"description": "datetime"} |
+| air_pressure_inhg | double | Yes | {"description": "air pressure", "unit": "inHg"} |
+| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | double | Yes | {"description": "concentration, molecule from list=water, physiochemical state=in soil", "unit": "m^3 per m^3"} |
+| dew_point_degree_fahrenheit | double | Yes | {"description": "dew point", "unit": "degree Fahrenheit"} |
+| gust_speed_mile_per_hour | double | Yes | {"description": "gust speed", "unit": "mile per hour"} |
+| rainfall_inch | double | Yes | {"description": "rainfall", "unit": "inch"} |
+| rainfall_mathematical_context_cumulative_inch | double | Yes | {"description": "rainfall, mathematical context=cumulative", "unit": "inch"} |
+| relative_humidity_percent | double | Yes | {"description": "relative humidity", "unit": "percent"} |
+| solar_radiation_watt_per_square_meter | double | Yes | {"description": "solar radiation", "unit": "watt per square meter"} |
+| temperature_degree_fahrenheit | double | Yes | {"description": "temperature", "unit": "degree Fahrenheit"} |
+| wind_direction_degree | double | Yes | {"description": "wind direction", "unit": "degree"} |
+| wind_speed_mile_per_hour | double | Yes | {"description": "wind speed", "unit": "mile per hour"} |
+| sdt_location_name | string | Yes | {"description": "environmental sample location ID", "type": "foreign_key", "references": "sdt_location.sdt_location_name"} |
+
+**Total Rows:** 29032
+
+### Sample Data (5 rows)
+
+| time_series_datetime | air_pressure_inhg | concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | dew_point_degree_fahrenheit | gust_speed_mile_per_hour | rainfall_inch | rainfall_mathematical_context_cumulative_inch | relative_humidity_percent | solar_radiation_watt_per_square_meter | temperature_degree_fahrenheit | wind_direction_degree | wind_speed_mile_per_hour | sdt_location_name |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2023-07-25T09:30:00.000-04:00 | 29.139 | 0.7186 | 72.8 | 6.0 | 0.0 | 0.0 | 83.6 | 482.0 | 78.12 | 278.0 | 1.0 | WS3 |
+| 2023-07-25T09:45:00.000-04:00 | 29.136 | 0.7186 | 73.32 | 6.0 | 0.0 | 0.0 | 81.7 | 517.0 | 79.35 | 298.0 | 1.0 | WS3 |
+| 2023-07-25T10:00:00.000-04:00 | 29.136 | 0.7186 | 72.94 | 9.0 | 0.0 | 0.0 | 79.3 | 597.0 | 79.88 | 286.0 | 1.0 | WS3 |
+| 2023-07-25T10:15:00.000-04:00 | 29.133 | 0.7186 | 73.03 | 6.0 | 0.0 | 0.0 | 77.5 | 587.0 | 80.67 | 296.0 | 1.0 | WS3 |
+| 2023-07-25T10:30:00.000-04:00 | 29.13 | 0.7186 | 73.6 | 6.0 | 0.0 | 0.0 | 76.0 | 629.0 | 81.86 | 278.0 | 1.0 | WS3 |
 
 ---
 
@@ -29446,7 +29680,7 @@ Total Tables: 861
 | feature_sys_oterm_id | string | Yes | {"description": "Environmental or geographic feature at the location, ontology term CURIE", "type": "foreign_key", "references": "sys_oterm.sys_oterm_id"} |
 | feature_sys_oterm_name | string | Yes | {"description": "Environmental or geographic feature at the location"} |
 
-**Total Rows:** 604
+**Total Rows:** 605
 
 ### Sample Data (5 rows)
 
@@ -29694,7 +29928,7 @@ Total Tables: 861
 | input_objects | array<string> | Yes | {"description": "List of references to data that were input to this process"} |
 | output_objects | array<string> | Yes | {"description": "List of references to data that were produced by this process"} |
 
-**Total Rows:** 103122
+**Total Rows:** 103135
 
 ### Sample Data (5 rows)
 
@@ -29736,7 +29970,7 @@ Total Tables: 861
 | sdt_taxon_id | string | Yes | {"description": "Linked process object from sdt_taxon", "type": "foreign_key", "references": "sdt_taxon.sdt_taxon_id"} |
 | sdt_tnseq_library_id | string | Yes | {"description": "Linked process object from sdt_tnseq_library", "type": "foreign_key", "references": "sdt_tnseq_library.sdt_tnseq_library_id"} |
 
-**Total Rows:** 130888
+**Total Rows:** 131132
 
 ### Sample Data (5 rows)
 
@@ -29778,7 +30012,7 @@ Total Tables: 861
 | sdt_taxon_id | string | Yes | {"description": "Linked process object from sdt_taxon", "type": "foreign_key", "references": "sdt_taxon.sdt_taxon_id"} |
 | sdt_tnseq_library_id | string | Yes | {"description": "Linked process object from sdt_tnseq_library", "type": "foreign_key", "references": "sdt_tnseq_library.sdt_tnseq_library_id"} |
 
-**Total Rows:** 115204
+**Total Rows:** 115217
 
 ### Sample Data (5 rows)
 
