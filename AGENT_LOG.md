@@ -4438,3 +4438,21 @@ User: continue the mapping and sync the results when done. Re-created the held p
 836075) and restarted `launch_mapping.sh` with PARALLEL=8 KEEP_FREE=8 (log
 `/scratch/jmc/isolate_mapping_20261218.log`). When the driver exits: run the pslMeta / coverage stages, exchange
 results between dipa and niya (new PSLs on dipa; bin quality and taxonomy on niya), then the file mirror.
+
+## 2026-12-23 sync passed; 27 Well Survey isotopes: existing brick found scrambled, replacement built (not loaded)
+
+- `sync-20261223-122831` passed: 13 brick tables added (Brick0002496-0002508), `sdt_location` updated, six
+  obsolete tables dropped (0000082, 0002353, 0002481, 0002482, 0002486, 0002487); foreign keys 68 passed, 0 failed.
+- Inventory item A7. Read every sheet of the three workbooks in `Stahl - isotopes/Isotopes/`. Correction to the
+  inventory: v3 `Total data` has 108 samples (27 wells x 4 days), not 153 (that was the sheet's last used row).
+- The existing `stahl_stable_isotope_27ws` (Brick0000078, loaded 2021-04-28, 107 rows) is wrong throughout,
+  shown by matching its values to the March 2020 v1 workbook: all 107 rows hold the values of the sample one row
+  earlier in the sheet (DP13-D36 absent; 26 rows hold another well's values), and six of eight variables hold
+  another column (nitrate d15N/d18O = water d18O/d2H; water d2H/d18O = nitrate d18O/d15N; nitrite concentration
+  and d18O exchanged). It has no nitrous oxide.
+- Built `coral_import/stahl_isotopes_27ws_20261223` with `tools/build_stahl_isotopes_27ws_coral_import.py`:
+  `stahl_stable_isotope_27ws_v2` [108 samples, 28 variables: nitrate, nitrite, nitrous oxide and water
+  concentrations and delta values with standard deviations, counts, non-detect flags and the sheet's flags] and an
+  Update Data process. Passes CheckGeneric. The workbook dates day 43 as 2019-10-17; the field log and CORAL have
+  2019-10-16; matched by day number and noted. Site preference of N2O is stored as an isotope ratio with a
+  category context because COMO has no term for it.

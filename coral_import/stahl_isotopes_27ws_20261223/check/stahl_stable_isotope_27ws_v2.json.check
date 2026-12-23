@@ -1,0 +1,72 @@
+property: data variables type <ME:0000293> = Chemical Measurement <DA:0000005>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Stahl Lab <ENIGMA:0000081>
+property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Kristopher Hunt <ENIGMA:0000164>
+property: ENIGMA Campaign <ENIGMA:0000002> = 27 Well Survey <ENIGMA:0000101>
+property: instrument <ME:0000012> = Water isotopes: LWIA V2 (Los Gatos Research) laser analyser; nitrate, nitrite and nitrous oxide isotopes by mass spectrometry
+property: comment <ME:0000011> = Replaces stahl_stable_isotope_27ws.hndarray (Brick0000078), which was wrong throughout: each of its rows held the values of the sample one row earlier in the source sheet (DP13-D36 was absent), and six of its eight variables held another column (nitrate delta 15N and delta 18O were the water delta 18O and delta 2H, water delta 2H and delta 18O were the nitrate delta 18O and delta 15N, nitrite concentration and delta 18O were exchanged). This brick is rebuilt from the later curated workbook and adds nitrous oxide
+property: comment <ME:0000011> = One row per sample: 27 wells on four days of the 27 Well Survey (day 36 = 2019-10-02, 43 = 2019-10-16, 52 = 2019-10-30, 60 = 2019-11-13). The workbook and its README date day 43 as 2019-10-17; the field log has day 43 on 2019-10-16, the day its 27 isotope aliquots were collected, and the samples are matched by day number. Concentrations in uM; isotope ratios are delta values in per mil; standard deviation and count are over the replicate analyses of that sample. Site preference of nitrous oxide is the difference in delta 15N between the central and the terminal nitrogen
+property: comment <ME:0000011> = Non-detects: nitrate reported as 0 with the flag '<LOD' and nitrite reported as '<LOD' are null with 'below detection limit' true. The comment variables give the sheet's flags in words (# = no isotope measurement attempted, concentration too low; *** = attempted, but no isotope data was resolvable; To be rerun). TMW07-D52 has nitrate flagged <LOD and a nitrate delta 15N, as in the sheet
+property: comment <ME:0000011> = Nitrite isotopes of 23 samples were measured on less than 5 nmol (the sheet's 'nmol if < 5' column, in red: lower precision): ED04-D43, ED04-D52, ED06-D36, ED06-D43, EU02-D43, EU02-D52, EU05-D43, FW066-D43, DP13-D43, GW-836-D52, TMW05-D36, TMW05-D43, TMW05-D52, TMW06-D36, FW024-D36, FW103-D36, FW103-D52, FW106-D36, FW106-D52, FW126-D36, FW126-D52, FW127-D36, FW128-D36
+property: comment <ME:0000011> = Water isotope values of 8 samples are the mean of two replicate analyses (FW066-D36, GW-835-D43, GW-836-D43, FW104-D36, FW106-D36, FW106-D43, FW127-D36, FW128-D36); the others are single analyses
+property: comment <ME:0000011> = Since the March 2020 version of this workbook (v1) 10 nitrate isotope pairs were revised and 13 added, 3 nitrate and 4 nitrite concentrations were added, and the nitrous oxide data are new; nitrite and water isotope values are unchanged
+property: comment <ME:0000011> = Source: ENIGMA team Google Drive, 2019_Summer/Fall_27-Well Survey/Stahl - isotopes/Isotopes/2020_1215_Stahl_Hunt_Wankel_Bowman_UW_WHIO_UCD_Isotopesanalyses_v3.xlsx, sheet 'Total data' (the folder's README names it as the curated table; its 'Nitrous oxide' sheet holds the same nitrous oxide values). Not stored: the nitrate concentration in mM, an unlabelled second nitrate delta 15N column that disagrees with the labelled one, the nitrate-nitrite delta 15N difference, coordinates and laboratory ids
+dim: environmental sample <ME:0000100>
+dim_var: environmental sample ID <ME:0000102>
+dim_size: 108
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = nitrate <CHEBI:17632> (micromolar <UO:0000064>)
+composite_microtype: concentration, molecule from list=nitrate, micromolar
+data_var: below <ME:0000363>; relative <ME:0000020> = detection limit; molecule from list <ME:0000381> = nitrate <CHEBI:17632>
+composite_microtype: below, relative=detection limit, molecule from list=nitrate
+data_var: isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrate <CHEBI:17632>; isotope <ME:0000408> = nitrogen-15 atom <CHEBI:36934> (parts per thousand <UO:0000168>)
+composite_microtype: isotope ratio, molecule from list=nitrate, isotope=nitrogen-15 atom, parts per thousand
+data_var: standard deviation <ME:0000149>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrate <CHEBI:17632>; isotope <ME:0000408> = nitrogen-15 atom <CHEBI:36934> (parts per thousand <UO:0000168>)
+composite_microtype: standard deviation, measurement=isotope ratio, molecule from list=nitrate, isotope=nitrogen-15 atom, parts per thousand
+data_var: count <ME:0000126>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrate <CHEBI:17632>; isotope <ME:0000408> = nitrogen-15 atom <CHEBI:36934> (count unit <UO:0000189>)
+composite_microtype: count, measurement=isotope ratio, molecule from list=nitrate, isotope=nitrogen-15 atom, count unit
+data_var: isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrate <CHEBI:17632>; isotope <ME:0000408> = oxygen-18 atom <CHEBI:33815> (parts per thousand <UO:0000168>)
+composite_microtype: isotope ratio, molecule from list=nitrate, isotope=oxygen-18 atom, parts per thousand
+data_var: standard deviation <ME:0000149>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrate <CHEBI:17632>; isotope <ME:0000408> = oxygen-18 atom <CHEBI:33815> (parts per thousand <UO:0000168>)
+composite_microtype: standard deviation, measurement=isotope ratio, molecule from list=nitrate, isotope=oxygen-18 atom, parts per thousand
+data_var: count <ME:0000126>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrate <CHEBI:17632>; isotope <ME:0000408> = oxygen-18 atom <CHEBI:33815> (count unit <UO:0000189>)
+composite_microtype: count, measurement=isotope ratio, molecule from list=nitrate, isotope=oxygen-18 atom, count unit
+data_var: comment <ME:0000011>; molecule from list <ME:0000381> = nitrate <CHEBI:17632>
+composite_microtype: comment, molecule from list=nitrate
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = nitrite <CHEBI:16301> (micromolar <UO:0000064>)
+composite_microtype: concentration, molecule from list=nitrite, micromolar
+data_var: below <ME:0000363>; relative <ME:0000020> = detection limit; molecule from list <ME:0000381> = nitrite <CHEBI:16301>
+composite_microtype: below, relative=detection limit, molecule from list=nitrite
+data_var: isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrite <CHEBI:16301>; isotope <ME:0000408> = nitrogen-15 atom <CHEBI:36934> (parts per thousand <UO:0000168>)
+composite_microtype: isotope ratio, molecule from list=nitrite, isotope=nitrogen-15 atom, parts per thousand
+data_var: standard deviation <ME:0000149>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrite <CHEBI:16301>; isotope <ME:0000408> = nitrogen-15 atom <CHEBI:36934> (parts per thousand <UO:0000168>)
+composite_microtype: standard deviation, measurement=isotope ratio, molecule from list=nitrite, isotope=nitrogen-15 atom, parts per thousand
+data_var: count <ME:0000126>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrite <CHEBI:16301>; isotope <ME:0000408> = nitrogen-15 atom <CHEBI:36934> (count unit <UO:0000189>)
+composite_microtype: count, measurement=isotope ratio, molecule from list=nitrite, isotope=nitrogen-15 atom, count unit
+data_var: isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrite <CHEBI:16301>; isotope <ME:0000408> = oxygen-18 atom <CHEBI:33815> (parts per thousand <UO:0000168>)
+composite_microtype: isotope ratio, molecule from list=nitrite, isotope=oxygen-18 atom, parts per thousand
+data_var: standard deviation <ME:0000149>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrite <CHEBI:16301>; isotope <ME:0000408> = oxygen-18 atom <CHEBI:33815> (parts per thousand <UO:0000168>)
+composite_microtype: standard deviation, measurement=isotope ratio, molecule from list=nitrite, isotope=oxygen-18 atom, parts per thousand
+data_var: count <ME:0000126>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = nitrite <CHEBI:16301>; isotope <ME:0000408> = oxygen-18 atom <CHEBI:33815> (count unit <UO:0000189>)
+composite_microtype: count, measurement=isotope ratio, molecule from list=nitrite, isotope=oxygen-18 atom, count unit
+data_var: comment <ME:0000011>; molecule from list <ME:0000381> = nitrite <CHEBI:16301>
+composite_microtype: comment, molecule from list=nitrite
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = dinitrogen oxide <CHEBI:17045> (micromolar <UO:0000064>)
+composite_microtype: concentration, molecule from list=dinitrogen oxide, micromolar
+data_var: standard deviation <ME:0000149>; measurement <ME:0000120> = concentration <ME:0000129>; molecule from list <ME:0000381> = dinitrogen oxide <CHEBI:17045> (micromolar <UO:0000064>)
+composite_microtype: standard deviation, measurement=concentration, molecule from list=dinitrogen oxide, micromolar
+data_var: isotope ratio <ME:0000403>; molecule from list <ME:0000381> = dinitrogen oxide <CHEBI:17045>; isotope <ME:0000408> = nitrogen-15 atom <CHEBI:36934> (parts per thousand <UO:0000168>)
+composite_microtype: isotope ratio, molecule from list=dinitrogen oxide, isotope=nitrogen-15 atom, parts per thousand
+data_var: standard deviation <ME:0000149>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = dinitrogen oxide <CHEBI:17045>; isotope <ME:0000408> = nitrogen-15 atom <CHEBI:36934> (parts per thousand <UO:0000168>)
+composite_microtype: standard deviation, measurement=isotope ratio, molecule from list=dinitrogen oxide, isotope=nitrogen-15 atom, parts per thousand
+data_var: isotope ratio <ME:0000403>; molecule from list <ME:0000381> = dinitrogen oxide <CHEBI:17045>; isotope <ME:0000408> = oxygen-18 atom <CHEBI:33815> (parts per thousand <UO:0000168>)
+composite_microtype: isotope ratio, molecule from list=dinitrogen oxide, isotope=oxygen-18 atom, parts per thousand
+data_var: standard deviation <ME:0000149>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = dinitrogen oxide <CHEBI:17045>; isotope <ME:0000408> = oxygen-18 atom <CHEBI:33815> (parts per thousand <UO:0000168>)
+composite_microtype: standard deviation, measurement=isotope ratio, molecule from list=dinitrogen oxide, isotope=oxygen-18 atom, parts per thousand
+data_var: isotope ratio <ME:0000403>; molecule from list <ME:0000381> = dinitrogen oxide <CHEBI:17045>; isotope <ME:0000408> = nitrogen-15 atom <CHEBI:36934>; category <ME:0000013> = site preference (delta 15N of the central N minus delta 15N of the terminal N) (parts per thousand <UO:0000168>)
+composite_microtype: isotope ratio, molecule from list=dinitrogen oxide, isotope=nitrogen-15 atom, category=site preference (delta 15N of the central N minus delta 15N of the terminal N), parts per thousand
+data_var: standard deviation <ME:0000149>; measurement <ME:0000120> = isotope ratio <ME:0000403>; molecule from list <ME:0000381> = dinitrogen oxide <CHEBI:17045>; isotope <ME:0000408> = nitrogen-15 atom <CHEBI:36934>; category <ME:0000013> = site preference (delta 15N of the central N minus delta 15N of the terminal N) (parts per thousand <UO:0000168>)
+composite_microtype: standard deviation, measurement=isotope ratio, molecule from list=dinitrogen oxide, isotope=nitrogen-15 atom, category=site preference (delta 15N of the central N minus delta 15N of the terminal N), parts per thousand
+data_var: isotope ratio <ME:0000403>; molecule from list <ME:0000381> = water <CHEBI:15377>; isotope <ME:0000408> = deuterium atom <CHEBI:29237> (parts per thousand <UO:0000168>)
+composite_microtype: isotope ratio, molecule from list=water, isotope=deuterium atom, parts per thousand
+data_var: isotope ratio <ME:0000403>; molecule from list <ME:0000381> = water <CHEBI:15377>; isotope <ME:0000408> = oxygen-18 atom <CHEBI:33815> (parts per thousand <UO:0000168>)
+composite_microtype: isotope ratio, molecule from list=water, isotope=oxygen-18 atom, parts per thousand
+Generic is OK!

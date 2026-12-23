@@ -1,0 +1,2 @@
+process	person	campaign	protocol	date_start	date_end	input_objects	output_objects
+Update Data <PROCESS:0000053>	John-Marc Chandonia <ENIGMA:0000057>	27 Well Survey <ENIGMA:0000101>	null	2026-12-23	2026-12-23	Generic: stahl_stable_isotope_27ws.hndarray	Generic: stahl_stable_isotope_27ws_v2.hndarray
