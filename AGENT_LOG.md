@@ -4395,3 +4395,27 @@ builder.
 - `hazen_hobo_WS2_20180730_20190622_v3` now also moves those 22,233 readings 60 minutes later (checked against
   the raw downloads: 0 difference). `hazen_troll_27ws_v2` note lists the 15 wells whose stick-up differs from the
   surveyed one by 0.15 ft or more and says how to recover the reading below top of casing.
+
+## 2026-12-23 clock sweep of the other weather, Aqua TROLL and Level TROLL bricks (read-only; nothing changed)
+
+User asked whether other WS/sonde bricks could be checked the same way. Method: 2-hour pressure changes of each
+current brick cross-correlated with the weather-station pressure record (corrected WS1/WS2 bricks, the repaired
+exports, the WS3 API bricks); the sun test for stations. 292 bricks: 96 agree within 30 minutes, 24 flagged, 110
+too weakly correlated to judge (nearly all Level TROLL 500 water pressure), 48 without a pressure column, 14 with
+no station record to compare. Flagged groups re-measured at 5-minute resolution:
+- Six spring-2019 Level TROLL 400 bricks (Brick0000019, 20, 24-27; FW-024, GP01-30, FW-215, FW-210, FW-127,
+  FW-103, 2019-04-24 to 06-06): air pressure column 240-245 minutes late, r = 1.00; their three siblings
+  (FW-301, -303, -304) are at 0 to -5.
+- `hazen_aquatroll600_FW-126_20190207_20190604_v4` (Brick0002374): 60 minutes early (r 0.97).
+- Aqua TROLL 600 2019: FW-106 (Brick0002373) +60 in all seasons, EU05 (2370, 2371) +60, GW-835 Oct-Dec (2376)
+  +60, GW-835 Jun-Oct (2375) 0. Against the field sheet's 'Time Measured' for the identical reading: FW-106 brick
+  +59/60 (13 of 14), EU05 +60 (36) and 0 (15), GW-835 0. Level TROLL 400 2019 water pressure +50 to +60 but their
+  readings equal the field sheet's times (0); water pressure can lag the barometer physically, so not conclusive.
+- Eleven-plus SSO Aqua TROLL 600 bricks starting 2026-01-23: 45-65 minutes late against the Area 3 station; the
+  same sondes' bricks ending 2026-01-21/22 are at 0 to -5. The Area 3 station passes the sun test on both sides
+  of that date (midpoint +1), so the shift is in the sonde bricks. 2026-01-23 is the monitoring builder's cutoff
+  between build runs.
+- All WS3 periods (export and API, 2022-2026) pass the sun test: first light +16 to +21, last light -16 to -21.
+- Could not be checked: bricks without a pressure column (48, mostly SSO sondes), Level TROLL 500 (weak), and
+  bricks before 2018-07-30 or between station records.
+None of this affects the two packages awaiting load. Results in the scratchpad (`clockcheck.json`).
