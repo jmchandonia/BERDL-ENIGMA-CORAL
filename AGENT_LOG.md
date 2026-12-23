@@ -4359,3 +4359,23 @@ builder.
   `hazen_hobo_WS2_20190622_20190723_v2` (168 restored, 1 battery value; replaces Brick0002353) and
   `hazen_hobo_WS3_20230725_20240522_v3` (94 restored; on 2024-03-10 four dropped readings restored and four
   shifted ones corrected, as in March 2023; replaces Brick0002487). The builder refuses any other changed value.
+
+## 2026-12-23 review questions on the field-log bricks; the clock correction re-examined (nothing loaded)
+
+- Clock of `hazen_hobo_WS1_20180730_20190622` after the logger change, re-examined at the user's request (could
+  it be shading or season?). Mechanism found row by row: the logger read every 5 minutes for its first 86
+  readings, then every 10; the lab workbook starts 70 minutes later than the export and spaces 14 of the 5-minute
+  readings 10 minutes apart (+70 more), and the brick is the workbook + 60. Sunrise/sunset test (light above
+  8 W/m2 on clear days): brick as stored, first light 219 minutes after sunrise and last light 180 minutes after
+  sunset (latest 195); export clock +20 / -19, midpoint +2, the same in summer 2019, winter 2019-20 and 2020.
+  Light three hours after sunset cannot come from shading. Correction kept; mechanism now in the brick's note.
+- New, not corrected: the WS2 old-logger record (2018-10 to 2019-04-23) has first light 21-28 minutes before
+  sunrise and last light 65-76 before sunset in every period (midpoint -46 to -49), against +32 / -31 for the
+  same station's new logger: its clock looks about 48 minutes early. WS1's old logger is +30 / -4 (midpoint +14).
+- Casing stick-up: one value per well for 28 wells; FW026, FW104, FW127, FW128 have 0 on some days. Kept as a
+  variable; noted in the brick.
+- Unsampled wells' rows hold: datetime, instrument, temperature (347), depth to water (347), stick-up.
+- AODC "Total Dilution": 197 of 211 counts are a whole (or half) number of cells x 2,363 / value, so the count
+  already includes it and falls as it rises; it acts as mL of sample filtered (the 15 "5 ml filtered" notes all
+  have 5). Now stored as volume in mL with that reasoning in a brick comment, marked as inferred.
+- Daily WS1 brick: minimum wind speed (zero every day) dropped; 8 variables.

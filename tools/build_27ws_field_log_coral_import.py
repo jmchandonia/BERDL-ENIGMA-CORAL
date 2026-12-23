@@ -104,7 +104,8 @@ def build_troll(everything, known, report):
                        "sheet's 'Nitrate (NO3 - N) (mg/L)' column, recorded for the 210 samples that were also filtered for DNA"),
                comment("Depth is the depth to water below ground surface in feet, as the sheet gives it (its 'Depth to Water (ft BGS)' = depth below top of casing minus the stick-up). "
                        "Elevation of the casing top above ground is the stick-up the sheet used for that subtraction, which the sheet labels temporary and which differs from the "
-                       "surveyed stick-up of the well construction record for some wells"
+                       "surveyed stick-up of the well construction record for some wells. It is one value per well for 28 wells; FW026, FW104, FW127 and FW128 have 0 on some days and their "
+                       "stick-up on others"
                        + (f". For {len(off)} rows ({', '.join(sorted({n.rsplit('-D', 1)[0] for n in off}))}) the sheet's two depths differ by 0.005 ft although the stick-up is 0" if off else "")),
                comment("Datetime is the sheet's 'Time Measured', stamped US Eastern with the offset of that date. " + (f"Readings dated the day before the sample date: {'; '.join(other_day)}" if other_day else "")),
                comment(f"Wells {', '.join(unsampled)} ({sum(1 for r in body if r[1] in unsampled)} rows) are marked 'DID NOT SAMPLE. Data only from Level TROLL 400 monitoring' in the sheet: "
@@ -138,16 +139,24 @@ def build_aodc(body, known, report):
                  float_var("coefficient of variation", "percent", [ctx("measurement", oterm_value("count")), ctx("category", oterm_value("cell"))],
                            [float(r[91]) if isnum(r[88]) and isnum(r[91]) else None for r in rows])]
     tntc = [r[0] for r in rows if not isnum(r[88])]
+    v_ = [r for r in rows if isnum(r[88])]
+    whole = sum(1 for r in v_ if abs(r[88] / 11.81475 * r[90] / 200 * 2 - round(r[88] / 11.81475 * r[90] / 200 * 2)) < 0.04)
+    assert whole > 0.9 * len(v_), whole
     assert {r[92] for r in rows} == {"3.8% formaldehyde"} and {r[95] for r in rows} == {"D. C. Joyner"} and {r[97] for r in rows} == {"T. C. Hazen"}
     context = [ctx("personnel", oterm_value("Terry Hazen")), ctx("personnel", oterm_value("Dominique Joyner")), ctx("ENIGMA campaign", oterm_value("27 Well Survey")),
                ctx("method", sval("Acridine orange direct counts (AODC) of groundwater preserved in the field with 3.8% formaldehyde and stored at 4 C in 15 mL centrifuge tubes; "
                                   f"slides prepared by D. C. Joyner and counted by T. C. Hazen between {min(counted):%Y-%m-%d} and {max(counted):%Y-%m-%d}")),
                comment("Variables: cell count per mL and the coefficient of variation of the counts across microscope fields (percent). The sheet gives no per-field counts. "
-                       "On the sample dimension, concentration in fold dilution is the sheet's 'Total Dilution' of the sample before counting (1 = undiluted) and the comment is the counter's note"),
+                       "The comment on the sample dimension is the counter's note"),
+               comment("The counts are final cells per mL of groundwater: they already include the sheet's 'Total Dilution' value and must not be multiplied by it. "
+                       f"Every count is a whole number of cells x 2,363 / 'Total Dilution' ({whole} of {len(v_)} counts; 2,363 = 11,815 fields per filter / 5), so the reported "
+                       "count falls as that value rises: it acts as the volume of sample filtered (mL), not as a multiplying dilution factor, and the 15 samples noted "
+                       "'5 ml filtered' all have the value 5. It is stored on the sample dimension as volume in mL, category 'sample filtered for counting (sheet column Total "
+                       "Dilution)'. That reading of the column is inferred from the numbers, not stated in the sheet"),
                comment(f"{len(tntc)} samples the sheet marks TNTC (too numerous to count) have no count: {', '.join(tntc)}"),
                comment(SRC_NOTE + "Master, AODC columns. Older copies of this sheet (dated 2021-04-01) hold the same counts rounded to three significant figures")]
     obj = brick("hazen_aodc_27ws", "Hazen Lab AODC cell counts of the 27 Well Survey groundwater samples", "microbial abundance", context,
-                [sample_dim(names, [typed("concentration", "float", [float(r[90]) if isnum(r[90]) else None for r in rows], "fold dilution", [ctx("category", sval("total dilution before counting"))]),
+                [sample_dim(names, [typed("volume", "float", [float(r[90]) if isnum(r[90]) else None for r in rows], "milliliter", [ctx("category", sval("sample filtered for counting (sheet column Total Dilution)"))]),
                                     typed("comment", "string", [note(r) for r in rows], None, [])])], variables)
     v = [r[88] for r in rows if isnum(r[88])]
     report += [f"## {obj['name']}", "", f"- {len(names)} samples ({len(v)} counts, {len(tntc)} TNTC); wells {len({r[1] for r in rows})}, days {len({r[2] for r in rows})}; "
@@ -169,7 +178,11 @@ def build_weather(D, report):
     variables = []
     for label, (key, unit, j) in want.items():
         for k, stat in enumerate(("maximum", "minimum", "average")):
-            variables.append(float_var(stat, unit, [ctx("measurement", oterm_value(key))], [float(r[j + k]) if isnum(r[j + k]) else None for r in rows]))
+            vals = [float(r[j + k]) if isnum(r[j + k]) else None for r in rows]
+            if key == "wind speed" and stat == "minimum":
+                assert not any(vals)          # zero on every day: not stored (user, 2026-12-23)
+                continue
+            variables.append(float_var(stat, unit, [ctx("measurement", oterm_value(key))], vals))
     context = [ctx("instrument", sval("HOBO Weather Station")),
                {"value_type": term("environmental sample location ID"), "value": {"scalar_type": "object_ref", "object_ref": "WS1"}},
                ctx("personnel", oterm_value("Hazen Lab")),
@@ -179,7 +192,7 @@ def build_weather(D, report):
                comment("Why only these three quantities: the station's LI-COR/HOBOlink export has no wind speed, gust speed or air temperature for this logger between 2019-04-23 and "
                        "2021-12-31, so after 2019-06-22 (the end of the hazen_hobo_WS1_20180730_20190622 brick) these daily statistics are the only record. The sheet's solar radiation, "
                        "relative humidity, soil water content and pressure statistics can be recomputed from the raw 10-minute export and are not stored"),
-               comment("Wind and gust speed are in m/s as the sheet says (the sensor reports in steps of 0.5 m/s). The sheet's 'RAIN DAILY TOTAL (in)' column is not stored here: "
+               comment("Wind and gust speed are in m/s as the sheet says (the sensor reports in steps of 0.5 m/s). The sheet's minimum wind speed is zero on every day and is not stored. The sheet's 'RAIN DAILY TOTAL (in)' column is not stored here: "
                        "it is Y-12 tower rainfall, not this station's rain gauge"),
                comment(SRC_NOTE + "Weather Data" + (f". No station values on {', '.join(blank)}" if blank else ""))]
     dim = {"data_type": term("time series"), "size": len(days), "typed_values": [string_var("date", days)]}

@@ -11,7 +11,7 @@
 
 ## hazen_hobo_WS1_daily_20190501_20191230.hndarray
 
-- 243 days 2019-05-01 to 2019-12-30; 9 variables; day without station values, left out: ['2019-10-08']
+- 243 days 2019-05-01 to 2019-12-30; 8 variables; day without station values, left out: ['2019-10-08']
 
 ## y12_pss_tower_daily_rainfall_20190501_20191230.hndarray
 

@@ -105,8 +105,11 @@ def fix_2019(bid, station, change, report, retime=False):
         times = times[:k] + [x for x, _ in ex]
         assert times == sorted(times) and len(set(times)) == len(times)
         notes.append(f"The same {n} readings were stamped {shift[0]} to {shift[-1]} minutes late (199 minutes for all but the first day): they are the export's readings in the same order "
-                     "(relative humidity equal for every one), the source workbook is about an hour later than the export and the earlier brick added another hour. "
-                     "Their datetimes are now the export's. The sun agrees with the export: the daily solar-radiation peak fell about three hours after solar noon with the old times")
+                     "(relative humidity equal for every one). How the times diverged: the logger read every 5 minutes for its first 86 readings and every 10 after; the source "
+                     "workbook starts 70 minutes later than the export and spaces 14 of those 5-minute readings 10 minutes apart, which adds another 70, and the earlier brick "
+                     "added an hour to the workbook's times. Their datetimes are now the export's. Check against the sun, which shading cannot explain: with the old times "
+                     "light lasted until about 3 hours after sunset on every clear day; with the export's times first light is about 20 minutes after sunrise and last light "
+                     "about 20 minutes before sunset, as in the station's later record")
     rows = [{c: values[c][i] for c in cols} for i in range(len(times))]
     defs_ = {c: mu.var_def(x) for c, x in zip(cols, st["typed_values"])}
     new_name = mu.next_name(st["name"])

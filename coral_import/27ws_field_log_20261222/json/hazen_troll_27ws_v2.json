@@ -84,7 +84,7 @@
    },
    "value": {
     "scalar_type": "string",
-    "string_value": "Depth is the depth to water below ground surface in feet, as the sheet gives it (its 'Depth to Water (ft BGS)' = depth below top of casing minus the stick-up). Elevation of the casing top above ground is the stick-up the sheet used for that subtraction, which the sheet labels temporary and which differs from the surveyed stick-up of the well construction record for some wells. For 33 rows (FW106, GW-835) the sheet's two depths differ by 0.005 ft although the stick-up is 0"
+    "string_value": "Depth is the depth to water below ground surface in feet, as the sheet gives it (its 'Depth to Water (ft BGS)' = depth below top of casing minus the stick-up). Elevation of the casing top above ground is the stick-up the sheet used for that subtraction, which the sheet labels temporary and which differs from the surveyed stick-up of the well construction record for some wells. It is one value per well for 28 wells; FW026, FW104, FW127 and FW128 have 0 on some days and their stick-up on others. For 33 rows (FW106, GW-835) the sheet's two depths differ by 0.005 ft although the stick-up is 0"
    }
   },
   {

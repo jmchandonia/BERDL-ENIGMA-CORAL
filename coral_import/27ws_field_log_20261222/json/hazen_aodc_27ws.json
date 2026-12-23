@@ -74,7 +74,18 @@
    },
    "value": {
     "scalar_type": "string",
-    "string_value": "Variables: cell count per mL and the coefficient of variation of the counts across microscope fields (percent). The sheet gives no per-field counts. On the sample dimension, concentration in fold dilution is the sheet's 'Total Dilution' of the sample before counting (1 = undiluted) and the comment is the counter's note"
+    "string_value": "Variables: cell count per mL and the coefficient of variation of the counts across microscope fields (percent). The sheet gives no per-field counts. The comment on the sample dimension is the counter's note"
+   }
+  },
+  {
+   "value_type": {
+    "term_name": "comment",
+    "oterm_ref": "ME:0000011",
+    "oterm_name": "comment"
+   },
+   "value": {
+    "scalar_type": "string",
+    "string_value": "The counts are final cells per mL of groundwater: they already include the sheet's 'Total Dilution' value and must not be multiplied by it. Every count is a whole number of cells x 2,363 / 'Total Dilution' (197 of 211 counts; 2,363 = 11,815 fields per filter / 5), so the reported count falls as that value rises: it acts as the volume of sample filtered (mL), not as a multiplying dilution factor, and the 15 samples noted '5 ml filtered' all have the value 5. It is stored on the sample dimension as volume in mL, category 'sample filtered for counting (sheet column Total Dilution)'. That reading of the column is inferred from the numbers, not stated in the sheet"
    }
   },
   {
@@ -590,9 +601,9 @@
     },
     {
      "value_type": {
-      "term_name": "concentration",
-      "oterm_ref": "ME:0000129",
-      "oterm_name": "concentration"
+      "term_name": "volume",
+      "oterm_ref": "ME:0000360",
+      "oterm_name": "volume"
      },
      "values": {
       "scalar_type": "float",
@@ -832,9 +843,9 @@
       ]
      },
      "value_units": {
-      "term_name": "fold dilution",
-      "oterm_ref": "UO:0000322",
-      "oterm_name": "fold dilution"
+      "term_name": "milliliter",
+      "oterm_ref": "UO:0000098",
+      "oterm_name": "milliliter"
      },
      "value_context": [
       {
@@ -845,7 +856,7 @@
        },
        "value": {
         "scalar_type": "string",
-        "string_value": "total dilution before counting"
+        "string_value": "sample filtered for counting (sheet column Total Dilution)"
        }
       }
      ]

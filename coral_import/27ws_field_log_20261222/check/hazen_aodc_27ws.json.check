@@ -3,13 +3,14 @@ property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Terry Hazen <ENIGMA:00000
 property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Dominique Joyner <ENIGMA:0000068>
 property: ENIGMA Campaign <ENIGMA:0000002> = 27 Well Survey <ENIGMA:0000101>
 property: method <ME:0000007> = Acridine orange direct counts (AODC) of groundwater preserved in the field with 3.8% formaldehyde and stored at 4 C in 15 mL centrifuge tubes; slides prepared by D. C. Joyner and counted by T. C. Hazen between 2019-08-29 and 2019-12-20
-property: comment <ME:0000011> = Variables: cell count per mL and the coefficient of variation of the counts across microscope fields (percent). The sheet gives no per-field counts. On the sample dimension, concentration in fold dilution is the sheet's 'Total Dilution' of the sample before counting (1 = undiluted) and the comment is the counter's note
+property: comment <ME:0000011> = Variables: cell count per mL and the coefficient of variation of the counts across microscope fields (percent). The sheet gives no per-field counts. The comment on the sample dimension is the counter's note
+property: comment <ME:0000011> = The counts are final cells per mL of groundwater: they already include the sheet's 'Total Dilution' value and must not be multiplied by it. Every count is a whole number of cells x 2,363 / 'Total Dilution' (197 of 211 counts; 2,363 = 11,815 fields per filter / 5), so the reported count falls as that value rises: it acts as the volume of sample filtered (mL), not as a multiplying dilution factor, and the 15 samples noted '5 ml filtered' all have the value 5. It is stored on the sample dimension as volume in mL, category 'sample filtered for counting (sheet column Total Dilution)'. That reading of the column is inferred from the numbers, not stated in the sheet
 property: comment <ME:0000011> = 21 samples the sheet marks TNTC (too numerous to count) have no count: EU05-D14, EU05-D15, FW106-D12, FW106-D14, FW106-D15, FW106-D16, FW106-D17, FW106-D18, FW106-D19, FW106-D20, FW106-D21, FW106-D22, FW106-D23, FW106-D24, FW106-D25, FW106-D26, FW106-D27, FW106-D28, FW106-D29, GW-835-D14, GW-835-D22
 property: comment <ME:0000011> = Source: ENIGMA team Google Drive, 2019_Summer/Fall_27-Well Survey/Hazen - Field Log and TROLL data/27Well_2019_Field_Log.xlsx (last updated 2025-12-01), sheet Master, AODC columns. Older copies of this sheet (dated 2021-04-01) hold the same counts rounded to three significant figures
 dim: environmental sample <ME:0000100>
 dim_var: environmental sample ID <ME:0000102>
-dim_var: concentration <ME:0000129>; category <ME:0000013> = total dilution before counting (fold dilution <UO:0000322>)
-composite_microtype: concentration, category=total dilution before counting, fold dilution
+dim_var: volume <ME:0000360>; category <ME:0000013> = sample filtered for counting (sheet column Total Dilution) (milliliter <UO:0000098>)
+composite_microtype: volume, category=sample filtered for counting (sheet column Total Dilution), milliliter
 dim_var: comment <ME:0000011>
 dim_size: 232
 data_var: count <ME:0000126>; category <ME:0000013> = cell <ME:0000040>; method <ME:0000007> = AODC (cells per milliliter <UO:0000201>)

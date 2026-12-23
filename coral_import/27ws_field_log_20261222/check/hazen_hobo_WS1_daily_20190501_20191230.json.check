@@ -4,15 +4,13 @@ property: environmental sample location ID <ME:0000228> = WS1 <WS1>
 property: ENIGMA Labs and Personnel <ENIGMA:0000029> = Hazen Lab <ENIGMA:0000066>
 property: comment <ME:0000011> = Daily maximum, minimum and mean of the Area 2 weather station (WS1) 10-minute readings of wind speed, gust speed and air temperature, as computed by the Hazen Lab. A day here is the UTC day (20:00 to 20:00 Eastern Daylight Time): with that window the sheet's other columns (solar radiation, relative humidity, soil water content, pressure) reproduce exactly from the station's raw export on all 241 complete days
 property: comment <ME:0000011> = Why only these three quantities: the station's LI-COR/HOBOlink export has no wind speed, gust speed or air temperature for this logger between 2019-04-23 and 2021-12-31, so after 2019-06-22 (the end of the hazen_hobo_WS1_20180730_20190622 brick) these daily statistics are the only record. The sheet's solar radiation, relative humidity, soil water content and pressure statistics can be recomputed from the raw 10-minute export and are not stored
-property: comment <ME:0000011> = Wind and gust speed are in m/s as the sheet says (the sensor reports in steps of 0.5 m/s). The sheet's 'RAIN DAILY TOTAL (in)' column is not stored here: it is Y-12 tower rainfall, not this station's rain gauge
+property: comment <ME:0000011> = Wind and gust speed are in m/s as the sheet says (the sensor reports in steps of 0.5 m/s). The sheet's minimum wind speed is zero on every day and is not stored. The sheet's 'RAIN DAILY TOTAL (in)' column is not stored here: it is Y-12 tower rainfall, not this station's rain gauge
 property: comment <ME:0000011> = Source: ENIGMA team Google Drive, 2019_Summer/Fall_27-Well Survey/Hazen - Field Log and TROLL data/27Well_2019_Field_Log.xlsx (last updated 2025-12-01), sheet Weather Data. No station values on 2019-10-08
 dim: time series <ME:0000004>
 dim_var: date <ME:0000009>
 dim_size: 243
 data_var: maximum <ME:0000152>; measurement <ME:0000120> = wind speed <ME:0000316> (meter per second <UO:0000094>)
 composite_microtype: maximum, measurement=wind speed, meter per second
-data_var: minimum <ME:0000151>; measurement <ME:0000120> = wind speed <ME:0000316> (meter per second <UO:0000094>)
-composite_microtype: minimum, measurement=wind speed, meter per second
 data_var: average <ME:0000147>; measurement <ME:0000120> = wind speed <ME:0000316> (meter per second <UO:0000094>)
 composite_microtype: average, measurement=wind speed, meter per second
 data_var: maximum <ME:0000152>; measurement <ME:0000120> = gust speed <ME:0000317> (meter per second <UO:0000094>)
