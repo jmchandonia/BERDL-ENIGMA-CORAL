@@ -1,0 +1,5 @@
+process	person	campaign	protocol	date_start	date_end	input_objects	output_objects
+Assay Environment <PROCESS:0000004>	Hazen Lab <ENIGMA:0000066>	Field Sampling <ENIGMA:0000095>	null	2019-06-22	2019-12-31	Location: WS1	Generic: hazen_hobo_WS1_20190622_20191231.hndarray
+Assay Environment <PROCESS:0000004>	Hazen Lab <ENIGMA:0000066>	Field Sampling <ENIGMA:0000095>	null	2020-01-01	2020-12-31	Location: WS1	Generic: hazen_hobo_WS1_20200101_20201231.hndarray
+Assay Environment <PROCESS:0000004>	Hazen Lab <ENIGMA:0000066>	Field Sampling <ENIGMA:0000095>	null	2021-01-01	2021-12-31	Location: WS1	Generic: hazen_hobo_WS1_20210101_20211231.hndarray
+Assay Environment <PROCESS:0000004>	Hazen Lab <ENIGMA:0000066>	Field Sampling <ENIGMA:0000095>	null	2022-01-01	2022-05-05	Location: WS1	Generic: hazen_hobo_WS1_20220101_20220505.hndarray

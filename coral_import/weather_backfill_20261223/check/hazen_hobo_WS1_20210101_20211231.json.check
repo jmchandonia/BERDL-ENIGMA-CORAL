@@ -1,0 +1,18 @@
+property: instrument <ME:0000012> = HOBO Weather Station
+property: environmental sample location ID <ME:0000228> = WS1 <WS1>
+property: data variables type <ME:0000293> = Environmental Measurement <DA:0000004>
+property: comment <ME:0000011> = Provenance: licor_export, area2_2021-2025_11_25_18_03_03_EST.csv
+property: comment <ME:0000011> = Recovered 2026-12-23: the export has one column per logger for each measurement, and the builder let the blank column of one logger hide the other logger's value. This is the Area 2 station's older logger (20576271), none of whose export record had been loaded. The export has no wind speed, gust speed, wind direction or air temperature for this logger in this period (those columns are empty in the export itself); dew point and relative humidity are present. Soil water content is as recorded, including the negative readings of a failed probe.
+dim: time series <ME:0000004>
+dim_var: datetime <ME:0000180>
+dim_size: 49084
+data_var: air pressure <ME:0000314> (inHg <ME:0000476>)
+data_var: charge <ME:0000313>; instrument <ME:0000012> = battery (volt <UO:0000218>)
+composite_microtype: charge, instrument=battery, volt
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = water <CHEBI:15377>; physiochemical state <ME:0000037> = in soil (m^3 per m^3 <ME:0000324>)
+composite_microtype: concentration, molecule from list=water, physiochemical state=in soil, m^3 per m^3
+data_var: dew point <ME:0000475> (degree Fahrenheit <UO:0000195>)
+data_var: rainfall <ME:0000319> (inch <ME:0000323>)
+data_var: relative humidity <ME:0000321> (percent <UO:0000187>)
+data_var: solar radiation <ME:0000318> (watt per square meter <UO:0000155>)
+Generic is OK!

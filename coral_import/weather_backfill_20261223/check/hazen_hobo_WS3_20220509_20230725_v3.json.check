@@ -1,0 +1,22 @@
+property: instrument <ME:0000012> = HOBO Weather Station
+property: environmental sample location ID <ME:0000228> = WS3 <WS3>
+property: data variables type <ME:0000293> = Environmental Measurement <DA:0000004>
+property: comment <ME:0000011> = Provenance: licor_export, area3_2022-2024-2025_05_29_13_27_25_EDT_1.csv
+property: comment <ME:0000011> = Replaces hazen_hobo_WS3_20220509_20230725_v2.hndarray (Brick0002486), which held rainfall only and said the station recorded nothing else until 2023-07-25. Recovered 2026-12-23: the export has one column per logger for each measurement, and the builder let the blank column of one logger hide the other logger's value. The station's wind, temperature, humidity, dew point, pressure, solar radiation and soil water content sensors recorded throughout; the rainfall values are unchanged. Soil water content is as recorded, including negative readings.
+dim: time series <ME:0000004>
+dim_var: datetime <ME:0000180>
+dim_size: 42413
+data_var: air pressure <ME:0000314> (inHg <ME:0000476>)
+data_var: concentration <ME:0000129>; molecule from list <ME:0000381> = water <CHEBI:15377>; physiochemical state <ME:0000037> = in soil (m^3 per m^3 <ME:0000324>)
+composite_microtype: concentration, molecule from list=water, physiochemical state=in soil, m^3 per m^3
+data_var: dew point <ME:0000475> (degree Fahrenheit <UO:0000195>)
+data_var: gust speed <ME:0000317> (mile per hour <ME:0000322>)
+data_var: rainfall <ME:0000319> (inch <ME:0000323>)
+data_var: rainfall <ME:0000319>; mathematical context <ME:0000018> = cumulative <ME:0000477> (inch <ME:0000323>)
+composite_microtype: rainfall, mathematical context=cumulative, inch
+data_var: relative humidity <ME:0000321> (percent <UO:0000187>)
+data_var: solar radiation <ME:0000318> (watt per square meter <UO:0000155>)
+data_var: temperature <ME:0000123> (degree Fahrenheit <UO:0000195>)
+data_var: wind direction <ME:0000320> (degree <UO:0000185>)
+data_var: wind speed <ME:0000316> (mile per hour <ME:0000322>)
+Generic is OK!

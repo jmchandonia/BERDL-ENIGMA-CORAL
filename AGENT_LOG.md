@@ -4294,3 +4294,30 @@ concentration terms against COMO; include filter volume; investigate the four ou
   content values 2019-04-23 to 04-29; WS1 solar radiation 2022-01-01 to 05-05.
 - Rebuilt `coral_import/27ws_field_log_20261222`: `hazen_troll_27ws_v2` [1,890], `hazen_aodc_27ws` [232],
   `hazen_hobo_WS1_daily_20190501_20191230` [243 days, 9 variables]. All pass CheckGeneric.
+
+## 2026-12-23 masking bug fixed in cm_build; weather backfill package built; a clock error found (nothing loaded)
+
+User: fix the bug and backfill (yes); asked for the evidence on wind units, the origin of the sample records, and
+whether the folder says which Y-12 tower; the 2019 Y-12 rain is not under the 2026 release's restrictions and
+may go into CORAL.
+- `continuous_monitoring/cm_build.py` `_accept`: within one source file a value now replaces a blank. Ran
+  `cm_build.py --mode backfill --exports-only --no-state` on dipa from a copy in /tmp (output /tmp/jmc_cm_exports,
+  copied to the scratchpad `cmfix/`); live feed code and tables untouched. Result: WS1 36,149 / 104,411 / 49,084 /
+  58,535 / 12,024 sensor rows for 2019-2023 and WS3 with all sensors from 2022-05-09. The builder in
+  `field_automated_measurements/tools` (best-record step) has the same flaw and is not yet patched.
+- Built `coral_import/weather_backfill_20261223` with `tools/build_weather_backfill_coral_import.py`: four new WS1
+  bricks (2019-06-22 to 2019-12-31, 2020, 2021, 2022-01-01 to 2022-05-05; 216,794 rows) and
+  `hazen_hobo_WS3_20220509_20230725_v3` (42,413 rows, 11 variables) replacing Brick0002486. All pass CheckGeneric.
+- Wind units, evidence: manufacturer resolution of the S-WSB-M003 is 0.5 m/s (1.1 mph); before 2019-04-23 the
+  stored gusts step by 1.12 (mph); after it they step by 0.5 and pair one-to-one with the export's integer mph as
+  0.5->1, 1.0->2, 1.5->3, 2.0->5, 2.5->6; stored means drop by a factor of about 2.7 across the change at both
+  stations; the field log's daily sheet labels the same numbers m/s.
+- Sample records: `samples_27ws.tsv` and `process_sampling_27ws.tsv` on the hub (2020-09-24, 2,240 rows), written
+  by the user's `DumpFieldSamplesTSV3/4.java` (2020-09-23), one Sample per row of the field sheet.
+- Y-12 tower: the survey folder's 18 documents, 10 slide decks and 9 workbooks say only "Y-12 Data Tower" (the
+  two Master sheets). The Dixon thesis uses the rainfall without naming the station. Not determined.
+- New finding: in `hazen_hobo_WS1_20180730_20190622_v2` (Brick0002482) the 8,678 readings after the logger change
+  (2019-04-23) are the export's readings in the same order but stamped 199 minutes late (130 on the first day).
+  The source workbook is about 60-70 minutes later than the export and the brick a further 60. The sun agrees
+  with the export: the solar-radiation centroid is 178 minutes after true solar noon for that segment of the
+  brick against 13-28 for its earlier segments and -25 for the export. WS2's brick agrees with its export.

@@ -307,7 +307,11 @@ class Builder:
         cell = self.cells[(table, timestamp)]
         current = cell.get(label)
         candidate = (rec.source_priority, rec.source_path, value, source_kind)
-        if current is None or candidate[:2] < current[:2]:
+        # An export row has one column per logger for the same measurement (the station's old and new
+        # logger): the column of the logger that was not installed is blank.  A blank must not mask
+        # the other column's value, so within one source a value replaces a blank.
+        if (current is None or candidate[:2] < current[:2]
+                or (candidate[:2] == current[:2] and current[2] is None and value is not None)):
             cell[label] = candidate
 
     def _add_records(self, records: list, source_kind: str) -> None:

@@ -1,0 +1,7 @@
+toolx.upload_brick('hazen_hobo_WS1_20190622_20191231.json')
+toolx.upload_brick('hazen_hobo_WS1_20200101_20201231.json')
+toolx.upload_brick('hazen_hobo_WS1_20210101_20211231.json')
+toolx.upload_brick('hazen_hobo_WS1_20220101_20220505.json')
+toolx.upload_process('Assay Environment', 'process_assay_environment_weather_backfill_20261223.tsv')
+toolx.upload_brick('hazen_hobo_WS3_20220509_20230725_v3.json')
+toolx.upload_process('Update Data', 'process_update_data_weather_backfill_20261223.tsv')
