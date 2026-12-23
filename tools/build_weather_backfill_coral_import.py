@@ -30,8 +30,8 @@ CM_FIX = SCRATCH / "cmfix"
 mu.CM_OUT = CM_FIX
 EASTERN = mu.EASTERN
 BATTERY = "charge_instrument_battery_volt"
-# WS1: the last reading of hazen_hobo_WS1_20180730_20190622_v2 is the export's 2019-06-22 14:50 EDT reading (RH 93.8)
-WS1_AFTER = dt.datetime(2019, 6, 22, 14, 50, tzinfo=EASTERN)
+# WS1: the last reading of hazen_hobo_WS1_20180730_20190622 is the export's 2019-06-22 13:30 EDT reading (paired in sequence, see fix_2019)
+WS1_AFTER = dt.datetime(2019, 6, 22, 13, 30, tzinfo=EASTERN)
 WS1_BEFORE = dt.datetime(2022, 5, 9, 14, 15, tzinfo=EASTERN)     # first reading of hazen_hobo_WS1_20220509_20221231
 WS3_BEFORE = dt.datetime(2023, 7, 25, 9, 30, tzinfo=EASTERN)     # first reading of hazen_hobo_WS3_20230725_20240522_v2
 BUG = ("Recovered 2026-12-23: the export has one column per logger for each measurement, and the builder let the blank column of one logger hide the "
@@ -72,6 +72,53 @@ def make(station, name, description, comments, rows, cols, tst, d, report):
     return obj, f"{first:%Y-%m-%d}", f"{last:%Y-%m-%d}"
 
 
+MPS_TO_MPH = 2.2369363
+STORED_NOW = Path("/scratch/jmc/coral_stored_27ws")
+EXPORT_NOW = REPO / "sync-coral-to-berdl/exports/sync-20261222-144533/berdl_upload/data"
+WIND, GUST, RH = "wind_speed_mile_per_hour", "gust_speed_mile_per_hour", "relative_humidity_percent"
+
+
+def fix_2019(bid, station, change, report, retime=False):
+    """v3 of a 2018-2019 station brick: the readings of the HOBOlink logger (from 2019-04-23) have wind and gust speed in m/s under an mph
+    unit; for WS1 they are also stamped later than the station export says."""
+    mu.STORED, mu.EXPORT_DATA = STORED_NOW, EXPORT_NOW
+    st, cols, times, values = mu.load_stored(bid)
+    k = next(i for i, x in enumerate(times) if x >= change)
+    n = len(times) - k
+    seg = [v for c in (WIND, GUST) for v in values[c][k:] if v is not None]
+    before = [v for v in values[GUST][max(0, k - 4000):k] if v]
+    # the sensor's m/s readings are multiples of 0.5 up to 7.5 and 0.5-steps offset by 0.1 above that (8.1, 8.6, 9.1, ...; the field log's daily maxima show the same values)
+    half = lambda v: abs(v * 2 - round(v * 2)) < 1e-6 or (v > 8 and abs((v - 0.1) * 2 - round((v - 0.1) * 2)) < 1e-6)
+    assert all(half(v) for v in seg), f"{bid}: values after the change are not steps of 0.5"
+    assert sum(abs(v * 2 - round(v * 2)) < 1e-6 for v in before) < 0.6 * len(before), f"{bid}: values before the change also step by 0.5"
+    for c in (WIND, GUST):
+        values[c] = values[c][:k] + [None if v is None else round(v * MPS_TO_MPH, 4) for v in values[c][k:]]
+    notes = [f"Replaces {st['name']} ({bid}). The last {n} readings, from the station's HOBOlink logger (installed 2019-04-23), had wind speed and gust speed in m/s "
+             "under the mile-per-hour unit: the source workbook's header says mph for the whole file, but these values step by 0.5 (the sensor's resolution, 0.5 m/s = 1.12 mph) "
+             f"and pair one to one with the station export's mph readings. They are now multiplied by {MPS_TO_MPH} so the whole column is mph. No other value changed"]
+    if retime:
+        _, crows = mu.cm_table("hazen_hobo_ws1")
+        ex = [(x, v) for x, v, p, s in crows if v.get(RH) is not None][:n]
+        assert len(ex) == n and all(abs(a[1][RH] - b) < 0.051 for a, b in zip(ex, values[RH][k:])), f"{bid}: export readings do not line up"
+        shift = sorted({round((a - b[0]).total_seconds() / 60) for a, b in zip(times[k:], ex)})
+        times = times[:k] + [x for x, _ in ex]
+        assert times == sorted(times) and len(set(times)) == len(times)
+        notes.append(f"The same {n} readings were stamped {shift[0]} to {shift[-1]} minutes late (199 minutes for all but the first day): they are the export's readings in the same order "
+                     "(relative humidity equal for every one), the source workbook is about an hour later than the export and the earlier brick added another hour. "
+                     "Their datetimes are now the export's. The sun agrees with the export: the daily solar-radiation peak fell about three hours after solar noon with the old times")
+    rows = [{c: values[c][i] for c in cols} for i in range(len(times))]
+    defs_ = {c: mu.var_def(x) for c, x in zip(cols, st["typed_values"])}
+    new_name = mu.next_name(st["name"])
+    obj = mu.assemble(st, new_name, st["description"], notes, (times, rows), cols, defs_)
+    ab.write_brick(obj)
+    if retime:
+        assert times[-1] == WS1_AFTER, times[-1]
+    report += [f"## {new_name}", "", f"- replaces {st['name']} ({bid}); {len(times)} rows; {n} readings from {mu.iso(times[k])}: wind and gust x {MPS_TO_MPH}"
+               + (f"; datetimes moved earlier by {shift[0]} to {shift[-1]} minutes; last reading now {mu.iso(times[-1])}" if retime else ""),
+               f"- gust after the change: max {max(v for v in values[GUST][k:] if v is not None):g} mph; before: max {max(v for v in values[GUST][:k] if v is not None):g} mph", ""]
+    return st["name"], new_name
+
+
 def main():
     oo.stage_validator()
     ab.load_ontology_names()
@@ -103,9 +150,14 @@ def main():
     old = "hazen_hobo_WS3_20220509_20230725_v2.hndarray"
     obj, d0, d1 = make("WS3", "hazen_hobo_WS3_20220509_20230725_v3.hndarray", "Hazen Lab HOBO Weather Station Data for WS3 from 2022-05-09 to 2023-07-25 (v3)",
                        f"Replaces {old} (Brick0002486), which held rainfall only and said the station recorded nothing else until 2023-07-25. " + BUG
-                       + "The station's wind, temperature, humidity, dew point, pressure, solar radiation and soil water content sensors recorded throughout; the rainfall "
-                       "values are unchanged. Soil water content is as recorded, including negative readings.", rows, cols, tst, d, report)
+                       + "The station's wind, temperature, humidity, dew point, pressure, solar radiation and soil water content sensors recorded throughout. The rainfall "
+                       "values are unchanged except on 2023-03-12: the four readings of 03:00 to 03:45 EDT, which the earlier brick dropped, are restored, and the three of "
+                       "04:00 to 04:30, to which it had given the previous hour's values, are corrected from the export. Soil water content is as recorded, including "
+                       "negative readings.", rows, cols, tst, d, report)
     upd.append((old, obj["name"]))
+    # ---- the two 2018-2019 bricks: wind units, and the WS1 clock
+    upd.append(fix_2019("Brick0002482", "WS1", dt.datetime(2019, 4, 23, 16, 35, tzinfo=EASTERN), report, retime=True))
+    upd.append(fix_2019("Brick0002481", "WS2", dt.datetime(2019, 4, 23, 15, 35, tzinfo=EASTERN), report))
     # ---- processes and import list
     p_new, p_upd = "process_assay_environment_weather_backfill_20261223.tsv", "process_update_data_weather_backfill_20261223.tsv"
     write_process(ab.PROCESS_OUT / p_new, [{"process": "Assay Environment <PROCESS:0000004>", "person": "Hazen Lab <ENIGMA:0000066>", "campaign": "Field Sampling <ENIGMA:0000095>",

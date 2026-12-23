@@ -4321,3 +4321,23 @@ may go into CORAL.
   The source workbook is about 60-70 minutes later than the export and the brick a further 60. The sun agrees
   with the export: the solar-radiation centroid is 178 minutes after true solar noon for that segment of the
   brick against 13-28 for its earlier segments and -25 for the export. WS2's brick agrees with its export.
+
+## 2026-12-23 both packages revised after the user's decisions (nothing loaded)
+
+User: keep the 350 Sample records of the unsampled wells (they are samples in the field sheet); Y-12 rain goes to
+CORAL at PSS Tower; replace the two 2018-2019 station bricks; rebuild the Lakehouse feed rows and patch the older
+builder.
+- `coral_import/27ws_field_log_20261222`: `hazen_troll_27ws_v2` again holds all 2,240 rows (unsampled wells kept,
+  described in a comment); new `y12_pss_tower_daily_rainfall_20190501_20191230` [244 days] with a new Location
+  `PSS Tower` (same name, coordinates, region and feature as `enigmay12.weather.sdt_location`), loaded first with
+  `toolx.update_core`. The sheet names only "Y-12 Data Tower"; the tower is the user's decision and the brick says so.
+- `coral_import/weather_backfill_20261223`: added `hazen_hobo_WS1_20180730_20190622_v3` (wind and gust of the
+  last 8,678 readings x 2.2369363; their datetimes moved to the export's, 130 to 200 minutes earlier; last reading
+  now 2019-06-22 13:30 EDT) and `hazen_hobo_WS2_20180730_20190622_v3` (wind and gust of the last 8,677 readings
+  converted). The first recovered WS1 brick now starts at 13:40 that day (27,471 rows). Gusts of 8 m/s and more
+  step 8.1, 8.6, 9.1 (0.5 steps offset by 0.1), still m/s; the field log's daily maxima show the same values.
+  WS3 v3 note corrected for the March 2023 clock-change readings. Seven bricks, all pass CheckGeneric.
+- Older builder patched (value replaces a blank from the same file) in
+  `/scratch/jmc/field_automated_measurements/tools/build_continuous_monitoring_coral.py` and
+  `dipa:/data/edr/field_automated_measurements/tools/` (backups `.bak_20261223`). The feed's deployed
+  `cm_build.py` on dipa is not yet updated and the Lakehouse rows not yet rebuilt.

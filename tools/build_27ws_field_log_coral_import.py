@@ -37,7 +37,7 @@ EASTERN = zoneinfo.ZoneInfo("America/New_York")
 ab.T.update({"physical measurement": "DA:0000002", "datetime": "ME:0000180", "redox potential": "ME:0000125", "specific conductivity": "ME:0000301",
              "salinity": "ME:0000302", "practical salinity unit": "ME:0000309", "millivolt": "UO:0000247", "meter per second": "UO:0000094",
              "foot": "ME:0000310", "top": "ME:0000311", "bottom": "ME:0000312", "maximum": "ME:0000152", "minimum": "ME:0000151",
-             "wind speed": "ME:0000316", "gust speed": "ME:0000317", "rainfall": "ME:0000319", "inch": "ME:0000323",
+             "wind speed": "ME:0000316", "gust speed": "ME:0000317", "rainfall": "ME:0000319", "inch": "ME:0000323", "Field Sampling": "ENIGMA:0000095",
              "Hazen Lab": "ENIGMA:0000066", "Dominique Joyner": "ENIGMA:0000068", "fold dilution": "UO:0000322"})
 
 
@@ -78,7 +78,7 @@ def read_master():
 
 def build_troll(everything, known, report):
     unsampled = sorted({r[1] for r in everything if str(r[8]).startswith("DID NOT SAMPLE")})
-    body = [r for r in everything if r[1] not in unsampled]
+    body = everything          # the unsampled wells' rows stay: they are Samples in the field sheet and in CORAL (user, 2026-12-23)
     assert all(not isnum(r[15]) and r[68] is None and r[88] is None for r in everything if r[1] in unsampled)
     names = [r[0] for r in body]
     assert all(n in known for n in names) and len(set(names)) == len(names)
@@ -107,9 +107,9 @@ def build_troll(everything, known, report):
                        "surveyed stick-up of the well construction record for some wells"
                        + (f". For {len(off)} rows ({', '.join(sorted({n.rsplit('-D', 1)[0] for n in off}))}) the sheet's two depths differ by 0.005 ft although the stick-up is 0" if off else "")),
                comment("Datetime is the sheet's 'Time Measured', stamped US Eastern with the offset of that date. " + (f"Readings dated the day before the sample date: {'; '.join(other_day)}" if other_day else "")),
-               comment(f"Left out: the {len(everything) - len(body)} rows of wells {', '.join(unsampled)}, which the sheet marks 'DID NOT SAMPLE. Data only from Level TROLL 400 monitoring'. "
-                       "Brick0000082 held them with only a water temperature; that temperature is a reading of the Level TROLL 400 logger left in each well and is in the "
-                       "hazen_leveltroll400 bricks of those wells"),
+               comment(f"Wells {', '.join(unsampled)} ({sum(1 for r in body if r[1] in unsampled)} rows) are marked 'DID NOT SAMPLE. Data only from Level TROLL 400 monitoring' in the sheet: "
+                       "no water was collected, and their rows hold only the water temperature and depth to water of the Level TROLL 400 logger left in the well at the listed time "
+                       "(the full logger record is in the hazen_leveltroll400 bricks of those wells)"),
                comment("Volume on the sample dimension is the sheet's 'Total Volume Filtered (L)': the groundwater passed through the 8 um and 0.2 um polyethersulfone filters "
                        "collected for DNA on the days a well was filtered"),
                comment(SRC_NOTE + "Master. The sheet's daily weather columns repeat its Weather Data sheet for the sample date and are not stored here")]
@@ -122,7 +122,7 @@ def build_troll(everything, known, report):
                 "environmental measurement", context, dims, variables)
     report += [f"## {obj['name']}", "", f"- {len(names)} samples; non-null per variable: " + ", ".join(
         f"{v['value_type']['term_name']} {sum(x is not None for x in v['values']['float_values'])}" for v in variables),
-        f"- datetime {sum(w is not None for w in when)}; instruments {dict(collections.Counter(r[25] for r in body))}; filter volumes {dict(collections.Counter(r[68] for r in body if isnum(r[68])))}; left out {len(everything) - len(body)} rows of unsampled wells {unsampled}", ""]
+        f"- datetime {sum(w is not None for w in when)}; instruments {dict(collections.Counter(r[25] for r in body))}; filter volumes {dict(collections.Counter(r[68] for r in body if isnum(r[68])))}; unsampled wells kept {unsampled}", ""]
     return obj, names
 
 
@@ -177,7 +177,7 @@ def build_weather(D, report):
                        "A day here is the UTC day (20:00 to 20:00 Eastern Daylight Time): with that window the sheet's other columns (solar radiation, relative humidity, soil water "
                        "content, pressure) reproduce exactly from the station's raw export on all 241 complete days"),
                comment("Why only these three quantities: the station's LI-COR/HOBOlink export has no wind speed, gust speed or air temperature for this logger between 2019-04-23 and "
-                       "2021-12-31, so after 2019-06-22 (the end of hazen_hobo_WS1_20180730_20190622_v2) these daily statistics are the only record. The sheet's solar radiation, "
+                       "2021-12-31, so after 2019-06-22 (the end of the hazen_hobo_WS1_20180730_20190622 brick) these daily statistics are the only record. The sheet's solar radiation, "
                        "relative humidity, soil water content and pressure statistics can be recomputed from the raw 10-minute export and are not stored"),
                comment("Wind and gust speed are in m/s as the sheet says (the sensor reports in steps of 0.5 m/s). The sheet's 'RAIN DAILY TOTAL (in)' column is not stored here: "
                        "it is Y-12 tower rainfall, not this station's rain gauge"),
@@ -187,6 +187,31 @@ def build_weather(D, report):
                 "Daily wind speed, gust speed and air temperature statistics of the Area 2 weather station (WS1), May to December 2019",
                 "physical measurement", context, [dim], variables)
     report += [f"## {obj['name']}", "", f"- {len(days)} days {days[0]} to {days[-1]}; {len(variables)} variables; day without station values, left out: {blank}", ""]
+    return obj, days
+
+
+Y12_LOCATION = {"name": "PSS Tower", "latitude": "35.98745", "longitude": "-84.25363", "continent": "North America <CONTINENT:0000007>", "country": "USA <COUNTRY:0000263>",
+                "region": "Tennessee (TN), Oak Ridge Reservation (ORR), Y-12", "biome": "temperate woodland biome <ENVO:01000221>", "feature": "research station <ENVO:00003919>"}
+
+
+def build_y12_rain(D, report):
+    """Daily rainfall the sheet attributes to the Y-12 tower; Location as in enigmay12.weather.sdt_location (PSS Tower)."""
+    assert str(D[0][22]).startswith("RAIN DAILY TOTAL (in)")
+    rows = [r for r in D[1:] if isinstance(r[0], dt.datetime) and isnum(r[22])]
+    days = [r[0].date().isoformat() for r in rows]
+    assert days == sorted(days) and len(set(days)) == len(days)
+    context = [{"value_type": term("environmental sample location ID"), "value": {"scalar_type": "object_ref", "object_ref": Y12_LOCATION["name"]}},
+               ctx("personnel", oterm_value("Hazen Lab")),
+               comment("Daily rainfall total in inches from the Y-12 National Security Complex meteorological tower, as the Hazen Lab recorded it with the 27 Well Survey field log "
+                       "('RAIN DAILY TOTAL (in)' on the Weather Data sheet; 'Rainfall Total Daily: Y-12 Data Tower (in.)' on the Master sheet)"),
+               comment("The sheet says only 'Y-12 Data Tower'. The readings are attached to PSS Tower, where Y-12 rainfall is primarily measured (user decision, 2026-12-23); "
+                       "the Location is the PSS Tower record of the enigmay12.weather namespace, which holds the hourly Y-12 record from 2021"),
+               comment("This is not the rain gauge of the ENIGMA Area 2 weather station (WS1), which recorded 3.60 in from 2019-07-29 to 2019-12-04 against 18.12 in here"),
+               comment(SRC_NOTE + "Weather Data")]
+    dim = {"data_type": term("time series"), "size": len(days), "typed_values": [string_var("date", days)]}
+    obj = brick(f"y12_pss_tower_daily_rainfall_{days[0].replace('-', '')}_{days[-1].replace('-', '')}", "Daily rainfall at the Y-12 meteorological tower (PSS Tower), May to December 2019",
+                "physical measurement", context, [dim], [float_var("rainfall", "inch", [], [float(r[22]) for r in rows])])
+    report += [f"## {obj['name']}", "", f"- {len(days)} days {days[0]} to {days[-1]}; total {sum(r[22] for r in rows):.2f} in; wettest day {max(r[22] for r in rows):.2f} in", ""]
     return obj, days
 
 
@@ -210,8 +235,14 @@ def main():
     troll, _ = build_troll(body, known, report)
     aodc, aodc_names, a0, a1 = build_aodc(body, known, report)
     weather, days = build_weather(D, report)
+    rain, rain_days = build_y12_rain(D, report)
+    (OUT / "static").mkdir()
+    loc_file = "Location_additions_27ws_field_log_20261222.tsv"
+    with (OUT / "static" / loc_file).open("w", newline="") as h:
+        w = csv.DictWriter(h, fieldnames=list(Y12_LOCATION), delimiter="\t", lineterminator="\n")
+        w.writeheader(); w.writerow(Y12_LOCATION)
     files = []
-    for obj in (troll, aodc, weather):
+    for obj in (troll, aodc, weather, rain):
         if obj["name"] in used:
             raise ValueError(obj["name"] + " exists")
         ab.write_brick(obj)
@@ -225,8 +256,11 @@ def main():
                "date_start": a0, "date_end": a1, "input_objects": ", ".join("Sample: " + n for n in aodc_names), "output_objects": "Generic: " + aodc["name"]}]),
             ("Assay Environment", "process_assay_environment_ws1_daily_20261222.tsv",
              [{"process": "Assay Environment <PROCESS:0000004>", "person": "Hazen Lab <ENIGMA:0000066>", "campaign": "Field Sampling <ENIGMA:0000095>", "protocol": "null",
-               "date_start": days[0], "date_end": days[-1], "input_objects": "Location: WS1", "output_objects": "Generic: " + weather["name"]}])]
-    lines = [f"toolx.upload_brick('{Path(f).name}')" for f in files]
+               "date_start": days[0], "date_end": days[-1], "input_objects": "Location: WS1", "output_objects": "Generic: " + weather["name"]},
+              {"process": "Assay Environment <PROCESS:0000004>", "person": "Hazen Lab <ENIGMA:0000066>", "campaign": "Field Sampling <ENIGMA:0000095>", "protocol": "null",
+               "date_start": rain_days[0], "date_end": rain_days[-1], "input_objects": "Location: " + Y12_LOCATION["name"], "output_objects": "Generic: " + rain["name"]}])]
+    lines = [f"toolx.update_core('{loc_file}', 'Location')"] + [f"toolx.upload_brick('{Path(f).name}')" for f in files]
+    files.insert(0, "static/" + loc_file)
     for ptype, pname, prow in plan:
         write_process(ab.PROCESS_OUT / pname, prow)
         files.append("process/" + pname)

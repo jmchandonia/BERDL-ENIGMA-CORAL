@@ -1,6 +1,8 @@
+toolx.update_core('Location_additions_27ws_field_log_20261222.tsv', 'Location')
 toolx.upload_brick('hazen_troll_27ws_v2.json')
 toolx.upload_brick('hazen_aodc_27ws.json')
 toolx.upload_brick('hazen_hobo_WS1_daily_20190501_20191230.json')
+toolx.upload_brick('y12_pss_tower_daily_rainfall_20190501_20191230.json')
 toolx.upload_process('Update Data', 'process_update_data_27ws_field_log_20261222.tsv')
 toolx.upload_process('Assay Cell Counts', 'process_assay_cell_counts_27ws_20261222.tsv')
 toolx.upload_process('Assay Environment', 'process_assay_environment_ws1_daily_20261222.tsv')

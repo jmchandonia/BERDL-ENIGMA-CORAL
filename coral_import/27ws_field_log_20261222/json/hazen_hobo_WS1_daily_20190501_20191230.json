@@ -72,7 +72,7 @@
    },
    "value": {
     "scalar_type": "string",
-    "string_value": "Why only these three quantities: the station's LI-COR/HOBOlink export has no wind speed, gust speed or air temperature for this logger between 2019-04-23 and 2021-12-31, so after 2019-06-22 (the end of hazen_hobo_WS1_20180730_20190622_v2) these daily statistics are the only record. The sheet's solar radiation, relative humidity, soil water content and pressure statistics can be recomputed from the raw 10-minute export and are not stored"
+    "string_value": "Why only these three quantities: the station's LI-COR/HOBOlink export has no wind speed, gust speed or air temperature for this logger between 2019-04-23 and 2021-12-31, so after 2019-06-22 (the end of the hazen_hobo_WS1_20180730_20190622 brick) these daily statistics are the only record. The sheet's solar radiation, relative humidity, soil water content and pressure statistics can be recomputed from the raw 10-minute export and are not stored"
    }
   },
   {

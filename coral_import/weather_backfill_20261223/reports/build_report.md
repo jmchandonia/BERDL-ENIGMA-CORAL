@@ -2,17 +2,17 @@
 
 ## hazen_hobo_WS1_20190622_20191231.hndarray
 
-- 27463 rows, 2019-06-22T15:00:00.000-04:00 to 2019-12-31T23:50:00.000-05:00; source area2_2019-2025_11_25_18_03_16_EST.csv; battery-only rows dropped: 27471
+- 27471 rows, 2019-06-22T13:40:00.000-04:00 to 2019-12-31T23:50:00.000-05:00; source area2_2019-2025_11_25_18_03_16_EST.csv; battery-only rows dropped: 27479
 
 | variable | values | min | max |
 |---|---|---|---|
-| air_pressure_inhg | 27463 | 28.489 | 29.523 |
-| charge_instrument_battery_volt | 27463 | 4.259 | 4.502 |
-| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | 27463 | -0.4737 | 0.4959 |
-| dew_point_degree_fahrenheit | 27463 | 13.46 | 81.13 |
-| rainfall_inch | 27463 | 0 | 0.079 |
-| relative_humidity_percent | 27463 | 25.4 | 100 |
-| solar_radiation_watt_per_square_meter | 27267 | 1 | 999 |
+| air_pressure_inhg | 27471 | 28.489 | 29.523 |
+| charge_instrument_battery_volt | 27471 | 4.259 | 4.502 |
+| concentration_molecule_from_list_water_physiochemical_state_in_soil_m_3_per_m_3 | 27471 | -0.4737 | 0.4959 |
+| dew_point_degree_fahrenheit | 27471 | 13.46 | 81.13 |
+| rainfall_inch | 27471 | 0 | 0.079 |
+| relative_humidity_percent | 27471 | 25.4 | 100 |
+| solar_radiation_watt_per_square_meter | 27275 | 1 | 999 |
 
 ## hazen_hobo_WS1_20200101_20201231.hndarray
 
@@ -77,4 +77,14 @@
 | temperature_degree_fahrenheit | 42413 | 2.39 | 98.68 |
 | wind_direction_degree | 42413 | 0 | 358 |
 | wind_speed_mile_per_hour | 42413 | 0 | 14 |
+
+## hazen_hobo_WS1_20180730_20190622_v3.hndarray
+
+- replaces hazen_hobo_WS1_20180730_20190622_v2.hndarray (Brick0002482); 43436 rows; 8678 readings from 2019-04-23T14:25:00.000-04:00: wind and gust x 2.2369363; datetimes moved earlier by 130 to 200 minutes; last reading now 2019-06-22T13:30:00.000-04:00
+- gust after the change: max 25.9485 mph; before: max 38.27 mph
+
+## hazen_hobo_WS2_20180730_20190622_v3.hndarray
+
+- replaces hazen_hobo_WS2_20180730_20190622_v2.hndarray (Brick0002481); 36886 rows; 8677 readings from 2019-04-23T15:35:00.000-04:00: wind and gust x 2.2369363
+- gust after the change: max 14.5401 mph; before: max 20.27 mph
 
