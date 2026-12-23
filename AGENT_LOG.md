@@ -4431,3 +4431,10 @@ Shekhar (memory `hold-sonde-clock-fixes-for-shekhar`).
 - Lakehouse sync started from `sync-20261222-144533`.
 - Not done: the continuous-monitoring feed still runs the old `cm_build.py` on dipa and its export-derived weather
   rows are not rebuilt (masking and thousands-comma fixes); to be done after the sync, dry run first.
+
+## 2026-12-23 isolate mapping restarted
+
+User: continue the mapping and sync the results when done. Re-created the held placeholder (`keep_off_stout`,
+836075) and restarted `launch_mapping.sh` with PARALLEL=8 KEEP_FREE=8 (log
+`/scratch/jmc/isolate_mapping_20261218.log`). When the driver exits: run the pslMeta / coverage stages, exchange
+results between dipa and niya (new PSLs on dipa; bin quality and taxonomy on niya), then the file mirror.
