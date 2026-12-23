@@ -4262,3 +4262,35 @@ Lakehouse sync started. Inventory priority items A1 and A2 done.
   `hazen_aodc_27ws` [232], `hazen_hobo_WS1_daily_20190501_20191230` [244 days; max/min/mean wind, gust,
   temperature and Y-12 rain]; Update Data, Assay Cell Counts and Assay Environment process files. All pass
   CheckGeneric. Waiting for review.
+
+## 2026-12-23 27 Well Survey package revised; the four outside findings investigated (nothing loaded)
+
+User: separate the Y-12 rain from the WS1 brick and give it the enigmay12 location record; evaluate dilution /
+concentration terms against COMO; include filter volume; investigate the four outside findings before loading.
+- Y-12: `enigmay12.weather` is its own CORAL-style namespace (locations PSS Tower and West Tower, hourly
+  temperature and rain 2021-01-01 to 2026-03-31, built in `/scratch/jmc/enigma-y12` from a workbook Y-12
+  Meteorology released with restrictions on sharing). The field log's 2019 daily rain names only "Y-12 Data
+  Tower"; no source file for it is on Drive and it cannot be matched to a tower (no overlap in time). Removed
+  from the WS1 brick; to go to `enigmay12.weather` once the tower is known.
+- COMO: no new term needed. `concentration` (ME:0000129) already lists `fold dilution` (UO:0000322) as a valid
+  unit, and `fold concentration` (ME:0000413) is a unit under concentration unit. Dilution is now
+  `concentration [fold dilution]` on the AODC sample dimension.
+- Filter volume (5 or 10 L, 210 samples) added to the sonde brick's sample dimension.
+- Finding 4 (sample depths): not an error. CORAL's sample depth is the mid-screen depth for all 32 wells; in 23
+  the TROLL hung at mid-screen, in nine it did not.
+- Finding 3 (unsampled wells): confirmed. The 350 rows of DP06, DP15D, FW021, FW112, FW215 have no sonde, filter,
+  AODC or lab values; their only value (temperature) is a Level TROLL 400 reading already in the
+  hazen_leveltroll400 bricks (347 of 347 found). The 350 Sample records are referenced only by Brick0000082, its
+  Assay Environment process and 350 Sampling processes. v2 now leaves those rows out (1,890 samples).
+- Finding 2 (wind units): confirmed against the station's own export. For WS2 after 2019-04-23 all 8,591
+  readings pair by time with identical temperature and rain; the brick's wind 0.5 / 1.0 / 1.5 are the export's
+  1 / 2 / 3 mph. The source workbook's last segment is m/s under an mph header (Brick0002481, Brick0002482).
+- Finding 1 (missing Area 2 record): cause found. An export row has one column per logger for the same
+  measurement; the builders keep the first candidate for a timestamp even when it is blank, so the blank column
+  of the newer logger masks the older logger's value (`build_continuous_monitoring_coral.py` best-record step and
+  `cm_build.py` `_accept`). Lost in CORAL and in `enigma.continuous_monitoring`: WS1 2019-06-22 to 2022-05-05
+  (about 225,000 readings; with wind and temperature from 2022-01-01); WS3 2022-05-09 to 2023-07-25 everything
+  except rainfall (Brick0002486 has only rain; 42,413 readings of nine other measurements); WS2 887 soil water
+  content values 2019-04-23 to 04-29; WS1 solar radiation 2022-01-01 to 05-05.
+- Rebuilt `coral_import/27ws_field_log_20261222`: `hazen_troll_27ws_v2` [1,890], `hazen_aodc_27ws` [232],
+  `hazen_hobo_WS1_daily_20190501_20191230` [243 days, 9 variables]. All pass CheckGeneric.
