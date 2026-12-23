@@ -27,7 +27,7 @@
    },
    "value": {
     "scalar_type": "object_ref",
-    "object_ref": "PSS Tower"
+    "object_ref": "Y-12 PSS Tower"
    }
   },
   {
@@ -61,7 +61,7 @@
    },
    "value": {
     "scalar_type": "string",
-    "string_value": "The sheet says only 'Y-12 Data Tower'. The readings are attached to PSS Tower, where Y-12 rainfall is primarily measured (user decision, 2026-12-23); the Location is the PSS Tower record of the enigmay12.weather namespace, which holds the hourly Y-12 record from 2021"
+    "string_value": "The sheet says only 'Y-12 Data Tower'. The readings are attached to the PSS Tower, where Y-12 rainfall is primarily measured (user decision, 2026-12-23). The Location 'Y-12 PSS Tower' is the same station as 'PSS Tower' in the enigmay12.weather namespace, which holds the hourly Y-12 record from 2021"
    }
   },
   {

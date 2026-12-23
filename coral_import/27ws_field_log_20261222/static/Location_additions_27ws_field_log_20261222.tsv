@@ -1,2 +1,2 @@
 name	latitude	longitude	continent	country	region	biome	feature
-PSS Tower	35.98745	-84.25363	North America <CONTINENT:0000007>	USA <COUNTRY:0000263>	Tennessee (TN), Oak Ridge Reservation (ORR), Y-12	temperate woodland biome <ENVO:01000221>	research station <ENVO:00003919>
+Y-12 PSS Tower	35.98745	-84.25363	North America <CONTINENT:0000007>	USA <COUNTRY:0000263>	Tennessee (TN), Oak Ridge Reservation (ORR), Y-12	temperate woodland biome <ENVO:01000221>	research station <ENVO:00003919>

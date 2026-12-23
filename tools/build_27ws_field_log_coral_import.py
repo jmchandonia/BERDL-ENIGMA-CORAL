@@ -190,7 +190,7 @@ def build_weather(D, report):
     return obj, days
 
 
-Y12_LOCATION = {"name": "PSS Tower", "latitude": "35.98745", "longitude": "-84.25363", "continent": "North America <CONTINENT:0000007>", "country": "USA <COUNTRY:0000263>",
+Y12_LOCATION = {"name": "Y-12 PSS Tower", "latitude": "35.98745", "longitude": "-84.25363", "continent": "North America <CONTINENT:0000007>", "country": "USA <COUNTRY:0000263>",
                 "region": "Tennessee (TN), Oak Ridge Reservation (ORR), Y-12", "biome": "temperate woodland biome <ENVO:01000221>", "feature": "research station <ENVO:00003919>"}
 
 
@@ -204,8 +204,8 @@ def build_y12_rain(D, report):
                ctx("personnel", oterm_value("Hazen Lab")),
                comment("Daily rainfall total in inches from the Y-12 National Security Complex meteorological tower, as the Hazen Lab recorded it with the 27 Well Survey field log "
                        "('RAIN DAILY TOTAL (in)' on the Weather Data sheet; 'Rainfall Total Daily: Y-12 Data Tower (in.)' on the Master sheet)"),
-               comment("The sheet says only 'Y-12 Data Tower'. The readings are attached to PSS Tower, where Y-12 rainfall is primarily measured (user decision, 2026-12-23); "
-                       "the Location is the PSS Tower record of the enigmay12.weather namespace, which holds the hourly Y-12 record from 2021"),
+               comment("The sheet says only 'Y-12 Data Tower'. The readings are attached to the PSS Tower, where Y-12 rainfall is primarily measured (user decision, 2026-12-23). "
+                       "The Location 'Y-12 PSS Tower' is the same station as 'PSS Tower' in the enigmay12.weather namespace, which holds the hourly Y-12 record from 2021"),
                comment("This is not the rain gauge of the ENIGMA Area 2 weather station (WS1), which recorded 3.60 in from 2019-07-29 to 2019-12-04 against 18.12 in here"),
                comment(SRC_NOTE + "Weather Data")]
     dim = {"data_type": term("time series"), "size": len(days), "typed_values": [string_var("date", days)]}

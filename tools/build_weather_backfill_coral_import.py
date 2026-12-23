@@ -15,6 +15,7 @@ hub's stored copy of a current WS3 brick for the variable definitions. Nothing h
 """
 from __future__ import annotations
 import csv, datetime as dt, json, sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -34,7 +35,7 @@ BATTERY = "charge_instrument_battery_volt"
 WS1_AFTER = dt.datetime(2019, 6, 22, 13, 30, tzinfo=EASTERN)
 WS1_BEFORE = dt.datetime(2022, 5, 9, 14, 15, tzinfo=EASTERN)     # first reading of hazen_hobo_WS1_20220509_20221231
 WS3_BEFORE = dt.datetime(2023, 7, 25, 9, 30, tzinfo=EASTERN)     # first reading of hazen_hobo_WS3_20230725_20240522_v2
-BUG = ("Recovered 2026-12-23: the export has one column per logger for each measurement, and the builder let the blank column of one logger hide the "
+BUG = ("Solar radiation includes the readings of 1,000 W/m2 and more, which the reader used to drop because the export writes them with a thousands comma. Recovered 2026-12-23: the export has one column per logger for each measurement, and the builder let the blank column of one logger hide the "
        "other logger's value. ")
 
 
@@ -119,6 +120,63 @@ def fix_2019(bid, station, change, report, retime=False):
     return st["name"], new_name
 
 
+SOLAR = "solar_radiation_watt_per_square_meter"
+COMMA = ("The export writes values of 1,000 and more with a thousands comma (\"1,001\"), which the reader dropped until 2026-12-23: every solar radiation reading of "
+         "1,000 W/m2 or more was blank. ")
+
+
+def restore_solar(bid, station, table, tst, d, report, clock_change=None):
+    """A new version of an export-derived brick whose solar radiation lost its readings of 1,000 W/m2 and more.
+    No existing value may change, except on a spring clock-change morning (clock_change), where the earlier brick dropped the export's
+    02:00-02:45 EST readings and gave the following readings the previous hour's values."""
+    with (EXPORT_NOW / f"{bid}.tsv").open() as h:
+        old = {dt.datetime.fromisoformat(r["time_series_datetime"]): r for r in csv.DictReader(h, delimiter="\t")}
+    with (EXPORT_NOW / "ddt_ndarray.tsv").open() as h:
+        meta = next(r for r in csv.DictReader(h, delimiter="\t") if r["ddt_ndarray_id"] == bid)
+    cols, crows = mu.cm_table(table)
+    lo, hi = min(old), max(old)
+    rows = [(x, v, s) for x, v, p, s in crows if p == "licor export" and lo <= x <= hi]
+    rows = [r for r in rows if any(r[1].get(c) is not None for c in cols if c != BATTERY)]      # battery-only rows are not stored (as in make)
+    seen = {x for x, _, _ in rows}
+    assert not set(old) - seen, sorted(set(old) - seen)[:3]
+    added = sorted(seen - set(old))
+    restored, filled, changed = 0, Counter(), []
+    for x, v, _ in rows:
+        r = old.get(x)
+        if r is None:
+            continue
+        for c in cols:
+            o = float(r[c]) if r.get(c, "") != "" else None
+            n = v.get(c)
+            if o is None and n is None:
+                continue
+            if c == SOLAR and o is None and n >= 1000:
+                restored += 1
+            elif o is None:
+                filled[c] += 1          # a blank that hid a value logged in the same minute (the masking bug)
+            elif n is None or abs(o - n) > 1e-9 * max(1, abs(o)):
+                changed.append((x, c))
+    days = {x.astimezone(EASTERN).date().isoformat() for x, _ in changed} | {x.astimezone(EASTERN).date().isoformat() for x in added}
+    if days - ({clock_change} if clock_change else set()):
+        raise ValueError(f"{bid}: values differ outside the clock-change morning: {sorted(days)} {changed[:3]}")
+    assert restored, bid
+    name = mu.next_name(meta["ddt_ndarray_name"])
+    old_notes = [c[1] for c in json.loads(meta["ddt_ndarray_metadata"]) if c[0].startswith("comment") and not c[1].startswith("Provenance:")]
+    note = (f"Replaces {meta['ddt_ndarray_name']} ({bid}). " + COMMA + f"The {restored} such readings of this period are restored from the export"
+            + "".join(f"; {n} {c.replace('_', ' ')} values that a blank had hidden are also restored" for c, n in filled.items()))
+    if added or changed:
+        times_changed = sorted({x for x, _ in changed})
+        note += (f". On {clock_change} the {len(added)} readings of {added[0].astimezone(EASTERN):%H:%M} to {added[-1].astimezone(EASTERN):%H:%M} EDT, which the earlier brick dropped, are restored, "
+                 f"and the {len(times_changed)} readings of {times_changed[0].astimezone(EASTERN):%H:%M} to {times_changed[-1].astimezone(EASTERN):%H:%M}, to which it had given the previous "
+                 "hour's values, are corrected from the export")
+    note += ". No other value changed. " + " ".join(old_notes)
+    obj, _, _ = make(station, name, meta["ddt_ndarray_description"], note, rows, cols, tst, d, report)
+    assert obj["dim_context"][0]["size"] == len(old) + len(added)
+    report += [f"- replaces {meta['ddt_ndarray_name']} ({bid}): {restored} solar radiation readings of 1,000 W/m2 or more restored; other blanks filled: {dict(filled)}; "
+               f"clock-change morning: {len(added)} readings added, {len({x for x, _ in changed})} corrected ({len(changed)} cells); no other value changed", ""]
+    return meta["ddt_ndarray_name"], obj["name"]
+
+
 def main():
     oo.stage_validator()
     ab.load_ontology_names()
@@ -129,6 +187,7 @@ def main():
     for x in (ab.JSON_OUT, ab.PROCESS_OUT, ab.CHECK_OUT, ab.REPORT_OUT):
         x.mkdir(parents=True)
     tst, d = defs()
+    STORED_KEEP = (mu.STORED, mu.EXPORT_DATA)
     report = ["# Weather backfill 2026-12-23: build report", ""]
     new, upd = [], []
     # ---- WS1, one brick per export file
@@ -158,6 +217,10 @@ def main():
     # ---- the two 2018-2019 bricks: wind units, and the WS1 clock
     upd.append(fix_2019("Brick0002482", "WS1", dt.datetime(2019, 4, 23, 16, 35, tzinfo=EASTERN), report, retime=True))
     upd.append(fix_2019("Brick0002481", "WS2", dt.datetime(2019, 4, 23, 15, 35, tzinfo=EASTERN), report))
+    # ---- existing export-derived bricks that lost their solar radiation readings of 1,000 W/m2 and more
+    mu.STORED, mu.EXPORT_DATA = STORED_KEEP
+    upd.append(restore_solar("Brick0002353", "WS2", "hazen_hobo_ws2", tst, d, report))
+    upd.append(restore_solar("Brick0002487", "WS3", "hazen_hobo_ws3", tst, d, report, clock_change="2024-03-10"))
     # ---- processes and import list
     p_new, p_upd = "process_assay_environment_weather_backfill_20261223.tsv", "process_update_data_weather_backfill_20261223.tsv"
     write_process(ab.PROCESS_OUT / p_new, [{"process": "Assay Environment <PROCESS:0000004>", "person": "Hazen Lab <ENIGMA:0000066>", "campaign": "Field Sampling <ENIGMA:0000095>",

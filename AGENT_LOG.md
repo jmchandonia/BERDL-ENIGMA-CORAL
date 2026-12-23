@@ -4341,3 +4341,21 @@ builder.
   `/scratch/jmc/field_automated_measurements/tools/build_continuous_monitoring_coral.py` and
   `dipa:/data/edr/field_automated_measurements/tools/` (backups `.bak_20261223`). The feed's deployed
   `cm_build.py` on dipa is not yet updated and the Lakehouse rows not yet rebuilt.
+
+## 2026-12-23 second reader bug (thousands comma); Location renamed; packages rebuilt for review (nothing loaded)
+
+- User: the CORAL Location is to be called `Y-12 PSS Tower`. Field-log package rebuilt with that name.
+- While printing the bricks for review, solar radiation in every export-derived brick topped out at exactly 999.
+  The LI-COR exports write values of 1,000 and more with a thousands comma ("1,001"); `parse_float` in
+  `build_continuous_monitoring_coral.py` returned None for them, so every solar reading of 1,000 W/m2 or more was
+  blank in CORAL and in `enigma.continuous_monitoring` (export rows: WS1 1,729, WS2 536, WS3 467). Patched
+  `parse_float` (local and dipa copies; the feed build uses the same function) and re-ran the export-only build
+  on dipa into /tmp.
+- User asked whether this affects the clock evaluation: no. The brick's solar values came from the lab workbook
+  (247 values of 1,000 or more in that segment); with the export repaired its figure moves from -25 to -20 minutes
+  against 178 for the brick's old stamps, and the 199-minute offset rests on pairing readings, not on the sun.
+- `coral_import/weather_backfill_20261223` now has nine bricks: the four recovered WS1 bricks, WS3 2022-2023 v3,
+  the two corrected 2018-2019 bricks, and two more replacements for lost solar readings:
+  `hazen_hobo_WS2_20190622_20190723_v2` (168 restored, 1 battery value; replaces Brick0002353) and
+  `hazen_hobo_WS3_20230725_20240522_v3` (94 restored; on 2024-03-10 four dropped readings restored and four
+  shifted ones corrected, as in March 2023; replaces Brick0002487). The builder refuses any other changed value.

@@ -6,4 +6,6 @@ toolx.upload_process('Assay Environment', 'process_assay_environment_weather_bac
 toolx.upload_brick('hazen_hobo_WS3_20220509_20230725_v3.json')
 toolx.upload_brick('hazen_hobo_WS1_20180730_20190622_v3.json')
 toolx.upload_brick('hazen_hobo_WS2_20180730_20190622_v3.json')
+toolx.upload_brick('hazen_hobo_WS2_20190622_20190723_v2.json')
+toolx.upload_brick('hazen_hobo_WS3_20230725_20240522_v3.json')
 toolx.upload_process('Update Data', 'process_update_data_weather_backfill_20261223.tsv')
